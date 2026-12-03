@@ -33,7 +33,7 @@
       foot: "Khalifeh Restaurant · Prices in USD", yourOrder: "Your order", emptyCart: "Nothing here yet. Tap + on anything you like.",
       delivery: "Delivery", pickup: "Pick up", name: "Your name", address: "Address", addressPh: "Area, street, building, floor", note: "Note", notePh: "No pickles, extra garlic…",
       total: "Total", sendWa: "Send order on WhatsApp", added: (n) => `${n} added`, needName: "Add your name", needAddr: "Add your address for delivery",
-      items: (n) => `${n} item${n === 1 ? "" : "s"}`,
+      items: (n) => `${n} item${n === 1 ? "" : "s"}`, allSections: "All sections", dishes: (n) => `${n} dish${n === 1 ? "" : "es"}`, from: (p) => `from ${p}`,
       wa: { hi: "Hello Khalifeh! New order:", type: "Order type", del: "Delivery", pick: "Pick up", name: "Name", addr: "Address", note: "Note", total: "Total" },
     },
     ar: {
@@ -49,7 +49,7 @@
       foot: "مطعم خليفة · الأسعار بالدولار", yourOrder: "طلبك", emptyCart: "بعد ما في شي. اضغط + على يلّي بيعجبك.",
       delivery: "توصيل", pickup: "استلام", name: "اسمك", address: "العنوان", addressPh: "المنطقة، الشارع، البناية، الطابق", note: "ملاحظة", notePh: "بلا كبيس، ثوم زيادة…",
       total: "المجموع", sendWa: "ابعت الطلب عالواتساب", added: (n) => `انزاد ${n}`, needName: "زيد اسمك", needAddr: "زيد عنوانك للتوصيل",
-      items: (n) => `${n} صنف`,
+      items: (n) => `${n} صنف`, allSections: "كل الأقسام", dishes: (n) => `${n} صنف`, from: (p) => `من ${p}`,
       wa: { hi: "مرحبا خليفة! طلب جديد:", type: "نوع الطلب", del: "توصيل", pick: "استلام", name: "الاسم", addr: "العنوان", note: "ملاحظة", total: "المجموع" },
     },
   };
@@ -58,7 +58,7 @@
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
   const autoLang = (navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en";
-  const S = { lang: load("kh.lang", autoLang), list: load("kh.list", "takeaway"), cart: load("kh.cart", []), mode: load("kh.mode", "delivery"), time: null, picked: null, q: "", data: null, en: { dishes: {}, sections: {} }, byId: new Map() };
+  const S = { lang: load("kh.lang", autoLang), list: load("kh.list", "takeaway"), cart: load("kh.cart", []), choice: {}, sec: (history.state && history.state.sec) || null, mode: load("kh.mode", "delivery"), time: null, picked: null, q: "", data: null, en: { dishes: {}, sections: {} }, byId: new Map() };
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -141,69 +141,105 @@
     $("#nowSub").textContent = t("changes");
     const cats = S.data.menus.takeaway.filter((c) => c.time === cur.id);
     const picks = [];
-    for (let k = 0; picks.length < 10 && k < 4; k++) for (const c of cats) { const i = c.items[k]; if (i && picks.length < 10) picks.push({ i, c }); }
-    $("#nowTrack").innerHTML = picks.map(({ i, c }, k) => `<article class="nc" data-open="${esc(i.id)}" style="animation-delay:${k * 50}ms">
+    for (let k = 0; picks.length < 10 && k < 4; k++) for (const c of cats) { const r = rowsOf(c)[k]; if (r && picks.length < 10) picks.push({ r, c }); }
+    $("#nowTrack").innerHTML = picks.map(({ r, c }, k) => { const i = S.byId.get(r.pick); return `<article class="nc" style="animation-delay:${k * 50}ms">
         <div class="tile">${icon(c.icon)}</div>
-        <b>${esc(name(i))}</b>${nameAlt(i) ? `<small lang="${S.lang === "en" ? "ar" : "en"}">${esc(nameAlt(i))}</small>` : ""}
-        <div class="nf">${dia(i.price)}<button type="button" class="add" data-add="${esc(i.id)}" aria-label="+ ${esc(name(i))}">+</button></div></article>`).join("");
+        <b>${esc(rowName(r))}</b>${rowAlt(r) ? `<small lang="${S.lang === "en" ? "ar" : "en"}">${esc(rowAlt(r))}</small>` : ""}
+        <div class="nf">${dia(i.price)}<button type="button" class="add" data-add="${esc(i.id)}" aria-label="+ ${esc(rowName(r))}">+</button></div></article>`; }).join("");
     $("#nowTrack").scrollLeft = 0;
   }
 
   // ---------- Menu ----------
-  function visible() {
-    const q = S.q.trim().toLowerCase();
-    return S.data.menus[S.list].map((c) => ({ ...c, items: q ? c.items.filter((i) => `${i.ar} ${nameEn(i)} ${c.ar} ${S.en.sections[c.ar] || ""}`.toLowerCase().includes(q)) : c.items })).filter((c) => c.items.length);
-  }
+  // Big menu made small: a home grid of sections; one section at a time, split into small groups;
+  // dishes that only differ by size / bread are one row with choices.
+  const G = window.KH_GROUPS;
+  const rowCache = new Map();
+  const rowsOf = (c) => { const k = c.id; if (!rowCache.has(k)) rowCache.set(k, G.rows(c, S.en.dishes)); return rowCache.get(k); };
+  const rowName = (r) => (S.lang === "en" && r.en) || r.base;
+  const rowAlt = (r) => (S.lang === "en" ? r.base : r.en);
+  const pickOf = (r) => S.choice[r.key] || r.pick;
   const countIn = (id) => S.cart.filter((l) => l.id === id).reduce((s, l) => s + l.qty, 0);
-  function itemHtml(i) {
-    const n = countIn(i.id), alt = nameAlt(i);
-    return `<div class="it ${n ? "in" : ""}" data-open="${esc(i.id)}">
-      <div class="nm"><b>${esc(name(i))}</b>${alt ? `<small lang="${S.lang === "en" ? "ar" : "en"}">${esc(alt)}</small>` : ""}${i.info ? `<em>${esc(i.info)}</em>` : ""}</div>
-      ${dia(i.price)}<button type="button" class="add" data-add="${esc(i.id)}" aria-label="+ ${esc(name(i))}">+${n ? `<span class="n">${n}</span>` : ""}</button></div>`;
+  const rowCount = (r) => r.choices.reduce((s, c) => s + countIn(c.id), 0);
+  const matches = (r, c, q) => `${r.base} ${r.en} ${r.choices.map((x) => x.item.ar + " " + nameEn(x.item)).join(" ")} ${c.ar} ${S.en.sections[c.ar] || ""}`.toLowerCase().includes(q);
+  function rowHtml(r) {
+    const id = pickOf(r), i = S.byId.get(id), n = rowCount(r), alt = rowAlt(r);
+    const chips = r.choices.length > 1 ? `<div class="ch" role="radiogroup">${r.choices.map((c) => `<button type="button" role="radio" data-pick="${esc(c.id)}" aria-checked="${c.id === id}" class="${countIn(c.id) ? "has" : ""}">${esc(G.choiceLabel(c.choice, S.lang))}</button>`).join("")}</div>` : "";
+    return `<div class="it ${n ? "in" : ""}" data-row="${esc(r.key)}" data-ids="${esc(r.choices.map((c) => c.id).join(" "))}">
+      <div class="nm"><b>${esc(rowName(r))}</b>${alt ? `<small lang="${S.lang === "en" ? "ar" : "en"}">${esc(alt)}</small>` : ""}${i.info ? `<em>${esc(i.info)}</em>` : ""}${chips}</div>
+      ${dia(i.price)}<button type="button" class="add" data-add="${esc(id)}" aria-label="+ ${esc(rowName(r))}">+${n ? `<span class="n">${n}</span>` : ""}</button></div>`;
+  }
+  function sectionHtml(c, rows, withSubs) {
+    const order = withSubs && G.subOrder(c.icon);
+    const head = `<div class="sect-h">${icon(c.icon)}<div><h3>${esc(secName(c))}</h3>${secAlt(c) ? `<small>${esc(secAlt(c))}</small>` : ""}</div><span class="n">${esc(t("dishes", rows.length))}</span></div>`;
+    if (!order) return `<section class="sect" data-cat="${esc(c.id)}">${head}<div class="list">${rows.map(rowHtml).join("")}</div></section>`;
+    const subs = order.map((s) => [s, rows.filter((r) => r.sub === s)]).filter(([, rs]) => rs.length);
+    return `<section class="sect" data-cat="${esc(c.id)}">${head}
+      <div class="subjump">${subs.map(([s, rs]) => `<button type="button" data-sub="${s}">${esc(G.subLabel(s, S.lang))} <i>${rs.length}</i></button>`).join("")}</div>
+      ${subs.map(([s, rs]) => `<div class="sub" id="sub-${s}"><h4>${esc(G.subLabel(s, S.lang))}</h4><div class="list">${rs.map(rowHtml).join("")}</div></div>`).join("")}</section>`;
   }
   function renderMenu() {
     if (!S.data) return;
+    const list = S.data.menus[S.list], q = S.q.trim().toLowerCase();
     $$(".menu-bar .seg button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.list === S.list)));
     $("#menu").classList.toggle("dine", S.list === "dinein");
     $("#dineNote").hidden = S.list !== "dinein";
-    const cats = visible();
-    $("#cats").innerHTML = S.data.menus[S.list].map((c, k) => `<button type="button" class="cat-chip ${k === 0 ? "on" : ""}" data-go="${esc(c.id)}">${icon(c.icon)}${esc(secName(c))}</button>`).join("");
-    $("#menuBody").innerHTML = cats.map((c) => `<section class="sect" id="s-${esc(c.id)}" data-cat="${esc(c.id)}">
-      <div class="sect-h">${icon(c.icon)}<div><h3>${esc(secName(c))}</h3>${secAlt(c) ? `<small>${esc(secAlt(c))}</small>` : ""}</div><span class="n">${c.items.length}</span></div>
-      <div class="list">${c.items.map(itemHtml).join("")}</div></section>`).join("");
-    $("#empty").hidden = cats.length > 0;
-    observeSections();
+    if (S.sec && !list.some((c) => c.id === S.sec)) S.sec = null;
+    const sec = list.find((c) => c.id === S.sec);
+    $("#navRow").hidden = !sec || !!q;
+    $("#menuHome").hidden = !!sec || !!q;
+    let found = 1;
+    if (q) {
+      const hits = list.map((c) => [c, rowsOf(c).filter((r) => matches(r, c, q))]).filter(([, rs]) => rs.length);
+      found = hits.length;
+      $("#menuBody").innerHTML = hits.map(([c, rs]) => sectionHtml(c, rs, false)).join("");
+    } else if (sec) {
+      $("#cats").innerHTML = list.map((c) => `<button type="button" class="cat-chip ${c.id === sec.id ? "on" : ""}" data-go="${esc(c.id)}">${icon(c.icon)}${esc(secName(c))}</button>`).join("");
+      $("#menuBody").innerHTML = sectionHtml(sec, rowsOf(sec), true);
+      requestAnimationFrame(() => { const a = $(".cat-chip.on"); if (a) a.scrollIntoView({ block: "nearest", inline: "center" }); });
+    } else {
+      $("#menuBody").innerHTML = "";
+      $("#menuHome").innerHTML = list.map((c, k) => { const rs = rowsOf(c); return `<button type="button" class="home-tile" data-go="${esc(c.id)}" style="animation-delay:${Math.min(k, 12) * 30}ms">
+        <span class="tile">${icon(c.icon)}</span><b>${esc(secName(c))}</b>${secAlt(c) ? `<small>${esc(secAlt(c))}</small>` : ""}
+        <span class="meta">${esc(t("dishes", rs.length))} · ${esc(t("from", money(Math.min(...rs.map((r) => r.from)))))}</span></button>`; }).join("");
+    }
+    $("#empty").hidden = found > 0;
   }
+  const menuTop = () => $("#menu").getBoundingClientRect().top + scrollY - 60;
+  function openSection(id, push) {
+    S.sec = id; S.q = ""; $("#search").value = "";
+    if (push) history.pushState({ sec: id }, ""); else history.replaceState({ sec: id }, "");
+    renderMenu(); scrollTo({ top: menuTop(), behavior: "auto" }); vibrate(8);
+  }
+  function goHome() {
+    if (history.state && history.state.sec) history.back();
+    else { S.sec = null; renderMenu(); scrollTo({ top: menuTop(), behavior: "auto" }); }
+  }
+  addEventListener("popstate", (e) => { S.sec = (e.state && e.state.sec) || null; renderMenu(); scrollTo({ top: menuTop(), behavior: "auto" }); });
+  $("#menuHome").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) openSection(b.dataset.go, true); });
+  $("#cats").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) openSection(b.dataset.go, false); });
+  $("#backBtn").addEventListener("click", goHome);
+  $("#menuBody").addEventListener("click", (e) => {
+    const s = e.target.closest("[data-sub]");
+    if (s) { const el = document.getElementById("sub-" + s.dataset.sub); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - ($("#menuBar").offsetHeight + 74), behavior: reduce ? "auto" : "smooth" }); return; }
+    const p = e.target.closest("[data-pick]"); if (!p) return;
+    const row = p.closest("[data-row]"); S.choice[row.dataset.row] = p.dataset.pick; vibrate(6);
+    const i = S.byId.get(p.dataset.pick);
+    $$("[data-pick]", row).forEach((b) => b.setAttribute("aria-checked", String(b === p)));
+    const d = $(".dia", row); d.outerHTML = dia(i.price); $(".dia", row).classList.add("pop");
+    $(".add", row).dataset.add = i.id;
+  });
   $$(".menu-bar .seg button").forEach((b) => b.addEventListener("click", () => {
     if (S.list === b.dataset.list) return;
-    S.list = b.dataset.list; save("kh.list", S.list); renderMenu(); vibrate(8);
-    const top = $("#menu").getBoundingClientRect().top + scrollY - 60; if (scrollY > top) scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    // Stay on the same kind of section when switching price list (their ids differ between the two lists).
+    const was = S.sec && S.data.menus[S.list].find((c) => c.id === S.sec);
+    S.list = b.dataset.list; save("kh.list", S.list);
+    const twin = was && S.data.menus[S.list].find((c) => c.icon === was.icon);
+    S.sec = twin ? twin.id : null; if (S.sec) history.replaceState({ sec: S.sec }, "");
+    renderMenu(); vibrate(8);
+    if (scrollY > menuTop()) scrollTo({ top: menuTop(), behavior: reduce ? "auto" : "smooth" });
   }));
   let qT;
-  $("#search").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderMenu(); }, 150); });
-
-  let secObs, lockUntil = 0;
-  function observeSections() {
-    secObs?.disconnect();
-    secObs = new IntersectionObserver((es) => {
-      if (Date.now() < lockUntil) return;
-      const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (v) setChip(v.target.dataset.cat);
-    }, { rootMargin: "-200px 0px -55% 0px" });
-    $$(".sect").forEach((s) => secObs.observe(s));
-  }
-  function setChip(id) {
-    $$(".cat-chip").forEach((b) => b.classList.toggle("on", b.dataset.go === id));
-    const a = $(".cat-chip.on"), bar = $("#cats");
-    if (a) { const ar = a.getBoundingClientRect(), br = bar.getBoundingClientRect(); const d = ar.left + ar.width / 2 - (br.left + br.width / 2); if (Math.abs(d) > 4) bar.scrollBy({ left: d, behavior: reduce ? "auto" : "smooth" }); }
-  }
-  $("#cats").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-go]"); if (!b) return;
-    if (S.q) { S.q = ""; $("#search").value = ""; renderMenu(); }
-    lockUntil = Date.now() + 900; setChip(b.dataset.go);
-    const el = document.getElementById("s-" + b.dataset.go); if (!el) return;
-    scrollTo({ top: el.getBoundingClientRect().top + scrollY - ($("#menuBar").offsetHeight + 70), behavior: reduce ? "auto" : "smooth" });
-  });
+  $("#search").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderMenu(); if (Math.abs(scrollY - menuTop()) > 4) scrollTo({ top: menuTop(), behavior: "auto" }); }, 150); });
 
   // ---------- Cart ----------
   // Orders always use take-away prices. Tapping a dine-in dish adds its take-away twin when one exists.
@@ -224,9 +260,11 @@
     renderCart(); refresh(i.id); bump();
   }
   function refresh(id) {
-    $$(`[data-open="${CSS.escape(id)}"]`).forEach((r) => {
-      const n = countIn(id); r.classList.toggle("in", n > 0);
-      const b = $(".add", r); if (b && r.classList.contains("it")) b.innerHTML = "+" + (n ? `<span class="n">${n}</span>` : "");
+    $$(`[data-ids~="${CSS.escape(id)}"]`).forEach((row) => {
+      const r = [...rowCache.values()].flat().find((x) => x.key === row.dataset.row); if (!r) return;
+      const n = rowCount(r); row.classList.toggle("in", n > 0);
+      $(".add", row).innerHTML = "+" + (n ? `<span class="n">${n}</span>` : "");
+      $$("[data-pick]", row).forEach((b) => b.classList.toggle("has", countIn(b.dataset.pick) > 0));
     });
   }
   function fly(el) {

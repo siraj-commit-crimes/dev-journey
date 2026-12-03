@@ -60,9 +60,13 @@
           <button type="button" data-list="dinein" role="tab"><span data-i18n="dinein"></span></button>
         </div>
         <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" /></label>
-        <nav class="cats" id="cats" aria-label="Sections"></nav>
+        <div class="navrow" id="navRow" hidden>
+          <button type="button" class="back" id="backBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span data-i18n="allSections"></span></button>
+          <nav class="cats" id="cats" aria-label="Sections"></nav>
+        </div>
       </div>
       <p class="dine-note" id="dineNote" hidden data-i18n="dineNote"></p>
+      <div class="home-grid" id="menuHome"></div>
       <div id="menuBody"></div>
       <p class="empty" id="empty" hidden data-i18n="noMatch"></p>
     </section>
@@ -116,6 +120,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="icons.js"></script>
+  <script src="menu-groups.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

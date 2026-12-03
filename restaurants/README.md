@@ -94,6 +94,7 @@ Lebanese restaurant (manakish, mezze, grills, shawarma, juices, argileh). Pitch:
 - **Menu:** `data/menu.json`, from their eMenus page (both Take Away and Dine In price lists, 624 items). Refresh with `node tools/update-menu.js`; it lists any new dish that still needs an English name.
 - **English names:** `data/menu-en.json`, keyed by the Arabic name so a refresh never loses them. Translated by us, so have Khalifeh check them.
 - **Time of day:** each section's part of the day is set in `SECTIONS` in `tools/update-menu.js`; the hours are `TIMES` in `app.js` (morning from 5:00, lunch 11:00, afternoon 16:00, night 19:00).
+- **Easier big menu** (`menu-groups.js`): the menu opens on section tiles and shows one section at a time; dishes that only differ by size or bread are one row with choices (juices 122 rows → 41); big sections are split into small groups (sandwiches: chicken, meat, raw, seafood, cheese & veggie). All worked out from the Arabic names, so a menu refresh keeps working.
 - **Ordering:** take-away prices only; the Dine In tab shows dine-in prices without + buttons. WhatsApp messages list the Arabic name first, then the English one.
 - **Language:** phones set to Arabic open in Arabic, others in English; switch at the top.
 
