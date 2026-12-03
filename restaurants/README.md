@@ -9,11 +9,12 @@ Interactive restaurant websites. Each restaurant lives in its own folder.
 | Blaze | https://blaze-demo.mahmoudhaidar.workers.dev/ |
 | Station | https://station-demo.mahmoudhaidar.workers.dev/ |
 | Food Bae | https://foodbae-demo.mahmoudhaidar.workers.dev/ |
+| Khalifeh | https://khalifeh-demo.mahmoudhaidar.workers.dev/ |
 
 Publish or update a site with one command (needs a Cloudflare API token, "Edit Cloudflare Workers" template):
 
 ```
-./restaurants/deploy/deploy.sh blaze      # or station / foodbae
+./restaurants/deploy/deploy.sh blaze      # or station / foodbae / khalifeh
 ```
 
 For a **pitch link**, add `--demo`: the link asks for a password, stops working after 7 days, shows a "Demo by Siraj · not for public use" strip, turns ordering/WhatsApp/call buttons into a demo notice, and ships scrambled (minified) code. The password is printed once at the end. Options: `DEMO_DAYS=14`, `DEMO_PASSWORD=...`, `DEMO_NAME=...`.
@@ -30,6 +31,7 @@ noindex header, and for Blaze adds the `/api/menu` live-menu proxy. All demos ar
 | Blaze (Nashville hot chicken, Beirut) | `blaze/` | Redesign pitch demo |
 | Station / المحطة (Lebanese resto-café, 10 branches) | `station/` | Redesign pitch demo |
 | Food Bae (burgers, zingers, Fit Bae, Beirut) | `foodbae/` | Redesign pitch demo (draft) |
+| Khalifeh (Lebanese restaurant, manakish to grills) | `khalifeh/` | Redesign pitch demo (draft) |
 
 ## Blaze
 
@@ -84,3 +86,20 @@ Phone-first ordering (95% of their orders are on phones), styled like their Inst
 - **Add-ons on dishes:** confirm they are happy for dips/extras to be offered inside each dish.
 - **Deal card copy:** the flirty bios on combo cards and the Arabic words for what's inside each combo are our drafts (`BIOS` and `INSIDE` in `foodbae/app.js`); have Food Bae check them.
 - **Badges:** the Best seller / New dishes in `data/promo.json` are examples picked for the demo; ask which dishes really sell best and which are new.
+
+## Khalifeh
+
+Lebanese restaurant (manakish, mezze, grills, shawarma, juices, argileh). Pitch: **the site follows the time of day** (Beirut time). Morning has a peach sky with a manakish sun, lunch a blue sky with a steaming pot, afternoon an orange sky with a juice sun, night a burgundy sky with stars and a skewer moon. The greeting, "Now serving" and the **Right now** row change with it; visitors can tap the times to preview. Their menu has no photos, so every section has a drawn icon (`icons.js`), and prices sit on blue diamonds taken from their logo.
+
+- **Menu:** `data/menu.json`, from their eMenus page (both Take Away and Dine In price lists, 624 items). Refresh with `node tools/update-menu.js`; it lists any new dish that still needs an English name.
+- **English names:** `data/menu-en.json`, keyed by the Arabic name so a refresh never loses them. Translated by us, so have Khalifeh check them.
+- **Time of day:** each section's part of the day is set in `SECTIONS` in `tools/update-menu.js`; the hours are `TIMES` in `app.js` (morning from 5:00, lunch 11:00, afternoon 16:00, night 19:00).
+- **Ordering:** take-away prices only; the Dine In tab shows dine-in prices without + buttons. WhatsApp messages list the Arabic name first, then the English one.
+- **Language:** phones set to Arabic open in Arabic, others in English; switch at the top.
+
+### Things to confirm with Khalifeh before going live
+- **WhatsApp number:** none on their page. `WHATSAPP` in `khalifeh/app.js` is empty, so orders open WhatsApp with the message ready and the customer picks the contact.
+- **Opening hours and the time-of-day grouping** (which sections show in the morning, lunch, afternoon, night).
+- **English dish names** in `data/menu-en.json`.
+- **Address / branches / phone:** not on their page; the footer only links Facebook and Instagram.
+
