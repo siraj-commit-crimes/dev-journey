@@ -108,7 +108,7 @@ Lebanese restaurant (manakish, mezze, grills, shawarma, juices, argileh). Pitch:
 
 ## Al Qaysar
 
-Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegasoftware.ca/smokerbae; Instagram SmokerBae.lb). Pitch: **"Caesar's Table"**, built from their Instagram look: wine-red, olive and gold, their logo in a gold medallion with a laurel wreath, gold calligraphy "مطعم القيصر". Offers are **Royal Decrees** on parchment scrolls with wax-seal prices, filtered by "The king alone / King & queen / Royal family / Gathering of kings".
+Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegasoftware.ca/smokerbae; Instagram SmokerBae.lb). Pitch: **big Arabic words and food cut out on soft colours**, like their Instagram posts, with the featured dishes as **tap-through stories** at the top (huge word per dish: بيحكي، طعمة، مقرمش، عالفحم…; tap or swipe, hold to pause). Offers are colour tiles with a "who's eating" filter. Their white studio photos are blended onto the colours so the food looks cut out; photos on dark backgrounds are shown round (`DARK_PHOTOS` in `app.js`). Opens in Arabic.
 
 - **Menu:** `data/menu.json`, the take-away menu from their Omega page (145 items; argileh left out). Refresh with `node tools/update-menu.js` (opens their page in a browser, since their menu API needs a browser session). It lists any new item that still needs names.
 - **Names:** `data/menu-i18n.json`, English + Arabic per item ID, with descriptions. Offer `who` (me / two / family / party) is our guess. Their offer photos are posters with old LBP prices, so `photo` points each offer at a clean photo of the matching dish.
@@ -117,6 +117,6 @@ Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegaso
 ### Things to confirm with Al Qaysar before going live
 - **WhatsApp:** is 70 999 321 on WhatsApp? (`WHATSAPP` in `qaysar/app.js`)
 - **Whish number:** 70 678 929 is from their Whish post.
-- **English and Arabic names**, the chef's picks (`CHEF_PICKS`) and the offer groups (`who`).
+- **English and Arabic names**, the story dishes and words (`STORIES` in `app.js`) and the offer groups (`who`).
 - **Photos:** their Instagram photos (dark, moody) would look better than the white studio shots from the menu page.
 
