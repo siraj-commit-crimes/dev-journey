@@ -16,6 +16,8 @@ Starting my development career — learning with Najdi.
   and unifies topics
 - [x] [Trend Radar](trend_radar/) — a morning brief of trending topics CARMA could post
   about, with an analyst request and draft captions in English and Arabic (prototype)
+- [x] [Webinar tasks](webinar_tasks/) — enter a webinar date and get every playbook task
+  with its due date, as an Excel tracker, a CSV for Asana and a calendar file
 
 ## Notes
 
