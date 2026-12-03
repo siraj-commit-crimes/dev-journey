@@ -25,7 +25,7 @@
       hint: "Tap or swipe for the next dish", seeOffers: "🔥 Offers", seeMenu: "Full menu",
       offersTitle: "Offers", offersSub: (n, lo) => `${n} offers, from ${lo}`, offer: "Offer", bigOffer: "Biggest offer",
       who: { all: "All", me: "Just me", two: "For 2", family: "Family", party: "The whole gang" },
-      menuTitle: "The menu", searchPh: "Search shawarma, broasted, grills…", noMatch: "Nothing found. Try “taouk” or “crispy”.",
+      menuTitle: "The menu", protAll: "All", protChicken: "Chicken", protMeat: "Meat", searchPh: "Search shawarma, broasted, grills…", noMatch: "Nothing found. Try “taouk” or “crispy”.",
       chefPick: "Chef's pick", add: "Add", added: (n) => `${n} added`, completeMeal: "Complete it:", yourOrder: "Your order", emptyCart: "Nothing yet. Tap + on anything you like.",
       delivery: "Delivery", pickup: "Pick up", name: "Your name", addressLbl: "Address", addressPh: "Area, street, building, floor", note: "Note", notePh: "Extra garlic, no pickles…",
       payNote: "Pay cash, or with Whish Money on +961 70 678 929.", total: "Total", sendWa: "Send order on WhatsApp", needName: "Add your name", needAddr: "Add your address for delivery",
@@ -37,7 +37,7 @@
       hint: "اضغط أو اسحب للطبق اللي بعدو", seeOffers: "🔥 العروض", seeMenu: "كل المنيو",
       offersTitle: "عروض", offersSub: (n, lo) => `${n} عرض، من ${lo}`, offer: "عرض", bigOffer: "أكبر عرض",
       who: { all: "الكل", me: "إلي وحدي", two: "لشخصين", family: "للعيلة", party: "للشلّة كلها" },
-      menuTitle: "المنيو", searchPh: "ابحث: شاورما، بروستد، مشاوي…", noMatch: "ما لقينا شي. جرّب «طاووق» أو «كرسبي».",
+      menuTitle: "المنيو", protAll: "الكل", protChicken: "دجاج", protMeat: "لحمة", searchPh: "ابحث: شاورما، بروستد، مشاوي…", noMatch: "ما لقينا شي. جرّب «طاووق» أو «كرسبي».",
       chefPick: "اختيار الشيف", add: "زيد", added: (n) => `انزاد ${n}`, completeMeal: "كمّلها:", yourOrder: "طلبك", emptyCart: "بعد ما في شي. اضغط + على يلّي بيعجبك.",
       delivery: "توصيل", pickup: "استلام", name: "اسمك", addressLbl: "العنوان", addressPh: "المنطقة، الشارع، البناية، الطابق", note: "ملاحظة", notePh: "ثوم زيادة، بلا كبيس…",
       payNote: "الدفع كاش، أو عبر Whish Money على ‎+961 70 678 929.", total: "المجموع", sendWa: "ابعت الطلب عالواتساب", needName: "زيد اسمك", needAddr: "زيد عنوانك للتوصيل",
@@ -50,7 +50,7 @@
   // ---------- State ----------
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
-  const S = { lang: load("qy.lang", "ar"), cart: load("qy.cart", []), mode: load("qy.mode", "delivery"), who: "all", q: "", data: null, names: { sections: {}, items: {} }, byId: new Map() };
+  const S = { lang: load("qy.lang", "ar"), cart: load("qy.cart", []), mode: load("qy.mode", "delivery"), who: "all", prot: "all", pick: {}, q: "", data: null, names: { sections: {}, items: {} }, byId: new Map() };
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -152,29 +152,78 @@
   }
   $("#who").addEventListener("click", (e) => { const b = e.target.closest("[data-who]"); if (!b) return; S.who = b.dataset.who; vibrate(8); renderOffers(); });
 
-  // ---------- Menu ----------
+  // ---------- Menu: 6 groups, headings inside, sizes as one row, chicken / meat switch ----------
+  const L = window.QY_LAYOUT;
   const countIn = (id) => S.cart.filter((l) => l.id === id).reduce((s, l) => s + l.qty, 0);
   // One tap adds; after that the button turns into − n + so amounts change right on the card.
   const addBtn = (i, n) => `<span class="ctl ${n ? "on" : ""}" data-ctl="${esc(i.id)}">${n ? `<button type="button" class="dec" data-dec="${esc(i.id)}" aria-label="−">−</button><b>${n}</b>` : ""}<button type="button" class="add" data-add="${esc(i.id)}" aria-label="${esc(t("add"))} ${esc(name(i))}">+</button></span>`;
   const menuSections = () => S.data.sections.filter((s) => s.key !== "OFFERS");
-  function dishHtml(i, k) {
-    const n = countIn(i.id), sub = desc(i) || alt(i), im = imgHtml(i);
-    return `<div class="dish ${n ? "in-cart" : ""}" data-open="${esc(i.id)}" style="animation-delay:${Math.min(k, 8) * 30}ms">
-      <div class="ph ${tint(k)} ${im ? "" : "none"}">${im || esc(name(i).trim().charAt(0))}</div>
-      <div><b>${esc(name(i))}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>
-      <div class="pr"><span class="price">${money(i.price)}</span>${addBtn(i, n)}</div></div>`;
+  const gName = (g) => g[S.lang];
+  let ROWS = null;
+  function buildRows() {
+    const inFam = new Map();
+    L.FAMILIES.forEach((f, n) => f.ids.forEach((id) => inFam.set(id, n)));
+    const rows = [], seen = new Set();
+    for (const s of menuSections()) for (const i of s.items) {
+      if (seen.has(i.id)) continue;
+      const place = L.MOVE[i.id] || L.SECTION[s.key] || ["meals", "main"];
+      const fn = inFam.get(i.id);
+      if (fn !== undefined) {
+        const f = L.FAMILIES[fn], items = f.ids.map((id) => S.byId.get(id)).filter(Boolean);
+        items.forEach((x) => seen.add(x.id));
+        rows.push({ key: "f" + fn, items, fam: f, group: place[0], sub: place[1], prot: L.protein(f.en) });
+      } else {
+        seen.add(i.id);
+        rows.push({ key: "i" + i.id, items: [i], fam: null, group: place[0], sub: place[1], prot: L.protein(N(i).en || i.raw) });
+      }
+    }
+    return rows;
   }
+  const PROT_GROUPS = ["sand", "meals", "share"];
+  const rowName = (r) => (r.fam ? r.fam[S.lang] : name(r.items[0]));
+  const rowSub = (r, i) => desc(i) || (r.fam ? "" : alt(i));
+  const pickOf = (r) => S.pick[r.key] || r.items[0].id;
+  function rowHtml(r, k) {
+    const id = pickOf(r), i = S.byId.get(id), n = r.items.reduce((s, x) => s + countIn(x.id), 0), sub = rowSub(r, i);
+    const im = imgHtml(i) || imgHtml(r.items.find((x) => photoId(x)) || i), icon = r.sub === "grill" ? "🍢" : (L.GROUPS.find((g) => g.id === r.group) || {}).icon || "";
+    const chips = r.fam ? `<div class="sizes" role="radiogroup">${r.items.map((x, j) => `<button type="button" role="radio" data-pick="${esc(x.id)}" aria-checked="${x.id === id}" class="${countIn(x.id) ? "has" : ""}">${esc(r.fam.labels[r.fam.ids.indexOf(x.id)][S.lang === "en" ? 0 : 1])}</button>`).join("")}</div>` : "";
+    return `<div class="dish ${n ? "in-cart" : ""}" data-row="${esc(r.key)}" data-open="${esc(id)}" data-ids="${esc(r.items.map((x) => x.id).join(" "))}" style="animation-delay:${Math.min(k, 8) * 30}ms">
+      <div class="ph ${im ? "" : "none"}">${im || icon}</div>
+      <div class="nm"><b>${esc(rowName(r))}</b>${sub ? `<small>${esc(sub)}</small>` : ""}${chips}</div>
+      <div class="pr"><span class="price">${money(i.price)}</span>${addBtn(i, countIn(id))}</div></div>`;
+  }
+  const rowText = (r) => r.items.map((i) => `${i.raw} ${N(i).en || ""} ${N(i).ar || ""} ${N(i).d_en || ""} ${N(i).d_ar || ""}`).join(" ") + (r.fam ? ` ${r.fam.en} ${r.fam.ar}` : "");
   function renderMenu() {
     if (!S.data) return;
+    ROWS = ROWS || buildRows();
     const q = S.q.trim().toLowerCase();
-    const secs = (q ? S.data.sections : menuSections()).map((s) => ({ s, items: q ? s.items.filter((i) => `${i.raw} ${N(i).en || ""} ${N(i).ar || ""} ${N(i).d_en || ""} ${N(i).d_ar || ""} ${secName(s)}`.toLowerCase().includes(q)) : s.items })).filter((x) => x.items.length);
-    $("#cats").innerHTML = menuSections().map((s, k) => `<button type="button" class="cat-chip ${k === 0 ? "on" : ""}" data-go="${esc(s.key)}">${esc(secName(s))}</button>`).join("");
-    $("#menuBody").innerHTML = secs.map(({ s, items }) => `<section class="sect" data-sec="${esc(s.key)}">
-      <div class="sect-h"><h3>${esc(secName(s))}</h3><small>${items.length}</small></div>
-      <div class="list">${items.map(dishHtml).join("")}</div></section>`).join("");
-    $("#empty").hidden = secs.length > 0;
+    const ok = (r) => (!q || rowText(r).toLowerCase().includes(q)) && (S.prot === "all" || !PROT_GROUPS.includes(r.group) || r.prot.includes(S.prot));
+    $$("#prot button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.prot === S.prot)));
+    $("#cats").innerHTML = L.GROUPS.map((g, k) => `<button type="button" class="cat-chip ${k === 0 ? "on" : ""}" data-go="${g.id}"><span aria-hidden="true">${g.icon}</span> ${esc(gName(g))}</button>`).join("");
+    let k = 0, shown = 0;
+    $("#menuBody").innerHTML = L.GROUPS.map((g) => {
+      const subs = g.subs.map(([sid, en, ar]) => [S.lang === "en" ? en : ar, ROWS.filter((r) => r.group === g.id && r.sub === sid && ok(r))]).filter(([, rs]) => rs.length);
+      const n = subs.reduce((s, [, rs]) => s + rs.length, 0); shown += n;
+      if (!n) return "";
+      return `<section class="sect" data-sec="${g.id}">
+        <div class="sect-h"><span class="g-ic" aria-hidden="true">${g.icon}</span><h3>${esc(gName(g))}</h3><small>${n}</small></div>
+        ${subs.map(([label, rs]) => `<div class="sub"><h4>${esc(label)}</h4><div class="list">${rs.map((r) => rowHtml(r, k++)).join("")}</div></div>`).join("")}</section>`;
+    }).join("");
+    $("#empty").hidden = shown > 0;
     observeSections();
   }
+  $("#prot").addEventListener("click", (e) => { const b = e.target.closest("[data-prot]"); if (!b) return; S.prot = b.dataset.prot; vibrate(8); renderMenu(); if (scrollY > menuTop() + 40) scrollTo({ top: menuTop(), behavior: "auto" }); });
+  // Picking a size changes the price and what + adds, right on the card.
+  $("#menuBody").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-pick]"); if (!p) return;
+    e.stopPropagation();
+    const row = p.closest("[data-row]"), i = S.byId.get(p.dataset.pick);
+    S.pick[row.dataset.row] = i.id; row.dataset.open = i.id; vibrate(6);
+    $$("[data-pick]", row).forEach((b) => b.setAttribute("aria-checked", String(b === p)));
+    const pr = $(".pr .price", row); pr.textContent = money(i.price); pr.classList.remove("pop"); void pr.offsetWidth; pr.classList.add("pop");
+    $(".ctl", row).outerHTML = addBtn(i, countIn(i.id));
+    const sm = $(".nm small", row), d = desc(i); if (sm) sm.textContent = d; else if (d) $(".nm b", row).insertAdjacentHTML("afterend", `<small>${esc(d)}</small>`);
+  });
   let qT;
   const menuTop = () => $("#menu").getBoundingClientRect().top + scrollY - 50;
   $("#search").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderMenu(); if (scrollY > menuTop() + 200) scrollTo({ top: menuTop(), behavior: "auto" }); }, 150); });
@@ -243,7 +292,9 @@
   }
   function refresh(id) {
     $$(`[data-open="${CSS.escape(id)}"]`).forEach((r) => {
-      const n = countIn(id); r.classList.toggle("in-cart", n > 0);
+      const ids = r.dataset.ids ? r.dataset.ids.split(" ") : [id];
+      r.classList.toggle("in-cart", ids.some((x) => countIn(x) > 0));
+      $$("[data-pick]", r).forEach((b) => b.classList.toggle("has", countIn(b.dataset.pick) > 0));
     });
     const i = S.byId.get(id), n = countIn(id);
     $$(`[data-ctl="${CSS.escape(id)}"]`).forEach((c) => { c.outerHTML = addBtn(i, n); });

@@ -57,7 +57,14 @@
       <div class="sec-head"><h2 id="menuTitle" data-i18n="menuTitle"></h2></div>
       <div class="menu-bar" id="menuBar">
         <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" /></label>
+        <div class="filters">
+        <div class="prot" id="prot" role="tablist" aria-label="Chicken or meat">
+          <button type="button" data-prot="all" data-i18n="protAll"></button>
+          <button type="button" data-prot="chicken"><span aria-hidden="true">🐔</span><span class="pl" data-i18n="protChicken"></span></button>
+          <button type="button" data-prot="meat"><span aria-hidden="true">🥩</span><span class="pl" data-i18n="protMeat"></span></button>
+        </div>
         <nav class="cats" id="cats" aria-label="Sections"></nav>
+        </div>
       </div>
       <div id="menuBody"></div>
       <p class="empty" id="empty" hidden data-i18n="noMatch"></p>
@@ -139,6 +146,7 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="menu-layout.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

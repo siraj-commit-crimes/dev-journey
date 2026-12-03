@@ -287,3 +287,35 @@ img { display: block; max-width: 100%; }
   .dish .ph { width: 68px; height: 68px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .bars i.on b { transform: scaleX(1); } }
+
+/* ===== Menu grouping: 6 groups, headings, sizes on the card, chicken / meat switch ===== */
+.prot { display: flex; gap: 3px; padding: 3px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); }
+.prot button { flex: 1; padding: 8px 10px; border-radius: 99px; font-weight: 700; font-size: 0.88rem; color: var(--ash); transition: background 0.2s, color 0.2s; }
+.prot button[aria-selected="true"] { background: var(--cream); color: var(--coal); }
+.cat-chip span { margin-inline-end: 2px; }
+.sect-h { align-items: center; }
+.g-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 1.4rem; }
+.sub h4 { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; color: var(--ember-2); font-size: 0.9rem; font-weight: 800; }
+.sub h4::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+[dir="rtl"] .sub h4::after { background: linear-gradient(270deg, var(--line), transparent); }
+.dish .nm { min-width: 0; }
+.sizes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.sizes button { padding: 5px 10px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); font-size: 0.78rem; font-weight: 700; color: var(--ash); white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.sizes button[aria-checked="true"] { background: var(--ember); color: #1a0f0a; box-shadow: none; }
+.sizes button.has::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 5px; border-radius: 50%; background: var(--cream); vertical-align: middle; }
+.sizes button[aria-checked="true"].has::after { background: #1a0f0a; }
+.price.pop { animation: pricePop 0.4s var(--spring); }
+@keyframes pricePop { 40% { transform: scale(1.18); } }
+@media (min-width: 760px) { .menu-bar { grid-template-columns: minmax(0, 320px) auto 1fr; } }
+
+/* compact sticky bar: chicken/meat switch and groups share one row */
+.filters { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.filters .prot { flex: none; }
+.filters .prot button { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; font-size: 0.82rem; }
+.filters .cats { flex: 1; min-width: 0; margin: 0; margin-inline-end: -16px; padding: 2px 0; padding-inline-end: 16px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px); mask-image: linear-gradient(90deg, transparent 0, #000 12px); padding-inline-start: 6px; }
+[dir="rtl"] .filters .cats { -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 12px); mask-image: linear-gradient(270deg, transparent 0, #000 12px); }
+.search input { height: 40px; }
+.cat-chip { padding: 7px 12px; font-size: 0.84rem; }
+@media (max-width: 400px) { .filters .prot .pl { display: none; } }
+.dish .ph.none { font-size: 2rem; font-family: inherit; }
+@media (min-width: 760px) { .menu-bar { grid-template-columns: minmax(0, 320px) 1fr; } .filters .cats { margin-inline-end: 0; padding-inline-end: 0; } }
