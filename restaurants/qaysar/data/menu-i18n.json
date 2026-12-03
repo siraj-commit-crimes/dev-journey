@@ -1,0 +1,839 @@
+{
+ "_help": "English and Arabic names (and descriptions) for each dish, keyed by the item ID from their Omega menu. 'who' on offers = me | two | family | party (our guess, used by the offers board filter). 'photo' = show the clean photo of another dish (their offer photos are price posters with old LBP prices). 'poster' = photo has text at the top, so it is cropped. Add new IDs here when tools/update-menu.js lists them.",
+ "sections": {
+  "Sandwiches": [
+   "Sandwiches",
+   "سندويشات"
+  ],
+  "Salad": [
+   "Salads",
+   "سلطات"
+  ],
+  "Burgers": [
+   "Burgers",
+   "برغر"
+  ],
+  "Cold Appetizer": [
+   "Cold mezze",
+   "مقبلات باردة"
+  ],
+  "Hot Appetizer": [
+   "Hot mezze",
+   "مقبلات ساخنة"
+  ],
+  "Grilled Platers": [
+   "Charcoal grills",
+   "مشاوي عالفحم"
+  ],
+  "Grilled Sandwiches": [
+   "Grill sandwiches",
+   "سندويشات مشاوي"
+  ],
+  "Cold Drinks": [
+   "Fresh drinks",
+   "مشروبات باردة"
+  ],
+  "Hot Drinks": [
+   "Hot drinks",
+   "مشروبات ساخنة"
+  ],
+  "EXTRAS": [
+   "Extras",
+   "إضافات"
+  ],
+  "SHAWARMA": [
+   "Shawarma",
+   "شاورما"
+  ],
+  "BROASTED": [
+   "Broasted & crispy",
+   "بروستد وكرسبي"
+  ],
+  "MAIN COURSE": [
+   "Main dishes",
+   "أطباق رئيسية"
+  ],
+  "OFFERS": [
+   "Offers",
+   "عروض"
+  ],
+  "SOFT DRINKS": [
+   "Soft drinks",
+   "مشروبات غازية"
+  ],
+  "M-DESSERT": [
+   "Crepes",
+   "كريب"
+  ]
+ },
+ "items": {
+  "662": {
+   "en": "Potato sandwich",
+   "ar": "سندويش بطاطا",
+   "d_en": "Fries, coleslaw, ketchup",
+   "d_ar": "بطاطا، سلطة ملفوف، كاتشاب"
+  },
+  "130": {
+   "en": "Fries box",
+   "ar": "علبة بطاطا",
+   "d_en": "200 g",
+   "d_ar": "200 غ"
+  },
+  "485": {
+   "en": "Crispy sandwich",
+   "ar": "سندويش كرسبي",
+   "d_en": "Crispy chicken, fries, coleslaw, cocktail sauce",
+   "d_ar": "كرسبي، بطاطا، سلطة ملفوف، كوكتيل صوص"
+  },
+  "431": {
+   "en": "French fries plate",
+   "ar": "صحن بطاطا مقلية",
+   "d_en": "320 g",
+   "d_ar": "320 غ"
+  },
+  "645": {
+   "en": "Crab sandwich",
+   "ar": "سندويش كراب",
+   "d_en": "Tartar, pickles, lettuce",
+   "d_ar": "تارتار، كبيس، ملح، خس"
+  },
+  "772": {
+   "en": "Rizo crispy",
+   "ar": "ريزو كرسبي"
+  },
+  "634": {
+   "en": "Shrimp sandwich",
+   "ar": "سندويش قريدس"
+  },
+  "483": {
+   "en": "Rosto sandwich",
+   "ar": "سندويش روستو",
+   "d_en": "Butter, mayo, mustard, mint, tomato, pickles, lettuce",
+   "d_ar": "زبدة، مايونيز، خردل، نعنع، بندورة، كبيس، خس"
+  },
+  "475": {
+   "en": "Chicken sub",
+   "ar": "سندويش تشكن ساب",
+   "d_en": "Grilled chicken breast, mayo, garlic, mozzarella, corn, pickles, soy · fries + sauce",
+   "d_ar": "صدر دجاج مشوي، مايونيز، ثوم، موزريلا، ذرة، كبيس، صويا · بطاطا وصوص"
+  },
+  "473": {
+   "en": "Francisco sandwich",
+   "ar": "سندويش فرانسيسكو",
+   "d_en": "Chicken fillet, mozzarella, mayo, pickles, lettuce, soy",
+   "d_ar": "فيليه دجاج، موزريلا، مايونيز، كبيس، خس، صويا"
+  },
+  "472": {
+   "en": "Fajita sandwich",
+   "ar": "سندويش فاهيتا",
+   "d_en": "Grilled chicken, mushrooms, peppers, onions, avocado sauce, mozzarella · fries + sauce",
+   "d_ar": "صدر دجاج مشوي، فطر، فليفلة، بصل، صوص أفوكا، موزريلا · بطاطا وصوص"
+  },
+  "646": {
+   "en": "Boneless bomb",
+   "ar": "بونليس بومب",
+   "d_en": "3 crispy, 200 g fries, ranch, BBQ sauce, jalapeño, cheddar",
+   "d_ar": "3 كرسبي، 200 غ بطاطا، رانش، باربيكيو، هالبينو، شيدر"
+  },
+  "775": {
+   "en": "Fajita bomb",
+   "ar": "فاهيتا بومب"
+  },
+  "297": {
+   "en": "Chicken master",
+   "ar": "تشكن ماستر"
+  },
+  "802": {
+   "en": "Al Qaysar box",
+   "ar": "بوكس القيصر"
+  },
+  "480": {
+   "en": "Philadelphia sandwich",
+   "ar": "سندويش فيلادلفيا",
+   "d_en": "Beef fillet, mushrooms, peppers, onions, mayo, fondue",
+   "d_ar": "لحمة فيليه، فطر، فليفلة ملونة، بصل، مايونيز، فونديو"
+  },
+  "481": {
+   "en": "Zinger sandwich",
+   "ar": "سندويش زنجر"
+  },
+  "484": {
+   "en": "Taouk sandwich",
+   "ar": "سندويش طاووق",
+   "d_en": "Garlic, pickles, fries",
+   "d_ar": "ثوم، كبيس، بطاطا"
+  },
+  "411": {
+   "en": "Fattoush, large",
+   "ar": "فتوش كبير"
+  },
+  "412": {
+   "en": "Rocca salad",
+   "ar": "سلطة روكا"
+  },
+  "346": {
+   "en": "Tabbouleh, large",
+   "ar": "تبولة كبير"
+  },
+  "512": {
+   "en": "Caesar salad",
+   "ar": "سلطة سيزر"
+  },
+  "272": {
+   "en": "Chicken Caesar salad",
+   "ar": "سلطة سيزر بالدجاج"
+  },
+  "281": {
+   "en": "Crab salad",
+   "ar": "سلطة كراب"
+  },
+  "115": {
+   "en": "American burger",
+   "ar": "أميركان برغر",
+   "d_en": "120 g beef patty, cheddar, grilled tomatoes and onions, BBQ and cocktail sauce · fries + sauce",
+   "d_ar": "لحمة 120 غ، شيدر، بندورة وبصل مشوي، باربيكيو وكوكتيل صوص · بطاطا وصوص"
+  },
+  "245": {
+   "en": "Lebanese chicken burger",
+   "ar": "برغر دجاج لبناني",
+   "d_en": "Charcoal-grilled chicken, tomatoes, garlic, pickles, lettuce",
+   "d_ar": "دجاج مشوي عالفحم، بندورة، ثوم، كبيس، خس"
+  },
+  "487": {
+   "en": "Lebanese beef burger",
+   "ar": "برغر لحمة لبناني",
+   "d_en": "120 g beef patty, coleslaw, fries, ketchup, mayo · +$3 for a combo (sauce, fries, Pepsi)",
+   "d_ar": "لحمة 120 غ، سلطة ملفوف، بطاطا، كاتشاب، مايونيز · +3$ للكومبو (صوص، بطاطا، بيبسي)"
+  },
+  "307": {
+   "en": "Zinger burger",
+   "ar": "زنجر برغر",
+   "d_en": "+$3 for a combo (sauce, fries, Pepsi)",
+   "d_ar": "+3$ للكومبو (صوص، بطاطا، بيبسي)"
+  },
+  "19": {
+   "en": "Swiss mushroom burger",
+   "ar": "برغر سويس مشروم",
+   "d_en": "150 g beef patty, sautéed mushrooms, grilled onions, Swiss cheese",
+   "d_ar": "لحمة 150 غ، فطر سوتيه، بصل مشوي، جبنة سويسرية"
+  },
+  "403": {
+   "en": "Hommos",
+   "ar": "حمص"
+  },
+  "509": {
+   "en": "Vine leaves",
+   "ar": "ورق عنب",
+   "d_en": "8 pieces",
+   "d_ar": "8 حبات"
+  },
+  "425": {
+   "en": "Rakakat",
+   "ar": "رقاقات"
+  },
+  "416": {
+   "en": "Batata harra",
+   "ar": "بطاطا حرة"
+  },
+  "423": {
+   "en": "Fried kibbeh",
+   "ar": "كبة مقلية"
+  },
+  "429": {
+   "en": "Shrimps",
+   "ar": "قريدس"
+  },
+  "434": {
+   "en": "Grilled kafta plate",
+   "ar": "صحن كفتة مشوي",
+   "d_en": "4 kafta skewers, grilled tomato and onion, pickles, 2 spicy breads",
+   "d_ar": "4 أسياخ كفتة، بندورة وبصل مشوي، كبيس، 2 خبزة حرة"
+  },
+  "684": {
+   "en": "Grilled wings, 12 pcs",
+   "ar": "جوانح مشوية 12 حبة",
+   "poster": true
+  },
+  "182": {
+   "en": "Grilled wings, 24 pcs",
+   "ar": "جوانح مشوية 24 حبة",
+   "poster": true
+  },
+  "436": {
+   "en": "Red taouk plate",
+   "ar": "صحن طاووق أحمر مشوي",
+   "d_en": "2 taouk skewers, garlic bread, garlic, pickles, fries",
+   "d_ar": "2 سيخ طاووق، خبزة متومة، ثوم، كبيس، بطاطا"
+  },
+  "569": {
+   "en": "Grilled wings, 36 pcs",
+   "ar": "جوانح مشوية 36 حبة",
+   "poster": true
+  },
+  "437": {
+   "en": "Grilled meat plate",
+   "ar": "صحن لحمة مشوي",
+   "d_en": "2 lamb skewers, pickles, onion salad, tomato, spicy bread, hommos",
+   "d_ar": "2 سيخ لحمة، كبيس، بواز، بندورة، خبزة حرة، حمص"
+  },
+  "438": {
+   "en": "Mixed grill, ½ kg",
+   "ar": "نص كيلو مشاوي مشكل",
+   "d_en": "2 kafta, 2 lamb, 2 taouk skewers, fries, spicy bread, garlic, pickles, grilled tomato and onion",
+   "d_ar": "2 سيخ كفتة، 2 لحمة غنم، 2 طاووق، بطاطا، خبزة حرة، ثوم، كبيس، بندورة وبصل مشوي"
+  },
+  "440": {
+   "en": "Grilled meat, 1 kg",
+   "ar": "كيلو لحم مشوي",
+   "d_en": "10 lamb skewers, onion and tomato skewers, pickles, spicy bread, hommos",
+   "d_ar": "10 أسياخ لحمة غنم، سيخ بصل، سيخ بندورة، كبيس، خبزة حرة، حمص"
+  },
+  "442": {
+   "en": "Red taouk, 1 kg",
+   "ar": "كيلو طاووق أحمر مشوي",
+   "d_en": "10 taouk skewers, fries, 2 garlic, hot sauce, pickles, garlic bread",
+   "d_ar": "10 أسياخ طاووق، بطاطا، 2 ثوم، صوص حار، كبيس، خبز متوم"
+  },
+  "444": {
+   "en": "Charcoal chicken",
+   "ar": "فروج عالفحم",
+   "d_en": "2 garlic, 2 pickles, 2 hot sauce, fries",
+   "d_ar": "2 ثوم، 2 كبيس، 2 صوص حار، بطاطا"
+  },
+  "445": {
+   "en": "Half charcoal chicken",
+   "ar": "نص فروج عالفحم",
+   "d_en": "200 g fries, pickles, garlic, hot sauce",
+   "d_ar": "200 غ بطاطا، كبيس، ثوم، صوص حار"
+  },
+  "446": {
+   "en": "Grilled kafta, 1 kg",
+   "ar": "كيلو كفتة مشوي",
+   "d_en": "20 kafta skewers, onion and tomato skewers, pickles, spicy bread, onion salad",
+   "d_ar": "20 سيخ كفتة، سيخ بصل، سيخ بندورة، كبيس، خبزة حرة، بواز"
+  },
+  "443": {
+   "en": "Mixed grill, 1 kg",
+   "ar": "كيلو مشاوي مشكل",
+   "d_en": "4 lamb, 4 taouk, 4 kafta skewers, fries, onion salad, garlic, tomato and onion skewers, pickles",
+   "d_ar": "4 أسياخ لحمة غنم، 4 طاووق، 4 كفتة، بطاطا، بواز، ثوم، سيخ بندورة، سيخ بصل، كبيس"
+  },
+  "395": {
+   "en": "Grilled kebab plate",
+   "ar": "صحن كباب مشوي",
+   "d_en": "4 kebab skewers, grilled tomato and onion, pickles, 2 spicy breads",
+   "d_ar": "4 أسياخ كباب، بندورة وبصل مشوي، كبيس، 2 خبزة حرة"
+  },
+  "402": {
+   "en": "Grilled kebab, 1 kg",
+   "ar": "كيلو كباب مشوي",
+   "d_en": "20 kebab skewers, onion and tomato skewers, pickles, spicy bread, onion salad",
+   "d_ar": "20 سيخ كباب، سيخ بصل، سيخ بندورة، كبيس، خبزة حرة، بواز"
+  },
+  "745": {
+   "en": "Mixed grill plate",
+   "ar": "صحن مشاوي مشكل"
+  },
+  "751": {
+   "en": "Rotisserie chicken + rice + fries",
+   "ar": "فروج غاز + رز + بطاطا"
+  },
+  "845": {
+   "en": "Grilled meat, ½ kg",
+   "ar": "نص كيلو لحمة مشوية"
+  },
+  "848": {
+   "en": "Kebab with cinnamon plate",
+   "ar": "صحن كباب قرفلي"
+  },
+  "448": {
+   "en": "Red taouk sandwich",
+   "ar": "سندويش طاووق أحمر مشوي",
+   "d_en": "Garlic, fries, pickles",
+   "d_ar": "ثوم، بطاطا، كبيس"
+  },
+  "578": {
+   "en": "Kafta sandwich",
+   "ar": "سندويش كفتة"
+  },
+  "583": {
+   "en": "Kebab sandwich",
+   "ar": "سندويش كباب"
+  },
+  "449": {
+   "en": "Grilled meat sandwich",
+   "ar": "سندويش لحمة مشوية",
+   "d_en": "Lamb skewer, grilled tomato and onion, hommos, onion salad",
+   "d_ar": "سيخ لحمة، بندورة مشوية، بصل مشوي، حمص، بواز"
+  },
+  "450": {
+   "en": "Charcoal chicken sandwich",
+   "ar": "سندويش فروج مشوي فحم",
+   "d_en": "Garlic, pickles, 100 g chicken, hot sauce",
+   "d_ar": "ثوم، كبيس، 100 غ دجاج، صوص حار"
+  },
+  "758": {
+   "en": "Lemonade",
+   "ar": "ليموناضة"
+  },
+  "148": {
+   "en": "Minted lemonade",
+   "ar": "ليموناضة بالنعنع"
+  },
+  "213": {
+   "en": "Orange juice",
+   "ar": "عصير برتقال"
+  },
+  "142": {
+   "en": "Turkish coffee, small",
+   "ar": "قهوة تركية صغيرة"
+  },
+  "145": {
+   "en": "Tea",
+   "ar": "شاي"
+  },
+  "199": {
+   "en": "Espresso",
+   "ar": "إسبريسو"
+  },
+  "216": {
+   "en": "Double espresso",
+   "ar": "دبل إسبريسو"
+  },
+  "719": {
+   "en": "Café latte",
+   "ar": "كافيه لاتيه"
+  },
+  "723": {
+   "en": "Mocha",
+   "ar": "موكا"
+  },
+  "489": {
+   "en": "Nescafé",
+   "ar": "نسكافيه"
+  },
+  "490": {
+   "en": "Cappuccino",
+   "ar": "كابتشينو"
+  },
+  "229": {
+   "en": "Extra burger patty",
+   "ar": "قطعة برغر إضافية"
+  },
+  "253": {
+   "en": "Extra cheddar",
+   "ar": "شيدر إضافي"
+  },
+  "254": {
+   "en": "Extra mozzarella",
+   "ar": "موزريلا إضافية"
+  },
+  "258": {
+   "en": "Extra pickles",
+   "ar": "كبيس إضافي"
+  },
+  "259": {
+   "en": "Extra jalapeño",
+   "ar": "هالبينو إضافي"
+  },
+  "464": {
+   "en": "Meat shawarma sandwich",
+   "ar": "سندويش شاورما لحمة",
+   "d_en": "Tarator, onion salad, tomato",
+   "d_ar": "طرطور، بواز، بندورة"
+  },
+  "465": {
+   "en": "Chicken shawarma sandwich",
+   "ar": "سندويش شاورما دجاج",
+   "d_en": "Garlic, pickles",
+   "d_ar": "ثوم، كبيس"
+  },
+  "466": {
+   "en": "Meat shawarma meal",
+   "ar": "وجبة شاورما لحمة",
+   "d_en": "200 g meat shawarma, onion salad, tarator, tomato, pickles, fries",
+   "d_ar": "شاورما لحمة 200 غ، بواز، طرطور، بندورة، كبيس، بطاطا"
+  },
+  "467": {
+   "en": "Chicken shawarma meal",
+   "ar": "وجبة شاورما دجاج",
+   "d_en": "200 g chicken shawarma, fries, garlic, pickles",
+   "d_ar": "شاورما دجاج 200 غ، بطاطا، ثوم، كبيس"
+  },
+  "637": {
+   "en": "Chicken shawarma in markouk",
+   "ar": "مرقوق شاورما دجاج",
+   "d_en": "Garlic, pickles, fries",
+   "d_ar": "ثوم، كبيس، بطاطا"
+  },
+  "638": {
+   "en": "Al Qaysar chicken markouk meal",
+   "ar": "وجبة مرقوق شاورما دجاج القيصر"
+  },
+  "639": {
+   "en": "Meat shawarma in markouk",
+   "ar": "مرقوق شاورما لحمة"
+  },
+  "640": {
+   "en": "Al Qaysar meat markouk meal",
+   "ar": "وجبة مرقوق شاورما لحمة القيصر",
+   "d_en": "Fries, shawarma, garlic, pickles",
+   "d_ar": "بطاطا، شاورما، ثوم، كبيس"
+  },
+  "651": {
+   "en": "Meat shawarma, ½ kg",
+   "ar": "نص كيلو شاورما لحمة"
+  },
+  "652": {
+   "en": "Chicken doner",
+   "ar": "دونر دجاج"
+  },
+  "654": {
+   "en": "Beef doner",
+   "ar": "دونر لحمة"
+  },
+  "741": {
+   "en": "Chicken shawarma, 1 kg",
+   "ar": "كيلو شاورما دجاج"
+  },
+  "769": {
+   "en": "Rizo shawarma",
+   "ar": "ريزو شاورما"
+  },
+  "754": {
+   "en": "Chicken shawarma ½ kg + fries",
+   "ar": "نص كيلو شاورما دجاج + بطاطا",
+   "d_en": "Garlic and pickles",
+   "d_ar": "ثوم وكبيس",
+   "poster": true
+  },
+  "289": {
+   "en": "Broasted, 4 pcs",
+   "ar": "بروستد 4 قطع",
+   "d_en": "Coleslaw, pickles, fries, garlic",
+   "d_ar": "سلطة مايونيز، كبيس، بطاطا، ثوم"
+  },
+  "290": {
+   "en": "Broasted, 8 pcs",
+   "ar": "بروستد 8 قطع",
+   "d_en": "2 coleslaw, 2 pickles, 320 g fries, garlic, 2 hot sauce",
+   "d_ar": "2 سلطة مايونيز، 2 كبيس، 320 غ بطاطا، ثوم، 2 صوص حار"
+  },
+  "774": {
+   "en": "Crispy, 3 pcs",
+   "ar": "كرسبي 3 قطع",
+   "poster": true,
+   "photo": "772"
+  },
+  "291": {
+   "en": "Crispy meal, 5 pcs",
+   "ar": "وجبة كرسبي 5 قطع",
+   "d_en": "Crispy, fries, coleslaw, garlic, pickles",
+   "d_ar": "كرسبي، بطاطا، سلطة مايونيز، ثوم، كبيس",
+   "poster": true,
+   "photo": "772"
+  },
+  "513": {
+   "en": "Crispy, 10 pcs",
+   "ar": "كرسبي 10 قطع",
+   "poster": true,
+   "photo": "772"
+  },
+  "389": {
+   "en": "Kabsa rice plate",
+   "ar": "صحن رز كبسة"
+  },
+  "321": {
+   "en": "Fettuccine",
+   "ar": "فيتوتشيني"
+  },
+  "495": {
+   "en": "Swiss mushroom chicken",
+   "ar": "دجاج سويس مشروم"
+  },
+  "261": {
+   "en": "Swiss mushroom steak",
+   "ar": "ستيك سويس مشروم",
+   "d_en": "200 g grilled steak with mushroom sauce, fries and sautéed veggies",
+   "d_ar": "200 غ ستيك مشوي مع صوص الفطر، بطاطا وخضار سوتيه"
+  },
+  "709": {
+   "en": "Chicken kabsa mansaf, serves 15",
+   "ar": "منسف رز كبسة مع دجاج - 15 شخص"
+  },
+  "708": {
+   "en": "Lamb & rice mansaf, serves 15",
+   "ar": "منسف رز خاروف مع لحمة - 15 شخص"
+  },
+  "839": {
+   "en": "Shrimp clay pot",
+   "ar": "فخارة قريدس",
+   "d_en": "1 kg grilled shrimp with sauce",
+   "d_ar": "كيلو قريدس مشوي مع صوص"
+  },
+  "841": {
+   "en": "Wings clay pot",
+   "ar": "فخارة جوانح"
+  },
+  "698": {
+   "en": "1½ charcoal chickens + fries + sides",
+   "ar": "فروج ونص عالفحم + بطاطا + سرفيس",
+   "who": "party",
+   "poster": true,
+   "photo": "444"
+  },
+  "699": {
+   "en": "1½ broasted chickens + fries + sides",
+   "ar": "فروج ونص بروستد + بطاطا + سرفيس",
+   "who": "party",
+   "poster": true,
+   "photo": "290"
+  },
+  "628": {
+   "en": "Rotisserie chicken + rice + fries",
+   "ar": "فروج غاز + رز + بطاطا",
+   "d_en": "Rotisserie chicken, fries, rice, garlic and pickles",
+   "d_ar": "فروج غاز، بطاطا، رز، ثوم وكبيس",
+   "who": "family",
+   "photo": "751"
+  },
+  "683": {
+   "en": "2 rotisserie chickens + rice + fries",
+   "ar": "فروجين عالغاز مع رز وبطاطا",
+   "d_en": "2 rotisserie chickens, kabsa rice, fries, full sides",
+   "d_ar": "فروجين عالغاز، رز كبسة، بطاطا، سرفيس كامل",
+   "who": "party",
+   "poster": true,
+   "photo": "751"
+  },
+  "712": {
+   "en": "Double chicken markouk meal",
+   "ar": "وجبة شاورما دجاج مرقوق دوبل",
+   "who": "me",
+   "poster": true,
+   "photo": "637"
+  },
+  "617": {
+   "en": "5 chicken shawarma",
+   "ar": "5 شاورما دجاج",
+   "who": "family",
+   "poster": true,
+   "photo": "465"
+  },
+  "649": {
+   "en": "2 chicken doner",
+   "ar": "2 دونر شاورما دجاج",
+   "who": "two",
+   "poster": true,
+   "photo": "652"
+  },
+  "619": {
+   "en": "Any 2 snack sandwiches",
+   "ar": "أي 2 سندويش سناك",
+   "who": "two",
+   "poster": true,
+   "photo": "475"
+  },
+  "746": {
+   "en": "2 Lebanese burgers",
+   "ar": "2 برغر لبناني",
+   "who": "two",
+   "poster": true,
+   "photo": "487"
+  },
+  "765": {
+   "en": "Double meat markouk meal",
+   "ar": "وجبة شاورما لحمة مرقوق دوبل",
+   "who": "two",
+   "poster": true,
+   "photo": "639"
+  },
+  "671": {
+   "en": "Broasted 8 + 5 crispy",
+   "ar": "بروستد 8 + 5 كرسبي",
+   "who": "family",
+   "poster": true,
+   "photo": "290"
+  },
+  "827": {
+   "en": "Shawarma mix offer",
+   "ar": "عرض شاورما مشكل",
+   "who": "two",
+   "photo": "466"
+  },
+  "667": {
+   "en": "Mixed grill plate (8 skewers)",
+   "ar": "صحن مشاوي مشكل (8 أسياخ)",
+   "d_en": "2 kafta, 2 kebab, 2 lamb, 2 taouk skewers, fries, spicy bread, garlic, pickles, grilled tomato and onion",
+   "d_ar": "2 سيخ كفتة، 2 كباب، 2 لحمة غنم، 2 طاووق، بطاطا، خبزة حرة، ثوم، كبيس، بندورة وبصل",
+   "who": "family",
+   "poster": true,
+   "photo": "745"
+  },
+  "621": {
+   "en": "Crispy, 15 pcs",
+   "ar": "كرسبي 15 قطعة",
+   "who": "party",
+   "poster": true,
+   "photo": "772"
+  },
+  "747": {
+   "en": "Half rotisserie chicken",
+   "ar": "نص فروج غاز",
+   "who": "me",
+   "photo": "751"
+  },
+  "766": {
+   "en": "2 fajita sandwiches",
+   "ar": "2 سندويش فاهيتا",
+   "who": "two",
+   "poster": true,
+   "photo": "472"
+  },
+  "770": {
+   "en": "2 grill sandwiches",
+   "ar": "2 سندويش مشاوي",
+   "who": "two",
+   "poster": true
+  },
+  "773": {
+   "en": "2 Zinger burgers",
+   "ar": "2 زنجر برغر",
+   "who": "two",
+   "poster": true,
+   "photo": "307"
+  },
+  "794": {
+   "en": "Crispy, 5 pcs",
+   "ar": "كرسبي 5 قطع",
+   "who": "me",
+   "poster": true,
+   "photo": "772"
+  },
+  "814": {
+   "en": "Shawarma box (12)",
+   "ar": "بوكس شاورما (12)",
+   "d_en": "4 chicken, 4 beef and 4 doner shawarma",
+   "d_ar": "4 شاورما دجاج، 4 لحمة و4 دونر",
+   "who": "party",
+   "photo": "466"
+  },
+  "849": {
+   "en": "Rotisserie chicken, no sides",
+   "ar": "فروج غاز بلا سرفيس",
+   "d_en": "Garlic, spicy garlic, pickles",
+   "d_ar": "توم، توم حر، كبيس",
+   "who": "family",
+   "photo": "751"
+  },
+  "882": {
+   "en": "3 chicken shawarma",
+   "ar": "3 شاورما دجاج",
+   "who": "me",
+   "photo": "465"
+  },
+  "883": {
+   "en": "Family offer",
+   "ar": "عرض العيلة",
+   "d_en": "Half rotisserie + half broasted + half charcoal chicken",
+   "d_ar": "نص غاز + نص بروستد + نص فحم",
+   "who": "party",
+   "photo": "444"
+  },
+  "884": {
+   "en": "Snack offer",
+   "ar": "عرض سناك",
+   "d_en": "Any 2 snack sandwiches + 2 Pepsi + fries box",
+   "d_ar": "أي 2 سندويش سناك + 2 بيبسي + علبة بطاطا",
+   "who": "two",
+   "photo": "646"
+  },
+  "885": {
+   "en": "Chicken fahem + zaghloul",
+   "ar": "فروج فحم + زغلول",
+   "who": "party",
+   "photo": "444"
+  },
+  "886": {
+   "en": "Shrimp pot + wings pot",
+   "ar": "فخارة قريدس وفخارة جوانح",
+   "d_en": "1 kg shrimp and 1 kg wings with sauce",
+   "d_ar": "كيلو قريدس مع كيلو جوانح وصوص",
+   "who": "party"
+  },
+  "887": {
+   "en": "Charcoal chicken + 24 grilled wings",
+   "ar": "فروج فحم + 24 جوانح مشوي",
+   "who": "family",
+   "photo": "444"
+  },
+  "888": {
+   "en": "8 broasted + 8 crispy",
+   "ar": "8 بروستد + 8 كرسبي",
+   "who": "family",
+   "photo": "290"
+  },
+  "889": {
+   "en": "3 large chicken markouk",
+   "ar": "3 مرقوق دجاج كبير",
+   "who": "family",
+   "photo": "637"
+  },
+  "154": {
+   "en": "Pepsi",
+   "ar": "بيبسي"
+  },
+  "202": {
+   "en": "Pepsi Diet",
+   "ar": "بيبسي دايت"
+  },
+  "203": {
+   "en": "7UP",
+   "ar": "سفن أب"
+  },
+  "204": {
+   "en": "7UP Diet",
+   "ar": "سفن أب دايت"
+  },
+  "205": {
+   "en": "Mirinda",
+   "ar": "ميراندا"
+  },
+  "200": {
+   "en": "Water, small",
+   "ar": "مياه صغيرة"
+  },
+  "201": {
+   "en": "Water, large",
+   "ar": "مياه كبيرة"
+  },
+  "217": {
+   "en": "Sparkling water",
+   "ar": "مياه غازية"
+  },
+  "151": {
+   "en": "Ayran",
+   "ar": "لبن عيران"
+  },
+  "710": {
+   "en": "Boom Boom",
+   "ar": "بوم بوم"
+  },
+  "711": {
+   "en": "Dark Blue",
+   "ar": "دارك بلو"
+  },
+  "714": {
+   "en": "Nutella crepe",
+   "ar": "كريب نوتيلا"
+  },
+  "716": {
+   "en": "Lotus crepe",
+   "ar": "كريب لوتس"
+  },
+  "717": {
+   "en": "Oreo crepe",
+   "ar": "كريب أوريو"
+  }
+ }
+}

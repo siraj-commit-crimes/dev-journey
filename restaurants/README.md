@@ -10,11 +10,12 @@ Interactive restaurant websites. Each restaurant lives in its own folder.
 | Station | https://station-demo.mahmoudhaidar.workers.dev/ |
 | Food Bae | https://foodbae-demo.mahmoudhaidar.workers.dev/ |
 | Khalifeh | https://khalifeh-demo.mahmoudhaidar.workers.dev/ |
+| Al Qaysar | https://qaysar-demo.mahmoudhaidar.workers.dev/ |
 
 Publish or update a site with one command (needs a Cloudflare API token, "Edit Cloudflare Workers" template):
 
 ```
-./restaurants/deploy/deploy.sh blaze      # or station / foodbae / khalifeh
+./restaurants/deploy/deploy.sh blaze      # or station / foodbae / khalifeh / qaysar
 ```
 
 For a **pitch link**, add `--demo`: the link asks for a password, stops working after 7 days, shows a "Demo by Siraj · not for public use" strip, turns ordering/WhatsApp/call buttons into a demo notice, and ships scrambled (minified) code. The password is printed once at the end. Options: `DEMO_DAYS=14`, `DEMO_PASSWORD=...`, `DEMO_NAME=...`.
@@ -32,6 +33,7 @@ noindex header, and for Blaze adds the `/api/menu` live-menu proxy. All demos ar
 | Station / المحطة (Lebanese resto-café, 10 branches) | `station/` | Redesign pitch demo |
 | Food Bae (burgers, zingers, Fit Bae, Beirut) | `foodbae/` | Redesign pitch demo (draft) |
 | Khalifeh (Lebanese restaurant, manakish to grills) | `khalifeh/` | Redesign pitch demo (draft) |
+| Al Qaysar (grills, shawarma, broasted, Chiyah) | `qaysar/` | Redesign pitch demo (draft) |
 
 ## Blaze
 
@@ -103,4 +105,18 @@ Lebanese restaurant (manakish, mezze, grills, shawarma, juices, argileh). Pitch:
 - **Opening hours and the time-of-day grouping** (which sections show in the morning, lunch, afternoon, night).
 - **English dish names** in `data/menu-en.json`.
 - **Address / branches / phone:** not on their page; the footer only links Facebook and Instagram.
+
+## Al Qaysar
+
+Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegasoftware.ca/smokerbae; Instagram SmokerBae.lb). Pitch: **"Caesar's Table"**, built from their Instagram look: wine-red, olive and gold, their logo in a gold medallion with a laurel wreath, gold calligraphy "مطعم القيصر". Offers are **Royal Decrees** on parchment scrolls with wax-seal prices, filtered by "The king alone / King & queen / Royal family / Gathering of kings".
+
+- **Menu:** `data/menu.json`, the take-away menu from their Omega page (145 items; argileh left out). Refresh with `node tools/update-menu.js` (opens their page in a browser, since their menu API needs a browser session). It lists any new item that still needs names.
+- **Names:** `data/menu-i18n.json`, English + Arabic per item ID, with descriptions. Offer `who` (me / two / family / party) is our guess. Their offer photos are posters with old LBP prices, so `photo` points each offer at a clean photo of the matching dish.
+- **Ordering:** WhatsApp to 70 999 321 with both names; checkout mentions cash or Whish Money.
+
+### Things to confirm with Al Qaysar before going live
+- **WhatsApp:** is 70 999 321 on WhatsApp? (`WHATSAPP` in `qaysar/app.js`)
+- **Whish number:** 70 678 929 is from their Whish post.
+- **English and Arabic names**, the chef's picks (`CHEF_PICKS`) and the offer groups (`who`).
+- **Photos:** their Instagram photos (dark, moody) would look better than the white studio shots from the menu page.
 

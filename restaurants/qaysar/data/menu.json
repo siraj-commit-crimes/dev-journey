@@ -1,0 +1,1012 @@
+{
+ "source": "https://menu.omegasoftware.ca/smokerbae",
+ "updated": "2026-12-03",
+ "currency": "USD",
+ "sections": [
+  {
+   "key": "OFFERS",
+   "items": [
+    {
+     "id": "698",
+     "price": 20,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/farouj-w-nos-fahem.jpg",
+     "raw": "فروج و نص عالفحم+ بطاطا+سرفيس"
+    },
+    {
+     "id": "699",
+     "price": 20,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/broasted.jpg",
+     "raw": "فروج و نص بروستد +بطاطا + سرفيس"
+    },
+    {
+     "id": "628",
+     "price": 10,
+     "img": null,
+     "raw": "فروج غاز+رز+بطاطا",
+     "desc": "فروج غاز+ بطاطا + رز+ثوم و كبيس"
+    },
+    {
+     "id": "683",
+     "price": 18.88,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/faroujen-8az.jpg",
+     "raw": "فروجين عالغاز مع رز و بطاطا",
+     "desc": "فروجين عالغاز,رز كبسة, بطاطا, سرفيس كامل"
+    },
+    {
+     "id": "712",
+     "price": 6.66,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/double-djej.jpg",
+     "raw": "وجبة شاورما دجاج مرقوق دوبل"
+    },
+    {
+     "id": "617",
+     "price": 10,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/3-shawarma.jpg",
+     "raw": "5 شاورما دجاج"
+    },
+    {
+     "id": "649",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/2-doner-djej.jpg",
+     "raw": "دونر شاورما دجاج 2",
+     "desc": "دونر شاورما دجاج 2"
+    },
+    {
+     "id": "619",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/2-snack.jpg",
+     "raw": "SNACK SAND OFFER",
+     "desc": "ANY 2 SNACK SANDWICH"
+    },
+    {
+     "id": "746",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/lebanese-offer.jpg",
+     "raw": "2 LEBANESE BURGER"
+    },
+    {
+     "id": "765",
+     "price": 11.11,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20250625-wa0160.jpg",
+     "raw": "وجبة شاورما لحمة مرقرق دوبل"
+    },
+    {
+     "id": "671",
+     "price": 20,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/5-crispy-8-broasted.jpg",
+     "raw": "5 بروستد 8 + كرسبي"
+    },
+    {
+     "id": "827",
+     "price": 11.11,
+     "img": null,
+     "raw": "Shawarma mix offer"
+    },
+    {
+     "id": "667",
+     "price": 16.66,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/8-mashewe.jpg",
+     "raw": "صحن مشاوي مشكل(8)",
+     "desc": "سيخ كفتة2 , 2سيخ كباب, 2 سيخ لحمة غنم,2سيخ طاووق ,بطاطا, خبزة حرة, ثوم, كبيس, بندورة و بصل مشوي"
+    },
+    {
+     "id": "621",
+     "price": 20,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/15-crispy.jpg",
+     "raw": "كرسبي 15 قطع"
+    },
+    {
+     "id": "747",
+     "price": 6.11,
+     "img": null,
+     "raw": "نص فروج غاز"
+    },
+    {
+     "id": "766",
+     "price": 8.88,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/2-fahita.jpg",
+     "raw": "2 FAHITA SANDWICHES"
+    },
+    {
+     "id": "770",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/2-mashewe.jpg",
+     "raw": "2 سندويش مشاوي"
+    },
+    {
+     "id": "773",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/zinger-offer.jpg",
+     "raw": "2 ZINGER BURGER"
+    },
+    {
+     "id": "794",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20250715-wa0154.jpg",
+     "raw": "كرسبي 5 قطع"
+    },
+    {
+     "id": "814",
+     "price": 16.66,
+     "img": null,
+     "raw": "SHAWARMA BOX",
+     "desc": "4 shawarma chicken 4 shawarma beef 4 shawarma doner"
+    },
+    {
+     "id": "849",
+     "price": 7.22,
+     "img": null,
+     "raw": "فروج غاز بلا سرفيس",
+     "desc": "توم-توم حر-كبيس"
+    },
+    {
+     "id": "882",
+     "price": 5.55,
+     "img": null,
+     "raw": "3 شاورما دجاح"
+    },
+    {
+     "id": "883",
+     "price": 20,
+     "img": null,
+     "raw": "FAMILY OFFER",
+     "desc": "نص غاز+ نص بروستد + نص فحم"
+    },
+    {
+     "id": "884",
+     "price": 11.11,
+     "img": null,
+     "raw": "SNACK OFFER NEW",
+     "desc": "ANY 2 SNACK SAND+PEPSI 2 + FRIES BOX"
+    },
+    {
+     "id": "885",
+     "price": 20,
+     "img": null,
+     "raw": "CHICKEN FAHEM+ZAGHLOUL"
+    },
+    {
+     "id": "886",
+     "price": 30,
+     "img": null,
+     "raw": "فخارة قريدس و فخارة جوانح",
+     "desc": "كيلو قريدس مع كيلو جوانح و صوص"
+    },
+    {
+     "id": "887",
+     "price": 16.66,
+     "img": null,
+     "raw": "فروج فحم+24 جوانح مشوي"
+    },
+    {
+     "id": "888",
+     "price": 16.66,
+     "img": null,
+     "raw": "8 BROASTED + 8 CRISPY"
+    },
+    {
+     "id": "889",
+     "price": 10,
+     "img": null,
+     "raw": "3 مرقوق دجاج كبير"
+    }
+   ]
+  },
+  {
+   "key": "SHAWARMA",
+   "items": [
+    {
+     "id": "464",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/1001766469.jpg",
+     "raw": "سندويش شاورما لحمة",
+     "desc": "طرطور, بواز,بندورة"
+    },
+    {
+     "id": "465",
+     "price": 2.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20260605-wa0111.jpg",
+     "raw": "سندويش شاورما دجاج",
+     "desc": "ثوم , كبيس"
+    },
+    {
+     "id": "466",
+     "price": 11.11,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/shawarma-lahme-wajbe.jpg",
+     "raw": "وجبة شاورما لحمة",
+     "desc": "شاورما لحمة 200 غرام,بواز, طرطور,شرحات بندورة,كبيس, بطاطا"
+    },
+    {
+     "id": "467",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/shawarma-wajbe.jpg",
+     "raw": "وجبة شاورما دجاج",
+     "desc": ",شاورما دجاج 200 غرام,بطاطا, ثوم , كبيس"
+    },
+    {
+     "id": "637",
+     "price": 4.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/1001765734.jpg",
+     "raw": "مرقوق شاورما دجاج",
+     "desc": "ثوم, كبيس, بطاطا"
+    },
+    {
+     "id": "638",
+     "price": 7.22,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20260605-wa0137.jpg",
+     "raw": "وجبة مرقوق شاورما دجاج القيصر"
+    },
+    {
+     "id": "639",
+     "price": 6,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/1001765735.jpg",
+     "raw": "مرقوق شاورما لحمة"
+    },
+    {
+     "id": "640",
+     "price": 8.33,
+     "img": null,
+     "raw": "وجبة مرقوق شاورما لحمة القيصر",
+     "desc": "بطاطا, شاورما, ثوم,كبيس"
+    },
+    {
+     "id": "651",
+     "price": 24.44,
+     "img": null,
+     "raw": "نص كيلو شاورما لحمة"
+    },
+    {
+     "id": "652",
+     "price": 4.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/doner-chicken.jpg",
+     "raw": "DONER CHICKEN دجاج دونر"
+    },
+    {
+     "id": "654",
+     "price": 6.66,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/1001766470.jpg",
+     "raw": "DONER BEEF دونر لحمة"
+    },
+    {
+     "id": "741",
+     "price": 20,
+     "img": null,
+     "raw": "كيلو شاورما دجاج"
+    },
+    {
+     "id": "769",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/rizo-shawarma.jpg",
+     "raw": "RIZO SHAWARMA"
+    },
+    {
+     "id": "754",
+     "price": 12.22,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20250625-wa0144.jpg",
+     "raw": "نص كيلو شاورما دجاج+ بطاطا",
+     "desc": "ثوم و كبيس"
+    }
+   ]
+  },
+  {
+   "key": "BROASTED",
+   "items": [
+    {
+     "id": "289",
+     "price": 8.33,
+     "img": null,
+     "raw": "BROASTED (4PCS) بروستد (4 قطع)",
+     "desc": "سلطة مايونيز, كبيس, بطاطا , ثوم"
+    },
+    {
+     "id": "290",
+     "price": 14.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/8-broasted.jpg",
+     "raw": "BROASTED (8 PCS) بروستد 8 قطع",
+     "desc": "سلطة مايونيز2, كبيس2, بطاطا 320 غرام , ثوم,2 صوص حر"
+    },
+    {
+     "id": "774",
+     "price": 5.55,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/3-crispy.jpg",
+     "raw": "كرسبي 3 قطع"
+    },
+    {
+     "id": "291",
+     "price": 7.77,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/5-crispy_2.jpg",
+     "raw": "CRISPY MEAL (5PCS) وجبة كرسبي (5 قطع)",
+     "desc": "كرسبي, بطاطا, سلطة مايونيز, ثوم, كبيس"
+    },
+    {
+     "id": "513",
+     "price": 13.33,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/10-crispy.jpg",
+     "raw": "كرسبي 10 قطع"
+    }
+   ]
+  },
+  {
+   "key": "Grilled Platers",
+   "items": [
+    {
+     "id": "434",
+     "price": 9.44,
+     "img": null,
+     "raw": "صحن كفتة مشوي",
+     "desc": "سياخ كفتة 4, بندورة + بصل مشوي + كبيس+ 2 خبزة حرة"
+    },
+    {
+     "id": "684",
+     "price": 6.66,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/whatsapp-image-2025-04-04-at-115559-am.jpg",
+     "raw": "جوانح مشوية 12 حبة"
+    },
+    {
+     "id": "182",
+     "price": 11.11,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20250625-wa0159.jpg",
+     "raw": "جوانح مشوية 24 حبة"
+    },
+    {
+     "id": "436",
+     "price": 8,
+     "img": null,
+     "raw": "صحن طاووق احمر مشوي",
+     "desc": "اسياخ طاووق2 , خبزة متومة, ثوم , كبيس, بطاطا"
+    },
+    {
+     "id": "569",
+     "price": 16.66,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20250719-wa0014.jpg",
+     "raw": "جوانح مشوية 36 حبة"
+    },
+    {
+     "id": "437",
+     "price": 11.11,
+     "img": null,
+     "raw": "صحن لحمة مشوي",
+     "desc": "اسياخ لحمة 2, كبيس, بواز , بندورة, خبزة حرة, حمص"
+    },
+    {
+     "id": "438",
+     "price": 22,
+     "img": null,
+     "raw": "نص كيلو مشاوي مشكل",
+     "desc": "سيخ كفتة2 , 2 سيخ لحمة غنم, 2 سيخ طاووق ,بطاطا, خبزة حرة, ثوم, كبيس, بندورة و بصل مشوي, بطاطا"
+    },
+    {
+     "id": "440",
+     "price": 44.4,
+     "img": null,
+     "raw": "كيلو لحم مشوي",
+     "desc": "اسياخ لحمة غنم 10, سيخ بصل, سيخ بندورة, كبيس, خبزة حرة, حمص"
+    },
+    {
+     "id": "442",
+     "price": 25,
+     "img": null,
+     "raw": "كيلو طاووق احمر مشوي",
+     "desc": "اسياخ طاووق 10, بطاطا,2 ثوم , 1 صوص حار, كبيس, 1 خبز متوم"
+    },
+    {
+     "id": "444",
+     "price": 14.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/farouj-fahem.jpg",
+     "raw": "فروج عالفحم",
+     "desc": "ثوم2 , كبيس 2, صوص حار2, بطاطا"
+    },
+    {
+     "id": "445",
+     "price": 8.33,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/nos-fahem.jpg",
+     "raw": "نصف فروج عالفحم",
+     "desc": "بطاطا 200 غرام, كبيس,ثوم, صوص حار"
+    },
+    {
+     "id": "446",
+     "price": 35,
+     "img": null,
+     "raw": "كيلو كفتة مشوي",
+     "desc": "اسياخ كفتة 20, سيخ بصل, سيخ بندورة, كبيس, خبزة حرة, بواز"
+    },
+    {
+     "id": "443",
+     "price": 40,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/kilo-mashewe-mshakkal.jpg",
+     "raw": "كيلو مشاوي مشكل",
+     "desc": ",بطاطا,اسياخ لحمة غنم 4, 4اسياخ طاووق,4 اسياخ كفتة, بواز, ثوم, سيخ بندورة, سيخ بصل,كبيس"
+    },
+    {
+     "id": "395",
+     "price": 9,
+     "img": null,
+     "raw": "صحن كباب مشوي",
+     "desc": "بندورة + بصل مشوي + كبيس+ 2 خبزة حرة , 4 اسياخ كباب"
+    },
+    {
+     "id": "402",
+     "price": 35,
+     "img": null,
+     "raw": "كيلو كباب مشوي",
+     "desc": "اسياخ كباب 20, سيخ بصل, سيخ بندورة, كبيس, خبزة حرة, بواز"
+    },
+    {
+     "id": "745",
+     "price": 12,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/sahen-mashewe-mix.jpg",
+     "raw": "صحن مشاوي مشكل"
+    },
+    {
+     "id": "751",
+     "price": 11.11,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/farouj-8az.jpg",
+     "raw": "فروج غاز + رز+بطاطا"
+    },
+    {
+     "id": "845",
+     "price": 24.44,
+     "img": null,
+     "raw": "نص كيلو لحمة مشوية"
+    },
+    {
+     "id": "848",
+     "price": 9.44,
+     "img": null,
+     "raw": "صحن كباب قرفلي"
+    }
+   ]
+  },
+  {
+   "key": "Grilled Sandwiches",
+   "items": [
+    {
+     "id": "448",
+     "price": 4,
+     "img": null,
+     "raw": "سندويش طاووق احمر مشوي",
+     "desc": "ثوم, بطاطا, كبيس"
+    },
+    {
+     "id": "578",
+     "price": 4,
+     "img": null,
+     "raw": "سندويش كفتة"
+    },
+    {
+     "id": "583",
+     "price": 4,
+     "img": null,
+     "raw": "سندويش كباب"
+    },
+    {
+     "id": "449",
+     "price": 4.44,
+     "img": null,
+     "raw": "سندويش لحمة مشوية",
+     "desc": "سيخ لحمة,بندورة مشوية, بصل مشوي,حمص, بواز"
+    },
+    {
+     "id": "450",
+     "price": 4,
+     "img": null,
+     "raw": "سندويش فروج مشوي فحم",
+     "desc": "ثوم, كبيس,100غرام دجاج,صوص حار"
+    }
+   ]
+  },
+  {
+   "key": "Burgers",
+   "items": [
+    {
+     "id": "115",
+     "price": 4.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/american-burger2.jpg",
+     "raw": "AMERICAN BURGER",
+     "desc": "Our Juicy Beef Patty 120 grs topped with cheddar cheese, Grilled tomatoes, Grilled onions, BBQ and Cocktail sauce FRIES + SAUCE"
+    },
+    {
+     "id": "245",
+     "price": 4.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/chicken-burger.jpg",
+     "raw": "LEBANESE CHICKEN BURGER",
+     "desc": "Charcoal Grilled Chicken ,fresh tomatoes, Garlic, Pickles, Lettuce."
+    },
+    {
+     "id": "487",
+     "price": 4.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20260608-wa0041.jpg",
+     "raw": "LEBANESE BEEF BURGER",
+     "desc": "Our Juicy Beef Patty 120,Coleslaw, Fries, Ketchup, Mayo. 3$ ADDED FOR COMBO (SAUCE+FRIES+PEPSI)"
+    },
+    {
+     "id": "307",
+     "price": 4.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/1001766468.jpg",
+     "raw": "ZINGER BURGER",
+     "desc": "3$ ADDED FOR COMBO (SAUCE+FRIES+PEPSI)"
+    },
+    {
+     "id": "19",
+     "price": 7,
+     "img": null,
+     "raw": "Swiss Mushrooms Burger",
+     "desc": "Our juicy beef patty 150 grs, with freshly sauteed mushrooms and grilled onions, topped with melted swiss cheese and American mayonnaise FRIES + SAUCE"
+    }
+   ]
+  },
+  {
+   "key": "Sandwiches",
+   "items": [
+    {
+     "id": "662",
+     "price": 2.22,
+     "img": null,
+     "raw": "POTATO SANDWICH",
+     "desc": "بطاطا, سلطة ملفوف, كاتشاب"
+    },
+    {
+     "id": "130",
+     "price": 2.22,
+     "img": null,
+     "raw": "FRIES BOX علبة بطاطا",
+     "desc": "200 G"
+    },
+    {
+     "id": "485",
+     "price": 4.44,
+     "img": null,
+     "raw": "CRISPY SAND كرسبي",
+     "desc": "كرسبي, بطاطا,سلطة ملفوف, كوكتيل صوص"
+    },
+    {
+     "id": "431",
+     "price": 3.55,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/big-fries.jpg",
+     "raw": "FRENCH FRIES PLATE",
+     "desc": "320 G"
+    },
+    {
+     "id": "645",
+     "price": 4.44,
+     "img": null,
+     "raw": "CRAB SAND كراب",
+     "desc": "تارتار,كبيس,ملح, خس"
+    },
+    {
+     "id": "772",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/rizo-crispy_1.jpg",
+     "raw": "RIZO crispy"
+    },
+    {
+     "id": "634",
+     "price": 5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/shrimp-sand.jpg",
+     "raw": "SHRIMP SAND سندويش قريدس"
+    },
+    {
+     "id": "483",
+     "price": 5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/rosto.jpg",
+     "raw": "ROSTO SAND روستو",
+     "desc": "زبدة, مايونيز,خردل,نعنع,بندورة,كبيس, خس"
+    },
+    {
+     "id": "475",
+     "price": 4.44,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/chicken-sub-sand.jpg",
+     "raw": "CHICKEN SUB SAND تشكن ساب",
+     "desc": "صدر دجاج مشوي, مايونيز,ثوم,موزريلا,ذرة ,كبيس, صويا FRIES+SAUCE"
+    },
+    {
+     "id": "473",
+     "price": 4.44,
+     "img": null,
+     "raw": "FRANCISCO SAND فرانسيسكو",
+     "desc": "فيلية دجاج,موزريلا, مايونيز,كبيس,خس,صويا"
+    },
+    {
+     "id": "472",
+     "price": 5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/fahita.jpg",
+     "raw": "FAJITA SAND فاهيتا",
+     "desc": "صدر دجاج مشوي, فطر, فليفلة, بصل, صوص افوكا, موزريلا FRIES+SAUCE"
+    },
+    {
+     "id": "646",
+     "price": 5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/img-20260605-wa0122_1.jpg",
+     "raw": "BONELESS BOMB بونليس بومب",
+     "desc": "3 CRISPY , 200G FRIED POTATO, WRANCH SAUCE, BBQ SAUCE, JALAPINO, CHEDDAR CHEESE"
+    },
+    {
+     "id": "775",
+     "price": 5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/fahita-bomb.jpg",
+     "raw": "FAHITA BOMB"
+    },
+    {
+     "id": "297",
+     "price": 5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/chicken-master.jpg",
+     "raw": "CHICKEN MASTER"
+    },
+    {
+     "id": "802",
+     "price": 16.66,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/1001766467.jpg",
+     "raw": "بوكس القيصر"
+    },
+    {
+     "id": "480",
+     "price": 7,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/philadelphia-sand.jpg",
+     "raw": "PHILADELPHIA SAND فيلادلفيا",
+     "desc": "لحمة فيليه ,فطر,فليفلة ملونة,بصل,مايونيز, فونديل"
+    },
+    {
+     "id": "481",
+     "price": 3.5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/zinger_1.jpg",
+     "raw": "ZINGER SAND زنجر"
+    },
+    {
+     "id": "484",
+     "price": 4.44,
+     "img": null,
+     "raw": "TAOUK SAND طاووق",
+     "desc": "ثوم,كبيس,بطاطا"
+    }
+   ]
+  },
+  {
+   "key": "Cold Appetizer",
+   "items": [
+    {
+     "id": "403",
+     "price": 3.5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/hommos.jpg",
+     "raw": "HOMMOS حمص"
+    },
+    {
+     "id": "509",
+     "price": 4.5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/warak-enab_1.jpg",
+     "raw": "WARAK ENAB ورق عنب",
+     "desc": "8 حبات ورق عنب"
+    }
+   ]
+  },
+  {
+   "key": "Hot Appetizer",
+   "items": [
+    {
+     "id": "425",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/rakakat.jpg",
+     "raw": "RAKAKAT رقاقات"
+    },
+    {
+     "id": "416",
+     "price": 4.5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/batata-harra.jpg",
+     "raw": "BATATA HARRA بطاطا حرة"
+    },
+    {
+     "id": "423",
+     "price": 6.5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/kebbe.jpg",
+     "raw": "FRIED KEBBEH كبة مقلية"
+    },
+    {
+     "id": "429",
+     "price": 9.5,
+     "img": null,
+     "raw": "SHRIMPS قريدس"
+    }
+   ]
+  },
+  {
+   "key": "Salad",
+   "items": [
+    {
+     "id": "411",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/fattouch.jpg",
+     "raw": "FATTOUCH BIG فتوش كبير"
+    },
+    {
+     "id": "412",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/rocca.jpg",
+     "raw": "ROCCA SALAD سلطة الروكا"
+    },
+    {
+     "id": "346",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/tabbouleh_2.jpg",
+     "raw": "TABBOULEH BIG تبولة كبير"
+    },
+    {
+     "id": "512",
+     "price": 5,
+     "img": null,
+     "raw": "CAESAR SALAD سيزر القيصر"
+    },
+    {
+     "id": "272",
+     "price": 7,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/chicken-ceasar.jpg",
+     "raw": "CHICKEN CAESAR SALAD سلطة السيزر بالدجاج"
+    },
+    {
+     "id": "281",
+     "price": 7.5,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/crab-salad_1.jpg",
+     "raw": "CRAB SALAD سلطة الكراب"
+    }
+   ]
+  },
+  {
+   "key": "MAIN COURSE",
+   "items": [
+    {
+     "id": "389",
+     "price": 4,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/kabse-rice.jpg",
+     "raw": "صحن رز كبسة"
+    },
+    {
+     "id": "321",
+     "price": 9,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/fettuccini_1.jpg",
+     "raw": "FETTUCCINI فيتوتشيني"
+    },
+    {
+     "id": "495",
+     "price": 13,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/chicken-mushroom-plate.jpg",
+     "raw": "SWISS MUSHROOM CHICKEN"
+    },
+    {
+     "id": "261",
+     "price": 15,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/beef-mushroom-plate.jpg",
+     "raw": "SWISS MUSHROOM STEAK",
+     "desc": "200 G Of Grilled Steak With Mushroom Sauce Served With Fries And Sautéed Veggies"
+    },
+    {
+     "id": "709",
+     "price": 60,
+     "img": null,
+     "raw": "منسف رز كبسة مع دجاج- 15 اشخاص"
+    },
+    {
+     "id": "708",
+     "price": 80,
+     "img": null,
+     "raw": "منسف رز خاروف مع لحمة -15 اشخاص"
+    },
+    {
+     "id": "839",
+     "price": 25,
+     "img": null,
+     "raw": "فخارة قريدس",
+     "desc": "كيلو قريدس مشوي مع صوص"
+    },
+    {
+     "id": "841",
+     "price": 10,
+     "img": null,
+     "raw": "فخارة جوانح"
+    }
+   ]
+  },
+  {
+   "key": "M-DESSERT",
+   "items": [
+    {
+     "id": "714",
+     "price": 5,
+     "img": null,
+     "raw": "NUTELLA CREPE"
+    },
+    {
+     "id": "716",
+     "price": 5,
+     "img": null,
+     "raw": "LOTUS CREPE"
+    },
+    {
+     "id": "717",
+     "price": 5,
+     "img": null,
+     "raw": "ORIO CREPE"
+    }
+   ]
+  },
+  {
+   "key": "Cold Drinks",
+   "items": [
+    {
+     "id": "758",
+     "price": 2.5,
+     "img": null,
+     "raw": "LEMONADE"
+    },
+    {
+     "id": "148",
+     "price": 3,
+     "img": "https://s3.eu-central-1.amazonaws.com/act.omegapos.com/OmegaCloud/30039/SalesItems/minted-lemonade.jpg",
+     "raw": "Minted Lemonade"
+    },
+    {
+     "id": "213",
+     "price": 3,
+     "img": null,
+     "raw": "Orange Juice"
+    }
+   ]
+  },
+  {
+   "key": "Hot Drinks",
+   "items": [
+    {
+     "id": "142",
+     "price": 2,
+     "img": null,
+     "raw": "Small Turkish Coffee"
+    },
+    {
+     "id": "145",
+     "price": 1.27,
+     "img": null,
+     "raw": "Tea Box"
+    },
+    {
+     "id": "199",
+     "price": 1.5,
+     "img": null,
+     "raw": "Espresso"
+    },
+    {
+     "id": "216",
+     "price": 2,
+     "img": null,
+     "raw": "Double Espresso"
+    },
+    {
+     "id": "719",
+     "price": 3.5,
+     "img": null,
+     "raw": "CAFE LATTE"
+    },
+    {
+     "id": "723",
+     "price": 3.5,
+     "img": null,
+     "raw": "MOCHA"
+    },
+    {
+     "id": "489",
+     "price": 2,
+     "img": null,
+     "raw": "NESCAFE"
+    },
+    {
+     "id": "490",
+     "price": 2.5,
+     "img": null,
+     "raw": "CAPPUCINO"
+    }
+   ]
+  },
+  {
+   "key": "SOFT DRINKS",
+   "items": [
+    {
+     "id": "154",
+     "price": 1.11,
+     "img": null,
+     "raw": "Soft Drinks"
+    },
+    {
+     "id": "202",
+     "price": 1.11,
+     "img": null,
+     "raw": "PEPSI DIET"
+    },
+    {
+     "id": "203",
+     "price": 1.11,
+     "img": null,
+     "raw": "7UP"
+    },
+    {
+     "id": "204",
+     "price": 1.11,
+     "img": null,
+     "raw": "7UP DIET"
+    },
+    {
+     "id": "205",
+     "price": 1.11,
+     "img": null,
+     "raw": "MIRINDA"
+    },
+    {
+     "id": "200",
+     "price": 0.5,
+     "img": null,
+     "raw": "Small Water"
+    },
+    {
+     "id": "201",
+     "price": 1.5,
+     "img": null,
+     "raw": "Large Water"
+    },
+    {
+     "id": "217",
+     "price": 2,
+     "img": null,
+     "raw": "Sparkling Water"
+    },
+    {
+     "id": "151",
+     "price": 1.11,
+     "img": null,
+     "raw": "Ayran Milk"
+    },
+    {
+     "id": "710",
+     "price": 3,
+     "img": null,
+     "raw": "Boom Boom"
+    },
+    {
+     "id": "711",
+     "price": 1.4,
+     "img": null,
+     "raw": "DARK BLUE"
+    }
+   ]
+  },
+  {
+   "key": "EXTRAS",
+   "items": [
+    {
+     "id": "229",
+     "price": 2,
+     "img": null,
+     "raw": "Add Burger Patty"
+    },
+    {
+     "id": "253",
+     "price": 1.5,
+     "img": null,
+     "raw": "ADD CHEDDAR CHEESE"
+    },
+    {
+     "id": "254",
+     "price": 0.75,
+     "img": null,
+     "raw": "ADD MOZZARELLA CHEESE"
+    },
+    {
+     "id": "258",
+     "price": 0.75,
+     "img": null,
+     "raw": "ADD PICKLES"
+    },
+    {
+     "id": "259",
+     "price": 0.75,
+     "img": null,
+     "raw": "ADD JALAPENO"
+    }
+   ]
+  }
+ ]
+}
