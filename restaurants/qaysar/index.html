@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Al Qaysar · مطعم القيصر</title>
   <meta name="description" content="Al Qaysar, Chiyah: shawarma, broasted, charcoal grills and burgers. Full menu and offers in Arabic and English, order on WhatsApp." />
-  <meta name="theme-color" content="#efe3cc" />
+  <meta name="theme-color" content="#3a0d16" />
   <link rel="icon" href="img/logo.webp" />
   <link rel="apple-touch-icon" href="img/icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Alexandria:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Lalezar&family=Alexandria:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- ===== Top bar ===== -->
   <header class="topbar" id="topbar">
-    <a class="logo" href="#top" aria-label="Al Qaysar"><img src="img/logo.webp" alt="Qaysar · Best Lebanese Bite" width="46" height="46" /></a>
+    <a class="logo" href="#top" aria-label="Al Qaysar"><img src="img/logo.webp" alt="Qaysar · Best Lebanese Bite" width="40" height="40" /><span class="cal" lang="ar">مطعم القيصر</span></a>
     <div class="top-actions">
       <button class="lang" id="langBtn" type="button" aria-label="Language">EN</button>
       <button class="bag" id="bagBtn" type="button" aria-label="Your order">
@@ -83,6 +83,9 @@
       <p class="foot" data-i18n="foot"></p>
     </section>
   </main>
+
+  <!-- ===== Complete your meal ===== -->
+  <div class="suggest" id="suggest" hidden></div>
 
   <!-- ===== Order bar ===== -->
   <button class="orderbar" id="orderBar" type="button" hidden>
