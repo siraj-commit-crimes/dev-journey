@@ -18,6 +18,8 @@ Starting my development career — learning with Najdi.
   about, with an analyst request and draft captions in English and Arabic (prototype)
 - [x] [Webinar tasks](webinar_tasks/) — enter a webinar date and get every playbook task
   with its due date, as an Excel tracker, a CSV for Asana and a calendar file
+- [x] [Promo kit](promo_kit/) — fill in a webinar brief and Claude writes the landing page,
+  5 LinkedIn posts, 6 emails, a partner message and the share kit, in English and Arabic
 
 ## Notes
 

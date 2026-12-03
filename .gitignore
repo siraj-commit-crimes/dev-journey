@@ -3,3 +3,4 @@ trend_radar/output/
 __pycache__/
 .pytest_cache/
 webinar_tasks/output/
+promo_kit/output/
