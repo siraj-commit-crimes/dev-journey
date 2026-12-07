@@ -319,3 +319,4 @@ img { display: block; max-width: 100%; }
 @media (max-width: 400px) { .filters .prot .pl { display: none; } }
 .dish .ph.none { font-size: 2rem; font-family: inherit; }
 @media (min-width: 760px) { .menu-bar { grid-template-columns: minmax(0, 320px) 1fr; } .filters .cats { margin-inline-end: 0; padding-inline-end: 0; } }
+.find-word { font-size: 5.2rem; line-height: 1.25; } .find-card h2 { margin-top: 2px; line-height: 1.25; }
