@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tropicana · أطيب خبصة</title>
+  <meta name="description" content="Tropicana: burgers, crispy, taouk and arayes. Six branches, full menu in Arabic and English, order on WhatsApp." />
+  <meta name="theme-color" content="#f39220" />
+  <link rel="icon" href="img/icon-180.png" />
+  <link rel="apple-touch-icon" href="img/icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Changa:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Top bar ===== -->
+  <header class="topbar" id="topbar">
+    <a class="logo" href="#top" aria-label="Tropicana"><img src="img/logo.webp" alt="Tropicana · Flavorful moments" width="120" height="41" /></a>
+    <div class="top-actions">
+      <button class="chip-branch" id="branchBtn" type="button"><span aria-hidden="true">📍</span> <b id="branchName"></b></button>
+      <button class="round" id="langBtn" type="button" aria-label="Language">EN</button>
+      <button class="round bag" id="bagBtn" type="button" aria-label="Your order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
+        <span class="bag-n" id="bagN" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== Hero: أطيب خبصة ===== -->
+    <section class="hero">
+      <h1><span class="h1a" data-i18n="h1a"></span><span class="h1b" data-i18n="h1b"></span></h1>
+      <p class="sub" data-i18n="sub"></p>
+      <div class="hero-plate">
+        <button type="button" class="plate" id="heroPlate" aria-label="Today's khabsa"></button>
+        <span class="sticker" data-i18n="today"></span>
+      </div>
+      <div class="hero-pick" id="heroPick"></div>
+    </section>
+    <svg class="drip" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h390v14c-12 0-12 20-24 20s-10-14-22-14-12 24-26 24-12-22-26-22-10 12-22 12-12-18-26-18-12 26-28 26-12-20-24-20-12 14-26 14-10-22-24-22-12 18-26 18-12-12-24-12-12 22-26 22S50 20 38 20 22 32 10 32 0 20 0 20Z"/></svg>
+
+    <!-- ===== Traffic light: branch → order → send ===== -->
+    <section class="road" aria-labelledby="roadTitle">
+      <h2 id="roadTitle"><span data-i18n="roadA"></span> <em data-i18n="roadB"></em> <span aria-hidden="true">🚦</span></h2>
+      <div class="light-wrap">
+        <div class="pole" aria-hidden="true"><i class="l-red"></i><i class="l-or"></i><i class="l-gr"></i></div>
+        <div class="steps">
+          <button type="button" class="step s-red" id="stepBranch"><b data-i18n="step1"></b><span id="step1Sub"></span></button>
+          <button type="button" class="step s-or" id="stepOrder"><b data-i18n="step2"></b><span id="step2Sub"></span></button>
+          <button type="button" class="step s-gr" id="stepGo"><b data-i18n="step3"></b><span id="step3Sub"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Deals ===== -->
+    <section class="deals" id="deals" aria-labelledby="dealsTitle">
+      <div class="sec-head"><h2 id="dealsTitle" data-i18n="dealsTitle"></h2></div>
+      <div class="deal-track" id="dealTrack"></div>
+    </section>
+
+    <!-- ===== Menu ===== -->
+    <section class="menu" id="menu" aria-labelledby="menuTitle">
+      <div class="sec-head"><h2 id="menuTitle" data-i18n="menuTitle"></h2><small id="menuSub"></small></div>
+      <div class="menu-bar" id="menuBar">
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" /></label>
+        <nav class="cats" id="cats" aria-label="Sections"></nav>
+      </div>
+      <div id="menuBody"></div>
+      <p class="empty" id="empty" hidden data-i18n="noMatch"></p>
+    </section>
+
+    <!-- ===== Branches ===== -->
+    <section class="find" id="find" aria-labelledby="findTitle">
+      <div class="sec-head"><h2 id="findTitle" data-i18n="findTitle"></h2></div>
+      <div class="branch-list" id="branchList"></div>
+      <p class="foot" data-i18n="foot"></p>
+    </section>
+  </main>
+
+  <!-- ===== Combo nudge ===== -->
+  <div class="nudge" id="nudge" hidden></div>
+
+  <!-- ===== Order bar ===== -->
+  <button class="orderbar" id="orderBar" type="button" hidden>
+    <span class="ob-light" aria-hidden="true"></span><span class="ob-n" id="obN">0</span><span class="ob-t" data-i18n="goOrder"></span><span class="ob-p" id="obP"></span>
+  </button>
+
+  <!-- ===== Branch sheet ===== -->
+  <dialog class="sheet" id="branchSheet" aria-labelledby="bsTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h3 id="bsTitle" data-i18n="pickBranch"></h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+      <p class="sheet-note" data-i18n="branchNote"></p>
+      <div class="sheet-body" id="branchPick"></div>
+    </div>
+  </dialog>
+
+  <!-- ===== Dish sheet ===== -->
+  <dialog class="sheet" id="dish" aria-labelledby="dishName">
+    <div class="sheet-in">
+      <button class="x float" type="button" data-close aria-label="Close">×</button>
+      <div class="dish-top" id="dishTop"></div>
+      <div class="sheet-body">
+        <span class="dish-sec" id="dishSec"></span>
+        <h3 id="dishName"></h3>
+        <p class="alt-name" id="dishAlt"></p>
+        <p class="dish-desc" id="dishDesc"></p>
+        <div class="combo-pick" id="comboPick"></div>
+      </div>
+      <div class="sheet-foot row">
+        <div class="stepper"><button type="button" id="qMinus" aria-label="−">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="+">+</button></div>
+        <button type="button" class="btn btn-red grow" id="addBtn"><span data-i18n="add"></span> · <span id="addTotal"></span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Order sheet ===== -->
+  <dialog class="sheet" id="cart" aria-labelledby="cartTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><h3 id="cartTitle" data-i18n="yourOrder"></h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="sheet-body">
+        <p class="cart-branch" id="cartBranch"></p>
+        <div id="cartLines"></div>
+        <p class="empty-cart" id="emptyCart" data-i18n="emptyCart"></p>
+        <div id="checkout">
+          <div class="seg" role="tablist">
+            <button type="button" data-mode="delivery"><span data-i18n="delivery"></span></button>
+            <button type="button" data-mode="pickup"><span data-i18n="pickup"></span></button>
+          </div>
+          <label class="field"><span data-i18n="name"></span><input id="cName" autocomplete="name" /></label>
+          <label class="field" id="addrField"><span data-i18n="addressLbl"></span><input id="cAddr" autocomplete="street-address" data-i18n-ph="addressPh" /></label>
+          <label class="field"><span data-i18n="note"></span><input id="cNote" data-i18n-ph="notePh" /></label>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="total"><span data-i18n="total"></span><strong id="cartTotal"></strong></div>
+        <button class="btn btn-wa" id="sendBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7a11 11 0 0 1-4.4-3.9c-.6-.8-1-1.8-1-2.7s.5-1.6.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3Z" fill="currentColor"/></svg>
+          <span data-i18n="sendWa"></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

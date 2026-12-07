@@ -11,6 +11,7 @@ Interactive restaurant websites. Each restaurant lives in its own folder.
 | Food Bae | https://foodbae-demo.mahmoudhaidar.workers.dev/ |
 | Khalifeh | https://khalifeh-demo.mahmoudhaidar.workers.dev/ |
 | Al Qaysar | https://qaysar-demo.mahmoudhaidar.workers.dev/ |
+| Tropicana | https://tropicana-demo.mahmoudhaidar.workers.dev/ |
 
 Publish or update a site with one command (needs a Cloudflare API token, "Edit Cloudflare Workers" template):
 
@@ -34,6 +35,7 @@ noindex header, and for Blaze adds the `/api/menu` live-menu proxy. All demos ar
 | Food Bae (burgers, zingers, Fit Bae, Beirut) | `foodbae/` | Redesign pitch demo (draft) |
 | Khalifeh (Lebanese restaurant, manakish to grills) | `khalifeh/` | Redesign pitch demo (draft) |
 | Al Qaysar (grills, shawarma, broasted, Chiyah) | `qaysar/` | Redesign pitch demo (draft) |
+| Tropicana (burgers, crispy, taouk, arayes; 6 branches) | `tropicana/` | Redesign pitch demo (draft) |
 
 ## Blaze
 
@@ -121,3 +123,18 @@ Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegaso
 - **English and Arabic names**, the story dishes and words (`STORIES` in `app.js`) and the offer groups (`who`).
 - **Photos:** their Instagram photos (dark, moody) would look better than the white studio shots from the menu page.
 
+## Tropicana
+
+Snack chain with 6 branches (Chiyah, Hay el Sellom, Dora, Saida, Tyre, Batroun); their menu is tropicanasnack.com/ar/menu, Instagram tropicana.restaurant, slogan "أطيب خبصة". Pitch: **"Khabsa"**: loud orange, red and green, a big أطيب خبصة hero with a spinning plate, and a **traffic light 🚦** that walks the order: 🔴 pick a branch → 🟠 fill your order → 🟢 send it on WhatsApp. Opens in Arabic (English button at the top).
+
+- **Branches and prices:** every branch has its own prices and its own menu (Batroun is smaller). Before a branch is chosen, prices show "from"; pressing + first asks for the branch. Changing branch drops items that branch doesn't have.
+- **Deals** (`data/deals.json`): the 4 offers from their Instagram posters, front and centre.
+- **Combos:** their "كومبو" items become a choice on the dish (with or without Pepsi); after a quick add in a combo section a small bar offers to turn it into a combo.
+- **Menu:** `data/menu.json` (88 dishes, 11 sections, prices per branch in LBP). Refresh with `node tools/update-menu.js` (reads every branch in Arabic and English as a visitor).
+- **Ordering:** WhatsApp to the chosen branch, Arabic names with English in brackets, delivery or pickup, address and total.
+
+### Things to confirm with Tropicana before going live
+- **WhatsApp numbers:** 81 555 783 for Chiyah, Hay el Sellom, Dora, Saida and Batroun; 03 928 823 for Tyre (from their posters; `BRANCHES` in `tools/update-menu.js`).
+- **Deals:** prices and which branches have them are taken from the Instagram posters (`data/deals.json`).
+- **Currency:** prices are LBP only, as on their site.
+- **English branch addresses** were written by us.

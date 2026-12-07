@@ -1,0 +1,9 @@
+{
+ "_help": "Deals shown at the top (from their Instagram posters). Prices in LBP. 'branches' = branch keys where it is offered (empty = all). 'img' = a dish id from menu.json whose photo to show. Confirm with Tropicana before going live.",
+ "deals": [
+  { "id": "double-crunch", "kicker_ar": "لما خبصة وحدة ما بتكفي", "kicker_en": "When one khabsa isn't enough", "ar": "دبل كرانش", "en": "Double Crunch", "d_ar": "برغر + بطاطا + مشروب غازي، و+١ برغر ببلاش", "d_en": "Burger + fries + soft drink, plus 1 free burger", "price": 575000, "img": "burgers-nashville-chicken-burger", "tag_ar": "+١ ببلاش", "tag_en": "+1 free", "branches": ["chiyah", "hayelsellom", "dora", "saida", "tyre"] },
+  { "id": "big-khabsa", "kicker_ar": "نزلت", "kicker_en": "Just dropped", "ar": "الخبصة الكبيرة", "en": "The Big Khabsa", "d_ar": "برغر خبصة", "d_en": "The khabsa burger", "price": 550000, "img": "burgers-honey-mustard-burger", "tag_ar": "جديد", "tag_en": "New", "branches": ["chiyah", "hayelsellom", "dora", "saida", "tyre"] },
+  { "id": "friday-fajita-zinger", "kicker_ar": "خبصة الجمعة", "kicker_en": "Friday khabsa", "ar": "فاهيتا + زنجر", "en": "Fajita + Zinger", "d_ar": "٢ بطاطا + ٢ مشروب", "d_en": "2 fries + 2 drinks", "price": 990000, "img": "sandwiches-fajita", "tag_ar": "للتنين", "tag_en": "For two", "branches": ["chiyah", "hayelsellom", "dora", "saida", "tyre"] },
+  { "id": "friday-makanek-taouk", "kicker_ar": "خبصة الجمعة", "kicker_en": "Friday khabsa", "ar": "مقانق + طاووق", "en": "Makanek + Taouk", "d_ar": "مع بيبسي", "d_en": "With a Pepsi", "price": 600000, "img": "frenji-red-taouk", "tag_ar": "الجمعة", "tag_en": "Friday", "branches": ["chiyah", "hayelsellom", "dora", "saida", "tyre"] }
+ ]
+}

@@ -1,0 +1,1728 @@
+{
+ "source": "https://tropicanasnack.com/ar/menu",
+ "updated": "2026-12-07",
+ "currency": "LBP",
+ "branches": [
+  {
+   "key": "chiyah",
+   "ar": "الشياح",
+   "en": "Chiyah",
+   "addr_ar": "شارع المصبغة، الشياح",
+   "addr_en": "Al Masbagha Street, Chiyah",
+   "wa": "96181555783",
+   "siteId": "01KWHQZ24T0W2C08SE0B0530YS"
+  },
+  {
+   "key": "hayelsellom",
+   "ar": "حي السلم",
+   "en": "Hay el Sellom",
+   "addr_ar": "بالقرب من موقف رقم ٤، بيروت",
+   "addr_en": "Near Stop No. 4, Beirut",
+   "wa": "96181555783",
+   "siteId": "01M0A9A7M711DGD1AXW43ARP7J"
+  },
+  {
+   "key": "dora",
+   "ar": "الدورة",
+   "en": "Dora",
+   "addr_ar": "تحت جسر الدورة، بيروت",
+   "addr_en": "Under the Dora bridge, Beirut",
+   "wa": "96181555783",
+   "siteId": "01M5YSVK0CA4Q6ZNGVSW7CMJD7"
+  },
+  {
+   "key": "saida",
+   "ar": "صيدا",
+   "en": "Saida",
+   "addr_ar": "مدينة صيدا",
+   "addr_en": "Saida city",
+   "wa": "96181555783",
+   "siteId": "01M5YD1CJHDYRD3S78WYK9HF03"
+  },
+  {
+   "key": "tyre",
+   "ar": "صور",
+   "en": "Tyre",
+   "addr_ar": "سنتر الساحلي، صور",
+   "addr_en": "Sahili Center, Tyre",
+   "wa": "9613928823",
+   "siteId": "01KRAWK97EA9Q41Z6JAQH664H6"
+  },
+  {
+   "key": "batroun",
+   "ar": "البترون",
+   "en": "Batroun",
+   "addr_ar": "الشارع البحري، البترون",
+   "addr_en": "Sea road, Batroun",
+   "wa": "96181555783",
+   "siteId": "01KWHQVQ63926FA0AM285FVFEF"
+  }
+ ],
+ "sections": [
+  {
+   "id": "apps",
+   "ar": "مقبلات",
+   "en": "Appetizers"
+  },
+  {
+   "id": "salads",
+   "ar": "السلطات",
+   "en": "Salads"
+  },
+  {
+   "id": "sandwiches",
+   "ar": "الساندويشات",
+   "en": "Sandwiches"
+  },
+  {
+   "id": "frenji",
+   "ar": "سندويش فرنجي",
+   "en": "Frenji Sandwiches"
+  },
+  {
+   "id": "arabic",
+   "ar": "بالخبز العربي",
+   "en": "In Arabic Bread"
+  },
+  {
+   "id": "arayes",
+   "ar": "عرايس",
+   "en": "Arayes"
+  },
+  {
+   "id": "burgers",
+   "ar": "البرغر",
+   "en": "Burgers"
+  },
+  {
+   "id": "broasted",
+   "ar": "بروستد وكرسبي",
+   "en": "Broasted & Crispy"
+  },
+  {
+   "id": "grilled",
+   "ar": "فروج عالغاز",
+   "en": "Gas-Grilled Chicken"
+  },
+  {
+   "id": "drinks",
+   "ar": "مشروبات",
+   "en": "Beverages"
+  },
+  {
+   "id": "desserts",
+   "ar": "حلويات",
+   "en": "Desserts"
+  }
+ ],
+ "dishes": [
+  {
+   "id": "apps-beef-sambousek",
+   "sec": "apps",
+   "ar": "سمبوسك لحمة",
+   "en": "Beef Sambousek",
+   "d_ar": "عجينة مقرمشة محشوة باللحم المفروم المتبل.",
+   "d_en": "Crispy fried pastry pockets filled with seasoned minced beef.",
+   "img": "",
+   "prices": {
+    "chiyah": 350000,
+    "hayelsellom": 350000,
+    "tyre": 350000,
+    "saida": 350000,
+    "dora": 350000
+   }
+  },
+  {
+   "id": "apps-moutabal",
+   "sec": "apps",
+   "ar": "متبل",
+   "en": "Moutabal",
+   "d_ar": "متبل الباذنجان المشوي بالطحينة والثوم والحامض.",
+   "d_en": "Smoky grilled eggplant dip blended with tahini, garlic and lemon.",
+   "img": "",
+   "prices": {
+    "chiyah": 250000,
+    "hayelsellom": 250000,
+    "tyre": 250000,
+    "saida": 250000,
+    "dora": 250000
+   }
+  },
+  {
+   "id": "apps-spicy-fish-samke-harra",
+   "sec": "apps",
+   "ar": "سمكة حرة",
+   "en": "Spicy Fish (Samke Harra)",
+   "d_ar": "سمكة حرة على الطريقة اللبنانية بالفليفلة الحارة والطحينة والكزبرة.",
+   "d_en": "Lebanese-style spicy fish with hot pepper, tahini and cilantro.",
+   "img": "",
+   "prices": {
+    "chiyah": 450000,
+    "hayelsellom": 450000,
+    "tyre": 450000,
+    "saida": 450000,
+    "dora": 450000
+   }
+  },
+  {
+   "id": "apps-fries-box",
+   "sec": "apps",
+   "ar": "علبة بطاطا",
+   "en": "Fries Box",
+   "d_ar": "علبة كبيرة من البطاطا المقلية المقرمشة.",
+   "d_en": "Large box of crispy golden French fries.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173127_2fceaaf9_friesplate.webp",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "batroun": 400000,
+    "saida": 400000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "apps-fries-plate",
+   "sec": "apps",
+   "ar": "صحن بطاطا",
+   "en": "Fries Plate",
+   "d_ar": "صحن من البطاطا المقلية المقرمشة.",
+   "d_en": "Plate of crispy golden French fries.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_181831_84ac0cf9_batata.jpg",
+   "prices": {
+    "chiyah": 400000,
+    "hayelsellom": 400000,
+    "tyre": 400000,
+    "batroun": 200000,
+    "saida": 200000,
+    "dora": 400000
+   }
+  },
+  {
+   "id": "apps-honey-mustard-chicken-wings",
+   "sec": "apps",
+   "ar": "جوانح دجاج بالهاني ماسترد",
+   "en": "Honey Mustard Chicken Wings",
+   "d_ar": "جوانح الدجاج المقرمشة بصوص الهاني ماسترد.",
+   "d_en": "Crispy chicken wings tossed in honey mustard sauce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173145_08643130_hmwings.webp",
+   "prices": {
+    "chiyah": 370000,
+    "hayelsellom": 370000,
+    "tyre": 370000,
+    "batroun": 370000,
+    "saida": 370000,
+    "dora": 370000
+   }
+  },
+  {
+   "id": "apps-chicken-sambousek",
+   "sec": "apps",
+   "ar": "سمبوسك دجاج",
+   "en": "Chicken Sambousek",
+   "d_ar": "عجينة مقرمشة محشوة بالدجاج المتبل.",
+   "d_en": "Crispy fried pastry pockets filled with seasoned chicken.",
+   "img": "",
+   "prices": {
+    "chiyah": 250000,
+    "hayelsellom": 250000,
+    "tyre": 250000,
+    "saida": 250000,
+    "dora": 250000
+   }
+  },
+  {
+   "id": "apps-bbq-chicken-wings",
+   "sec": "apps",
+   "ar": "جوانح دجاج بالباربكيو",
+   "en": "BBQ Chicken Wings",
+   "d_ar": "جوانح الدجاج المقرمشة بصوص الباربكيو.",
+   "d_en": "Crispy chicken wings tossed in barbecue sauce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_181700_447e14b4_wings.jpg",
+   "prices": {
+    "chiyah": 370000,
+    "hayelsellom": 370000,
+    "tyre": 370000,
+    "batroun": 370000,
+    "saida": 370000,
+    "dora": 370000
+   }
+  },
+  {
+   "id": "apps-hummus",
+   "sec": "apps",
+   "ar": "حمص",
+   "en": "Hummus",
+   "d_ar": "حمص كريمي بالطحينة مع الحامض وزيت الزيتون.",
+   "d_en": "Creamy chickpea and tahini dip with lemon and olive oil.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "apps-buffalo-chicken-wings",
+   "sec": "apps",
+   "ar": "جوانح دجاج بالبوفالو",
+   "en": "Buffalo Chicken Wings",
+   "d_ar": "جوانح الدجاج المقرمشة بصوص البوفالو.",
+   "d_en": "Crispy chicken wings tossed in buffalo sauce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173109_e581bf04_buffalowings.webp",
+   "prices": {
+    "chiyah": 370000,
+    "hayelsellom": 370000,
+    "tyre": 370000,
+    "batroun": 370000,
+    "saida": 370000,
+    "dora": 370000
+   }
+  },
+  {
+   "id": "apps-crispy-chicken-with-fries",
+   "sec": "apps",
+   "ar": "دجاج كريسبي مع البطاطا",
+   "en": "Crispy Chicken with Fries",
+   "d_ar": "قطع الدجاج المقرمش و البطاطا المقلية مع مزيج من نكهات الصوص وجبنة الشيدر الرائعة.",
+   "d_en": "Crispy chicken pieces and French fries with a mix of sauces and delicious cheddar cheese.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173304_471f0f10_crispychickenfries.webp",
+   "prices": {
+    "chiyah": 420000,
+    "hayelsellom": 420000,
+    "tyre": 420000,
+    "batroun": 420000,
+    "saida": 420000,
+    "dora": 420000
+   }
+  },
+  {
+   "id": "salads-tabbouleh",
+   "sec": "salads",
+   "ar": "تبولة",
+   "en": "Tabbouleh",
+   "d_ar": "تبولة لبنانية كلاسيكية بالبقدونس والبرغل والبندورة والحامض.",
+   "d_en": "Classic Lebanese parsley salad with bulgur, tomato, onion and lemon.",
+   "img": "",
+   "prices": {
+    "chiyah": 320000,
+    "hayelsellom": 320000,
+    "tyre": 320000,
+    "saida": 320000,
+    "dora": 320000
+   }
+  },
+  {
+   "id": "salads-coleslaw-salad-small",
+   "sec": "salads",
+   "ar": "سلطة مايونيز صغير",
+   "en": "Coleslaw Salad (Small)",
+   "d_ar": "سلطة الملفوف مع الجزر المبشور والمايونيز.",
+   "d_en": "Cabbage salad with shredded carrots and mayonnaise.",
+   "img": "",
+   "prices": {
+    "chiyah": 75000,
+    "hayelsellom": 75000,
+    "tyre": 75000,
+    "saida": 75000,
+    "dora": 75000
+   }
+  },
+  {
+   "id": "salads-caesar-salad-with-crispy-chicken",
+   "sec": "salads",
+   "ar": "سلطة سيزر مع كرسبي",
+   "en": "Caesar Salad with Crispy Chicken",
+   "d_ar": "قطع الخس مع الدجاج المقرمش ومكعبات الخبز المحمص وجبنة البارميزان مع صوص السيزر.",
+   "d_en": "Lettuce with crispy chicken, croutons and parmesan cheese tossed in Caesar dressing.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173511_a50df993_caesarcrispy.webp",
+   "prices": {
+    "chiyah": 525000,
+    "hayelsellom": 525000,
+    "tyre": 525000,
+    "batroun": 525000,
+    "saida": 525000,
+    "dora": 525000
+   }
+  },
+  {
+   "id": "salads-coleslaw-salad-large",
+   "sec": "salads",
+   "ar": "سلطة مايونيز كبير",
+   "en": "Coleslaw Salad (Large)",
+   "d_ar": "سلطة الملفوف مع الجزر المبشور والمايونيز.",
+   "d_en": "Cabbage salad with shredded carrots and mayonnaise.",
+   "img": "",
+   "prices": {
+    "chiyah": 300000,
+    "hayelsellom": 300000,
+    "tyre": 300000,
+    "saida": 300000,
+    "dora": 300000
+   }
+  },
+  {
+   "id": "salads-fattoush",
+   "sec": "salads",
+   "ar": "فتوش",
+   "en": "Fattoush",
+   "d_ar": "مزيج الخضروات الطازجة و الالوان الرائعة بالنكهة اللبنانية المميزة.",
+   "d_en": "A mix of fresh vegetables and vibrant colors with the distinctive Lebanese flavor.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173432_a1cf406c_fattoush.webp",
+   "prices": {
+    "chiyah": 270000,
+    "hayelsellom": 270000,
+    "tyre": 270000,
+    "batroun": 270000,
+    "saida": 270000,
+    "dora": 270000
+   }
+  },
+  {
+   "id": "salads-coleslaw-salad-medium",
+   "sec": "salads",
+   "ar": "سلطة مايونيز وسط",
+   "en": "Coleslaw Salad (Medium)",
+   "d_ar": "سلطة الملفوف مع الجزر المبشور والمايونيز.",
+   "d_en": "Cabbage salad with shredded carrots and mayonnaise.",
+   "img": "",
+   "prices": {
+    "chiyah": 150000,
+    "hayelsellom": 150000,
+    "tyre": 150000,
+    "saida": 150000,
+    "dora": 150000
+   }
+  },
+  {
+   "id": "salads-caesar-salad",
+   "sec": "salads",
+   "ar": "سلطة سيزر",
+   "en": "Caesar Salad",
+   "d_ar": "قطع الخس ومكعبات الخبز المحمص و جبنة البارميزان مع صوص السيزر.",
+   "d_en": "Lettuce with croutons and parmesan cheese tossed in Caesar dressing.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_182150_cee199b6_cesar.jpeg",
+   "prices": {
+    "chiyah": 370000,
+    "hayelsellom": 370000,
+    "tyre": 370000,
+    "batroun": 370000,
+    "saida": 370000,
+    "dora": 370000
+   }
+  },
+  {
+   "id": "sandwiches-beef-fillet-steak",
+   "sec": "sandwiches",
+   "ar": "فيليه ستيك لحم",
+   "en": "Beef Fillet Steak",
+   "d_ar": "قطع اللحم المتبل مع البصل و الفطر الطازج و جبنة التشيدر والخردل والستيك صوص.",
+   "d_en": "Marinated beef pieces with onions, fresh mushrooms, cheddar cheese, mustard and steak sauce.",
+   "img": "",
+   "prices": {
+    "chiyah": 550000,
+    "hayelsellom": 550000,
+    "tyre": 550000,
+    "saida": 550000,
+    "dora": 550000
+   }
+  },
+  {
+   "id": "sandwiches-roast-beef-with-cheese",
+   "sec": "sandwiches",
+   "ar": "روستو مع جبنة",
+   "en": "Roast Beef with Cheese",
+   "d_ar": "شرائح من لحم الروستو مع جبنة الموزاريلا و شرائح من الطماطم و الكبيس و النعنع الطازج و الزبدة والصوص الخاص.",
+   "d_en": "Slices of roast beef with mozzarella cheese, tomato, pickles, fresh mint, butter and special sauce.",
+   "img": "",
+   "prices": {
+    "chiyah": 600000,
+    "hayelsellom": 600000,
+    "tyre": 600000,
+    "saida": 550000,
+    "dora": 600000
+   }
+  },
+  {
+   "id": "sandwiches-crispy",
+   "sec": "sandwiches",
+   "ar": "كرسبي",
+   "en": "Crispy",
+   "d_ar": "قطع من الدجاج المقرمش مع الثوم الكريمي و الكاتشب و البطاطا المقلية و سلطة المايونيز و الكبيس.",
+   "d_en": "Crispy chicken pieces with creamy garlic, ketchup, French fries, coleslaw and pickles.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_185331_1a7725e4_crispy_sandwich.jpg",
+   "prices": {
+    "chiyah": 400000,
+    "hayelsellom": 400000,
+    "tyre": 400000,
+    "batroun": 400000,
+    "saida": 400000,
+    "dora": 400000
+   }
+  },
+  {
+   "id": "sandwiches-boneless-chicken",
+   "sec": "sandwiches",
+   "ar": "دجاج بونلس",
+   "en": "Boneless Chicken",
+   "d_ar": "الدجاج المقرمش مع صوص الباربكيو والملفوف وجبنة الشيدر والصوص الحر والشيبس على خبز التورتيلا.",
+   "d_en": "Crispy chicken with barbecue sauce, cabbage, cheddar cheese, spicy sauce and chips on tortilla bread.",
+   "img": "",
+   "prices": {
+    "chiyah": 370000,
+    "hayelsellom": 370000,
+    "tyre": 370000,
+    "saida": 370000,
+    "dora": 370000
+   }
+  },
+  {
+   "id": "sandwiches-dynamite-shrimp",
+   "sec": "sandwiches",
+   "ar": "قريدس دينمايت",
+   "en": "Dynamite Shrimp",
+   "d_ar": "حبات القريدس المقرمشة مع صوص الداينمايت و الكبيس و الخس و الجزر مع صوص سويت تشيلي المميز.",
+   "d_en": "Crispy shrimp with dynamite sauce, pickles, lettuce and carrots with distinctive sweet chili sauce.",
+   "img": "",
+   "prices": {
+    "chiyah": 550000,
+    "hayelsellom": 550000,
+    "tyre": 550000,
+    "saida": 550000,
+    "dora": 550000
+   }
+  },
+  {
+   "id": "sandwiches-long-zinger",
+   "sec": "sandwiches",
+   "ar": "زنجر طويل",
+   "en": "Long Zinger",
+   "d_ar": "قطعة دجاج مقرمشة مع جبنة الموزاريلا و الخس و الذرة و الصوص الحار بخبز الساب مارين.",
+   "d_en": "Crispy chicken fillet with mozzarella cheese, lettuce, corn and hot sauce in submarine bread.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_195122_66843790_zinger.jpg",
+   "prices": {
+    "chiyah": 450000,
+    "hayelsellom": 450000,
+    "tyre": 450000,
+    "batroun": 425000,
+    "saida": 425000,
+    "dora": 450000
+   }
+  },
+  {
+   "id": "sandwiches-francisco",
+   "sec": "sandwiches",
+   "ar": "فرانسيسكو",
+   "en": "Francisco",
+   "d_ar": "قطع الدجاج المشوي بحبة البركة و جبنة الموزاريلا و الخردل و الصويا صوص.",
+   "d_en": "Grilled chicken with black seed, mozzarella cheese, mustard and soy sauce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173553_5ebab998_franciscosand.webp",
+   "prices": {
+    "chiyah": 475000,
+    "hayelsellom": 475000,
+    "tyre": 475000,
+    "batroun": 475000,
+    "saida": 475000,
+    "dora": 475000
+   }
+  },
+  {
+   "id": "sandwiches-supreme",
+   "sec": "sandwiches",
+   "ar": "سوبريم",
+   "en": "Supreme",
+   "d_ar": "قطعة الدجاج المقرمش مع جبنة التشيدر مع الطماطم و الهاليبينو و صوص السوبريم وقطع الحبش والخس.",
+   "d_en": "Crispy chicken with cheddar cheese, tomato, jalapeno, supreme sauce, turkey pieces and lettuce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_195257_3b591e20_supreme.jpg",
+   "prices": {
+    "chiyah": 500000,
+    "hayelsellom": 500000,
+    "tyre": 500000,
+    "batroun": 500000,
+    "saida": 500000,
+    "dora": 500000
+   }
+  },
+  {
+   "id": "sandwiches-zinger",
+   "sec": "sandwiches",
+   "ar": "زنجر",
+   "en": "Zinger",
+   "d_ar": "قطعة دجاج مقرمشة مع جبنة الموزاريلا و الخس و الذرة و الصوص الحار.",
+   "d_en": "Crispy chicken fillet with mozzarella cheese, lettuce, corn and hot sauce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_195131_b55dd5e1_zinger.jpg",
+   "prices": {
+    "chiyah": 450000,
+    "hayelsellom": 450000,
+    "tyre": 450000,
+    "batroun": 425000,
+    "saida": 425000,
+    "dora": 450000
+   }
+  },
+  {
+   "id": "sandwiches-raad",
+   "sec": "sandwiches",
+   "ar": "رعد",
+   "en": "Raad",
+   "d_ar": "قطعة دجاج مقرمشة مع جبنة الموزاريلا و الحبش و الخس و الذرة و الصوص الحار.",
+   "d_en": "Crispy chicken fillet with mozzarella cheese, turkey, lettuce, corn and hot sauce.",
+   "img": "",
+   "prices": {
+    "chiyah": 500000,
+    "hayelsellom": 500000,
+    "tyre": 500000,
+    "saida": 470000,
+    "dora": 500000
+   }
+  },
+  {
+   "id": "sandwiches-chicken-sub",
+   "sec": "sandwiches",
+   "ar": "تشكن ساب",
+   "en": "Chicken Sub",
+   "d_ar": "قطع الدجاج المشوي مع الجبنة و الصويا صوص والخس والذرة والمايونيز.",
+   "d_en": "Grilled chicken pieces with cheese, soy sauce, lettuce, corn and mayonnaise.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_194501_208656e5_chickensub.jpg",
+   "prices": {
+    "chiyah": 430000,
+    "hayelsellom": 430000,
+    "tyre": 430000,
+    "batroun": 420000,
+    "saida": 420000,
+    "dora": 430000
+   }
+  },
+  {
+   "id": "sandwiches-fajita",
+   "sec": "sandwiches",
+   "ar": "فاهيتا",
+   "en": "Fajita",
+   "d_ar": "قطع الدجاج المشوي مع صوص الافوكا وطبقات من الفلفل الأخضر والبصل والخس والذرة الحلوة وشرائح الفطر والجبنة.",
+   "d_en": "Grilled chicken with avocado sauce, layers of green pepper, onions, lettuce, sweet corn, mushroom slices and cheese.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173606_ca0bf222_fajita.webp",
+   "prices": {
+    "chiyah": 450000,
+    "hayelsellom": 450000,
+    "tyre": 450000,
+    "batroun": 450000,
+    "saida": 450000,
+    "dora": 450000
+   }
+  },
+  {
+   "id": "sandwiches-twister",
+   "sec": "sandwiches",
+   "ar": "تويستر",
+   "en": "Twister",
+   "d_ar": "قطع من الدجاج المقرمش مع الحبش وصوص الكوكتيل والجبنة والذرة والخس.",
+   "d_en": "Crispy chicken pieces with turkey, cocktail sauce, cheese, corn and lettuce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_194228_5253d762_mar2ou2.jpg",
+   "prices": {
+    "chiyah": 425000,
+    "hayelsellom": 425000,
+    "tyre": 400000,
+    "batroun": 400000,
+    "saida": 400000,
+    "dora": 425000
+   }
+  },
+  {
+   "id": "sandwiches-roast-beef",
+   "sec": "sandwiches",
+   "ar": "روستو",
+   "en": "Roast Beef",
+   "d_ar": "شرائح من لحم الروستو مع شرائح من الطماطم و الكبيس و النعنع الطازج و الزبدة والصوص الخاص.",
+   "d_en": "Slices of roast beef with tomato, pickles, fresh mint, butter and special sauce.",
+   "img": "",
+   "prices": {
+    "chiyah": 550000,
+    "hayelsellom": 550000,
+    "tyre": 550000,
+    "saida": 500000,
+    "dora": 550000
+   }
+  },
+  {
+   "id": "sandwiches-spicy-tropicana",
+   "sec": "sandwiches",
+   "ar": "تروبيكانا حر",
+   "en": "Spicy Tropicana",
+   "d_ar": "قطع من الدجاج المتبل مع جبنة و ذرة وصوص حر وخس وجزر مبشور و شرائح الفطر.",
+   "d_en": "Marinated chicken pieces with cheese, corn, hot sauce, lettuce, shredded carrots and mushroom slices.",
+   "img": "",
+   "prices": {
+    "chiyah": 450000,
+    "hayelsellom": 450000,
+    "tyre": 450000,
+    "saida": 425000,
+    "dora": 450000
+   }
+  },
+  {
+   "id": "sandwiches-sujuk",
+   "sec": "sandwiches",
+   "ar": "سجق",
+   "en": "Sujuk",
+   "d_ar": "",
+   "d_en": "",
+   "img": "",
+   "prices": {
+    "chiyah": 400000,
+    "hayelsellom": 400000,
+    "dora": 400000
+   }
+  },
+  {
+   "id": "frenji-fish-fillet",
+   "sec": "frenji",
+   "ar": "سمك فيليه",
+   "en": "Fish Fillet",
+   "d_ar": "قطع من السمك المقرمش مع صوص الترتار و ذرة حلوة و خس و حامض.",
+   "d_en": "Crispy fish pieces with tartar sauce, sweet corn, lettuce and lemon.",
+   "img": "",
+   "prices": {
+    "chiyah": 300000,
+    "hayelsellom": 300000,
+    "tyre": 300000,
+    "saida": 300000,
+    "dora": 300000
+   }
+  },
+  {
+   "id": "frenji-fish-pane",
+   "sec": "frenji",
+   "ar": "سمك بانيه",
+   "en": "Fish Pane",
+   "d_ar": "قطع من السمك المقرمش مع صوص الترتار و ذرة حلوة و خس و حامض.",
+   "d_en": "Crispy breaded fish pieces with tartar sauce, sweet corn, lettuce and lemon.",
+   "img": "",
+   "prices": {
+    "chiyah": 350000,
+    "hayelsellom": 350000,
+    "tyre": 350000,
+    "saida": 350000,
+    "dora": 350000
+   }
+  },
+  {
+   "id": "frenji-chicken-liver-souda",
+   "sec": "frenji",
+   "ar": "سودة",
+   "en": "Chicken Liver (Souda)",
+   "d_ar": "سودة الدجاج الطرية مع ثوم كريمي و شرائح كبيس و بندورة و نعنع اخضر و حامض دبس رمان.",
+   "d_en": "Tender chicken liver with creamy garlic, pickle slices, tomato, green mint and pomegranate molasses.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_101213_d5c347ca_4X0A3319_copy_(1).jpg",
+   "prices": {
+    "chiyah": 350000,
+    "hayelsellom": 350000,
+    "tyre": 350000,
+    "saida": 350000,
+    "dora": 350000
+   }
+  },
+  {
+   "id": "frenji-white-taouk",
+   "sec": "frenji",
+   "ar": "طاووق أبيض",
+   "en": "White Taouk",
+   "d_ar": "قطع الطاووق المشوية مع الثوم الكريمي والكبيس و البطاطا و الكاتشب و سلطة المايونيز.",
+   "d_en": "Grilled chicken taouk with creamy garlic, pickles, fries, ketchup and coleslaw.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_191938_727a31a6_tawouk_abyad.jpg",
+   "prices": {
+    "chiyah": 375000,
+    "hayelsellom": 375000,
+    "tyre": 375000,
+    "saida": 375000,
+    "dora": 375000
+   }
+  },
+  {
+   "id": "frenji-red-taouk",
+   "sec": "frenji",
+   "ar": "طاووق أحمر",
+   "en": "Red Taouk",
+   "d_ar": "طاووق أحمر، توم و بطاطا وكبيس.",
+   "d_en": "Red taouk with garlic, fries and pickles.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_190442_c7eaab12_4X0A3335_copy.jpg",
+   "prices": {
+    "chiyah": 375000,
+    "hayelsellom": 375000,
+    "tyre": 375000,
+    "saida": 375000,
+    "dora": 375000
+   }
+  },
+  {
+   "id": "frenji-fries-sandwich",
+   "sec": "frenji",
+   "ar": "بطاطا",
+   "en": "Fries Sandwich",
+   "d_ar": "بطاطا مقرمشة مع ثوم كريمي و سلطة المايونيز و شرائح كبيس و كاتشب.",
+   "d_en": "Crispy fries with creamy garlic, coleslaw, pickle slices and ketchup.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "frenji-fatayel",
+   "sec": "frenji",
+   "ar": "فتايل",
+   "en": "Fatayel",
+   "d_ar": "قطع من لحم الفتايل الطرية مع صوص طرطور و شرائح بندورة و كبيس و زبدة.",
+   "d_en": "Tender fatayel meat with tarator sauce, tomato slices, pickles and butter.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173624_615f20b2_fatayel.webp",
+   "prices": {
+    "chiyah": 350000,
+    "hayelsellom": 350000,
+    "tyre": 350000,
+    "saida": 350000,
+    "dora": 350000
+   }
+  },
+  {
+   "id": "frenji-chicken",
+   "sec": "frenji",
+   "ar": "دجاج",
+   "en": "Chicken",
+   "d_ar": "دجاج مشوي مع بطاطا مقرمشة و ثوم كريمي و شرائح الكبيس.",
+   "d_en": "Grilled chicken with crispy fries, creamy garlic and pickle slices.",
+   "img": "",
+   "prices": {
+    "chiyah": 375000,
+    "hayelsellom": 375000,
+    "tyre": 375000,
+    "saida": 375000,
+    "dora": 375000
+   }
+  },
+  {
+   "id": "arabic-fish",
+   "sec": "arabic",
+   "ar": "سمك",
+   "en": "Fish",
+   "d_ar": "قطع من السمك المقرمش مع صوص الترتار و ذرة حلوة و خس و حامض.",
+   "d_en": "Crispy fish pieces with tartar sauce, sweet corn, lettuce and lemon.",
+   "img": "",
+   "prices": {
+    "chiyah": 350000,
+    "hayelsellom": 350000,
+    "tyre": 350000,
+    "saida": 350000,
+    "dora": 350000
+   }
+  },
+  {
+   "id": "arabic-chicken-markouk",
+   "sec": "arabic",
+   "ar": "دجاج مرقوق",
+   "en": "Chicken Markouk",
+   "d_ar": "دجاج مشوي مع بطاطا مقرمشة و ثوم كريمي و شرائح الكبيس.",
+   "d_en": "Grilled chicken with crispy fries, creamy garlic and pickle slices in markouk bread.",
+   "img": "",
+   "prices": {
+    "chiyah": 400000,
+    "hayelsellom": 400000,
+    "tyre": 400000,
+    "saida": 400000,
+    "dora": 400000
+   }
+  },
+  {
+   "id": "arabic-taouk",
+   "sec": "arabic",
+   "ar": "طاووق",
+   "en": "Taouk",
+   "d_ar": "قطع الطاووق المشوية مع الثوم الكريمي والكبيس و البطاطا و الكاتشب و سلطة المايونيز.",
+   "d_en": "Grilled chicken taouk with creamy garlic, pickles, fries, ketchup and coleslaw.",
+   "img": "",
+   "prices": {
+    "chiyah": 375000,
+    "hayelsellom": 375000,
+    "tyre": 375000,
+    "saida": 375000,
+    "dora": 375000
+   }
+  },
+  {
+   "id": "arabic-crispy-in-arabic-bread",
+   "sec": "arabic",
+   "ar": "كرسبي بخبز عربي",
+   "en": "Crispy in Arabic Bread",
+   "d_ar": "قطع من الدجاج المقرمش مع الثوم الكريمي و الكاتشب و البطاطا المقلية و سلطة المايونيز و الكبيس.",
+   "d_en": "Crispy chicken pieces with creamy garlic, ketchup, French fries, coleslaw and pickles.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_193103_4efa8eac_djeje_arabe.jpg",
+   "prices": {
+    "chiyah": 400000,
+    "hayelsellom": 400000,
+    "tyre": 400000,
+    "batroun": 400000,
+    "saida": 400000,
+    "dora": 400000
+   }
+  },
+  {
+   "id": "arabic-fries",
+   "sec": "arabic",
+   "ar": "بطاطا",
+   "en": "Fries",
+   "d_ar": "بطاطا مقرمشة مع ثوم كريمي و سلطة المايونيز و شرائح كبيس و كاتشب.",
+   "d_en": "Crispy fries with creamy garlic, coleslaw, pickle slices and ketchup.",
+   "img": "",
+   "prices": {
+    "chiyah": 225000,
+    "hayelsellom": 225000,
+    "tyre": 225000,
+    "saida": 225000,
+    "dora": 225000
+   }
+  },
+  {
+   "id": "arabic-sujuk-arabi",
+   "sec": "arabic",
+   "ar": "سجق",
+   "en": "Sujuk Arabi",
+   "d_ar": "",
+   "d_en": "",
+   "img": "",
+   "prices": {
+    "chiyah": 400000,
+    "hayelsellom": 400000,
+    "dora": 400000
+   }
+  },
+  {
+   "id": "arayes-fatayel",
+   "sec": "arayes",
+   "ar": "فتايل",
+   "en": "Fatayel",
+   "d_ar": "قطع من لحم الفتايل الطرية مع صوص طرطور و شرائح بندورة و كبيس و زبدة.",
+   "d_en": "Tender fatayel meat with tarator sauce, tomato slices, pickles and butter, grilled in Arabic bread.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173624_615f20b2_fatayel.webp",
+   "prices": {
+    "chiyah": 250000,
+    "hayelsellom": 250000,
+    "tyre": 250000,
+    "saida": 250000,
+    "dora": 250000
+   }
+  },
+  {
+   "id": "arayes-arabic-shredded-chicken",
+   "sec": "arayes",
+   "ar": "دجاج عربي مروش",
+   "en": "Arabic Shredded Chicken",
+   "d_ar": "دجاج ناعم مع ثوم كريمي و شرائح الكبيس.",
+   "d_en": "Soft shredded chicken with creamy garlic and pickle slices, grilled in Arabic bread.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_101340_c0b25b00_4X0A3351_copy_(1).jpg",
+   "prices": {
+    "chiyah": 300000,
+    "hayelsellom": 300000,
+    "tyre": 300000,
+    "saida": 300000,
+    "dora": 300000
+   }
+  },
+  {
+   "id": "arayes-chicken-liver-souda",
+   "sec": "arayes",
+   "ar": "سودة",
+   "en": "Chicken Liver (Souda)",
+   "d_ar": "سودة دجاج مشوحة بالزبدة مع ثوم كريمي و بطاطا مقرمشة و دبس رمان و نعنع اخضر.",
+   "d_en": "Chicken liver sauteed in butter with creamy garlic, crispy fries, pomegranate molasses and green mint.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_101213_d5c347ca_4X0A3319_copy_(1).jpg",
+   "prices": {
+    "chiyah": 220000,
+    "hayelsellom": 220000,
+    "tyre": 220000,
+    "saida": 220000,
+    "dora": 220000
+   }
+  },
+  {
+   "id": "arayes-kafta",
+   "sec": "arayes",
+   "ar": "كفتة",
+   "en": "Kafta",
+   "d_ar": "لحم الكفته المشوي مع صوص مايونيز و بندورة و شرائح من الكبيس و تباسكو.",
+   "d_en": "Grilled kafta meat with mayonnaise sauce, tomato, pickle slices and Tabasco.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173637_4aa36b1f_kafta.webp",
+   "prices": {
+    "chiyah": 240000,
+    "hayelsellom": 240000,
+    "tyre": 240000,
+    "saida": 240000,
+    "dora": 240000
+   }
+  },
+  {
+   "id": "burgers-honey-mustard-burger",
+   "sec": "burgers",
+   "ar": "هاني ماسترد برغر",
+   "en": "Honey Mustard Burger",
+   "d_ar": "قطعة الدجاج المقرمش مع جبنة التشيدر و الخس و الشيبس مع صوص الهاني ماسترد.",
+   "d_en": "Crispy chicken fillet with cheddar cheese, lettuce and chips with honey mustard sauce.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_101041_ea9058a9_McCrispy-Homestyle-Honey-Mustard-Veggie_nutrition-calculator-tile.jpg",
+   "prices": {
+    "chiyah": 500000,
+    "hayelsellom": 500000,
+    "tyre": 500000,
+    "batroun": 500000,
+    "saida": 500000,
+    "dora": 500000
+   }
+  },
+  {
+   "id": "burgers-classic-cheese-burger",
+   "sec": "burgers",
+   "ar": "كلاسيك تشيز برغر",
+   "en": "Classic Cheese Burger",
+   "d_ar": "قطعة اللحم المشوية مع شرائح البصل و الطماطم و جبنة التشيدر و الكبيس.",
+   "d_en": "Grilled beef patty with onion slices, tomato, cheddar cheese and pickles.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173737_fb5d62c8_classic.webp",
+   "prices": {
+    "chiyah": 500000,
+    "hayelsellom": 500000,
+    "tyre": 500000,
+    "batroun": 500000,
+    "saida": 500000,
+    "dora": 500000
+   }
+  },
+  {
+   "id": "burgers-lebanese-burger",
+   "sec": "burgers",
+   "ar": "برغر لبناني",
+   "en": "Lebanese Burger",
+   "d_ar": "قطعه من اللحم المشوي مع خردل و سلطة المايونيز و بطاطا مقرمشة و شرائح البندورة.",
+   "d_en": "Grilled beef patty with mustard, coleslaw, crispy fries and tomato slices.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173730_242bfa4c_lebanese.webp",
+   "prices": {
+    "chiyah": 420000,
+    "hayelsellom": 420000,
+    "tyre": 420000,
+    "batroun": 420000,
+    "saida": 420000,
+    "dora": 420000
+   }
+  },
+  {
+   "id": "burgers-grilled-chicken-breast-burger",
+   "sec": "burgers",
+   "ar": "برغر صدر الدجاج المشوي",
+   "en": "Grilled Chicken Breast Burger",
+   "d_ar": "فيليه الدجاج المتبل ببهارات مع ثوم كريمي ومايونيز وبطاطا مقرمشة وخس وكبيس والبهارات.",
+   "d_en": "Spiced grilled chicken fillet with creamy garlic, mayonnaise, crispy fries, lettuce, pickles and spices.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173752_642f35be_breastburger.webp",
+   "prices": {
+    "chiyah": 400000,
+    "hayelsellom": 400000,
+    "tyre": 400000,
+    "batroun": 400000,
+    "saida": 400000,
+    "dora": 400000
+   }
+  },
+  {
+   "id": "burgers-nashville-chicken-burger",
+   "sec": "burgers",
+   "ar": "تشكن برغر ناشفيل",
+   "en": "Nashville Chicken Burger",
+   "d_ar": "قطعة صدر الدجاج المقرمشة مغطاة ببهار الناشفيل مع الخس والكبيس وجبنة التشيدر وصوص الداينمايت والمايونيز.",
+   "d_en": "Crispy chicken breast coated with Nashville spice with lettuce, pickles, cheddar cheese, dynamite sauce and mayonnaise.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260702_173804_b22ec4d0_nashville.webp",
+   "prices": {
+    "chiyah": 500000,
+    "hayelsellom": 500000,
+    "tyre": 500000,
+    "batroun": 500000,
+    "saida": 500000,
+    "dora": 500000
+   }
+  },
+  {
+   "id": "broasted-crispy-meal-5-pieces",
+   "sec": "broasted",
+   "ar": "وجبة كرسبي ٥ قطع",
+   "en": "Crispy Meal 5 Pieces",
+   "d_ar": "قطع الكرسبي المقرمش مع الثوم الكريمي و سلطة المايونيز و الخبز الطازج.",
+   "d_en": "Crispy broasted pieces with creamy garlic, coleslaw and fresh bread.",
+   "img": "",
+   "prices": {
+    "chiyah": 650000,
+    "hayelsellom": 650000,
+    "tyre": 650000,
+    "saida": 650000,
+    "dora": 650000
+   }
+  },
+  {
+   "id": "broasted-half-broasted-chicken",
+   "sec": "broasted",
+   "ar": "نصف فروج بروستد",
+   "en": "Half Broasted Chicken",
+   "d_ar": "٤ قطع دجاج ذهبي بالنكهة الخاصة مع الثوم الكريمي و الكبيس و سلطة المايونيز.",
+   "d_en": "4 pieces of golden chicken with special flavor, creamy garlic, pickles and coleslaw.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_081819_a8674bed_4X0A9539__(1).jpg",
+   "prices": {
+    "chiyah": 725000,
+    "hayelsellom": 725000,
+    "tyre": 725000,
+    "batroun": 675000,
+    "saida": 675000,
+    "dora": 725000
+   }
+  },
+  {
+   "id": "broasted-crispy-meal-12-pieces",
+   "sec": "broasted",
+   "ar": "وجبة كرسبي ١٢ قطعة",
+   "en": "Crispy Meal 12 Pieces",
+   "d_ar": "قطع الكرسبي المقرمش مع الثوم الكريمي و سلطة المايونيز و الخبز الطازج.",
+   "d_en": "Crispy broasted pieces with creamy garlic, coleslaw and fresh bread.",
+   "img": "",
+   "prices": {
+    "chiyah": 1500000,
+    "hayelsellom": 1500000,
+    "tyre": 1500000,
+    "saida": 1450000,
+    "dora": 1500000
+   }
+  },
+  {
+   "id": "broasted-broasted-chicken",
+   "sec": "broasted",
+   "ar": "فروج بروستد",
+   "en": "Broasted Chicken",
+   "d_ar": "٨ قطع دجاج ذهبي بالنكهة الخاصة مع الثوم الكريمي و الكبيس و سلطة المايونيز.",
+   "d_en": "8 pieces of golden chicken with special flavor, creamy garlic, pickles and coleslaw.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_081852_cec64754_4X0A9539__(1).jpg",
+   "prices": {
+    "chiyah": 1200000,
+    "hayelsellom": 1200000,
+    "tyre": 1200000,
+    "batroun": 1150000,
+    "saida": 1150000,
+    "dora": 1500000
+   }
+  },
+  {
+   "id": "grilled-gas-grilled-chicken",
+   "sec": "grilled",
+   "ar": "فروج مشوي على الغاز",
+   "en": "Gas-Grilled Chicken",
+   "d_ar": "فروج مشوي على الغاز مع الثوم الكريمي و الكبيس.",
+   "d_en": "Whole chicken grilled over gas with creamy garlic and pickles.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_091234_62e0d74e_4X0A9527__(2).jpg",
+   "prices": {
+    "chiyah": 850000,
+    "tyre": 850000,
+    "dora": 850000
+   }
+  },
+  {
+   "id": "grilled-half-gas-grilled-chicken",
+   "sec": "grilled",
+   "ar": "نصف فروج مشوي على الغاز",
+   "en": "Half Gas-Grilled Chicken",
+   "d_ar": "نصف فروج مشوي على الغاز مع الثوم الكريمي و الكبيس.",
+   "d_en": "Half chicken grilled over gas with creamy garlic and pickles.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_091304_1e85f4d9_4X0A9527__(2).jpg",
+   "prices": {
+    "chiyah": 500000,
+    "tyre": 500000,
+    "dora": 500000
+   }
+  },
+  {
+   "id": "drinks-lemonade",
+   "sec": "drinks",
+   "ar": "ليموناضة",
+   "en": "Lemonade",
+   "d_ar": "ليموناضة طازجة.",
+   "d_en": "Fresh homemade lemonade.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-perrier-water-330ml",
+   "sec": "drinks",
+   "ar": "مياه بيريه 330 مل",
+   "en": "Perrier Water 330ml",
+   "d_ar": "مياه بيريه الفوارة، 330 مل.",
+   "d_en": "Perrier sparkling mineral water, 330ml.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-soft-drink",
+   "sec": "drinks",
+   "ar": "مشروب غازي",
+   "en": "Soft Drink",
+   "d_ar": "مشروب غازي.",
+   "d_en": "Assorted carbonated soft drink.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_095619_61846eaa_images.jpeg",
+   "prices": {
+    "chiyah": 100000,
+    "hayelsellom": 100000,
+    "tyre": 100000,
+    "batroun": 100000,
+    "saida": 100000,
+    "dora": 100000
+   }
+  },
+  {
+   "id": "drinks-double-espresso",
+   "sec": "drinks",
+   "ar": "دبل اسبرسو",
+   "en": "Double Espresso",
+   "d_ar": "جرعة مزدوجة من قهوة الاسبرسو.",
+   "d_en": "Double shot of espresso coffee.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-pepsi",
+   "sec": "drinks",
+   "ar": "بيبسي",
+   "en": "Pepsi",
+   "d_ar": "بيبسي مثلج.",
+   "d_en": "Chilled Pepsi.",
+   "img": "",
+   "prices": {
+    "chiyah": 100000,
+    "hayelsellom": 100000,
+    "tyre": 100000,
+    "saida": 100000,
+    "dora": 100000
+   }
+  },
+  {
+   "id": "drinks-espresso-coffee",
+   "sec": "drinks",
+   "ar": "قهوة اسبرسو",
+   "en": "Espresso Coffee",
+   "d_ar": "قهوة اسبرسو.",
+   "d_en": "Single shot of espresso coffee.",
+   "img": "",
+   "prices": {
+    "chiyah": 150000,
+    "hayelsellom": 150000,
+    "tyre": 150000,
+    "saida": 150000,
+    "dora": 150000
+   }
+  },
+  {
+   "id": "drinks-latte",
+   "sec": "drinks",
+   "ar": "لاتيه",
+   "en": "Latte",
+   "d_ar": "اسبرسو مع الحليب المبخر.",
+   "d_en": "Espresso with steamed milk.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-american-coffee",
+   "sec": "drinks",
+   "ar": "قهوة امريكية",
+   "en": "American Coffee",
+   "d_ar": "قهوة امريكية.",
+   "d_en": "Americano coffee.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-hot-chocolate",
+   "sec": "drinks",
+   "ar": "هوت شوكولا",
+   "en": "Hot Chocolate",
+   "d_ar": "مشروب الشوكولا الساخن.",
+   "d_en": "Warm chocolate drink.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-cappuccino",
+   "sec": "drinks",
+   "ar": "كاباتشينو",
+   "en": "Cappuccino",
+   "d_ar": "اسبرسو مع الحليب المبخر ورغوة الحليب.",
+   "d_en": "Espresso with steamed milk and milk foam.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-nescafe",
+   "sec": "drinks",
+   "ar": "نسكافيه",
+   "en": "Nescafe",
+   "d_ar": "نسكافيه.",
+   "d_en": "Instant coffee.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-water",
+   "sec": "drinks",
+   "ar": "مياه",
+   "en": "Water",
+   "d_ar": "قنينة مياه.",
+   "d_en": "Bottle of still water.",
+   "img": "",
+   "prices": {
+    "chiyah": 30000,
+    "hayelsellom": 30000,
+    "tyre": 30000,
+    "saida": 30000,
+    "dora": 30000
+   }
+  },
+  {
+   "id": "drinks-laban-ayran",
+   "sec": "drinks",
+   "ar": "لبن عيران",
+   "en": "Laban Ayran",
+   "d_ar": "مشروب لبن عيران المنعش.",
+   "d_en": "Refreshing yogurt ayran drink.",
+   "img": "",
+   "prices": {
+    "chiyah": 100000,
+    "hayelsellom": 100000,
+    "tyre": 100000,
+    "saida": 100000,
+    "dora": 100000
+   }
+  },
+  {
+   "id": "drinks-orange-juice",
+   "sec": "drinks",
+   "ar": "عصير برتقال",
+   "en": "Orange Juice",
+   "d_ar": "عصير برتقال طازج.",
+   "d_en": "Fresh orange juice.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-energy-drink",
+   "sec": "drinks",
+   "ar": "مشروب طاقة",
+   "en": "Energy Drink",
+   "d_ar": "مشروب طاقة مثلج.",
+   "d_en": "Chilled energy drink.",
+   "img": "",
+   "prices": {
+    "chiyah": 200000,
+    "hayelsellom": 200000,
+    "tyre": 200000,
+    "saida": 200000,
+    "dora": 200000
+   }
+  },
+  {
+   "id": "drinks-flavored-tea",
+   "sec": "drinks",
+   "ar": "شاي معطر",
+   "en": "Flavored Tea",
+   "d_ar": "شاي معطر.",
+   "d_en": "Aromatic flavored tea.",
+   "img": "",
+   "prices": {
+    "chiyah": 150000,
+    "hayelsellom": 150000,
+    "tyre": 150000,
+    "saida": 150000,
+    "dora": 150000
+   }
+  },
+  {
+   "id": "drinks-mint-lemonade",
+   "sec": "drinks",
+   "ar": "ليموناضة بالنعناع",
+   "en": "Mint Lemonade",
+   "d_ar": "ليموناضة طازجة بالنعناع.",
+   "d_en": "Fresh lemonade blended with mint.",
+   "img": "",
+   "prices": {
+    "chiyah": 225000,
+    "hayelsellom": 225000,
+    "tyre": 225000,
+    "saida": 225000,
+    "dora": 225000
+   }
+  },
+  {
+   "id": "desserts-jello",
+   "sec": "desserts",
+   "ar": "جلو",
+   "en": "Jello",
+   "d_ar": "حلوى الجيلي بنكهة الفواكه.",
+   "d_en": "Fruit-flavored jelly dessert.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_194018_db6f0003_jello.jpg",
+   "prices": {
+    "chiyah": 50000,
+    "hayelsellom": 50000,
+    "tyre": 50000,
+    "saida": 50000,
+    "dora": 50000
+   }
+  },
+  {
+   "id": "desserts-custard",
+   "sec": "desserts",
+   "ar": "كاسترد",
+   "en": "Custard",
+   "d_ar": "كاسترد الحليب الناعم.",
+   "d_en": "Smooth milk custard.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_194029_da48cfc8_custard.jpg",
+   "prices": {
+    "chiyah": 50000,
+    "hayelsellom": 50000,
+    "tyre": 50000,
+    "saida": 50000,
+    "dora": 50000
+   }
+  },
+  {
+   "id": "desserts-mahalabia",
+   "sec": "desserts",
+   "ar": "مهلبية",
+   "en": "Mahalabia",
+   "d_ar": "مهلبية الحليب بماء الورد.",
+   "d_en": "Milk pudding scented with rose water.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260705_194105_b24217f2_mhallabiye.jpg",
+   "prices": {
+    "chiyah": 50000,
+    "hayelsellom": 50000,
+    "tyre": 50000,
+    "saida": 50000,
+    "dora": 50000
+   }
+  },
+  {
+   "id": "desserts-ice-cream-add-on",
+   "sec": "desserts",
+   "ar": "اضافة أيس كريم",
+   "en": "Ice Cream Add-on",
+   "d_ar": "اضافة كرة أيس كريم.",
+   "d_en": "A scoop of ice cream add-on.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_100051_eed8ce48_mochi-ice-cream-balls.webp",
+   "prices": {
+    "tyre": 100000
+   }
+  },
+  {
+   "id": "desserts-oreo-cheesecake",
+   "sec": "desserts",
+   "ar": "اوريو شيز كيك",
+   "en": "Oreo Cheesecake",
+   "d_ar": "تشيز كيك كريمي بالأوريو.",
+   "d_en": "Creamy cheesecake with Oreo.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_100216_34062bbd_slow-cooker-55.webp",
+   "prices": {
+    "tyre": 400000
+   }
+  },
+  {
+   "id": "desserts-chocolate-brownies",
+   "sec": "desserts",
+   "ar": "شوكولا براونيز",
+   "en": "Chocolate Brownies",
+   "d_ar": "براونيز الشوكولا الغني.",
+   "d_en": "Rich fudgy chocolate brownies.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_100322_3b1fbab2_brownies2.jpg",
+   "prices": {
+    "tyre": 450000
+   }
+  },
+  {
+   "id": "desserts-fudge-cake",
+   "sec": "desserts",
+   "ar": "فدج كيك",
+   "en": "Fudge Cake",
+   "d_ar": "كيك الشوكولا الغني بالفدج.",
+   "d_en": "Rich chocolate fudge cake.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_100417_6dd92050_DSC07680.jpg",
+   "prices": {
+    "tyre": 400000
+   }
+  },
+  {
+   "id": "desserts-strawberry-cheesecake",
+   "sec": "desserts",
+   "ar": "فريز شيز كيك",
+   "en": "Strawberry Cheesecake",
+   "d_ar": "تشيز كيك كريمي بطبقة الفريز.",
+   "d_en": "Creamy cheesecake topped with strawberry.",
+   "img": "https://botify-prod-menu-item-imgs.s3.eu-west-1.amazonaws.com/items/20260703_100444_71175912_the-best-no-bake-strawberry-cheesecake-1.jpg",
+   "prices": {
+    "tyre": 400000
+   }
+  }
+ ],
+ "combos": {
+  "sandwiches": [
+   {
+    "id": "sandwiches-nopepsi",
+    "ar": "كومبو بدون بيبسي",
+    "en": "Combo without Pepsi",
+    "d_ar": "اضف بطاطا وسلطة.",
+    "d_en": "Add fries and salad to your sandwich.",
+    "prices": {
+     "chiyah": 225000,
+     "hayelsellom": 225000,
+     "tyre": 225000,
+     "batroun": 225000,
+     "saida": 225000,
+     "dora": 225000
+    }
+   },
+   {
+    "id": "sandwiches-pepsi",
+    "ar": "كومبو مع بيبسي",
+    "en": "Combo with Pepsi",
+    "d_ar": "اضف بطاطا وسلطة وبيبسي.",
+    "d_en": "Add fries, salad and Pepsi to your sandwich.",
+    "prices": {
+     "chiyah": 275000,
+     "hayelsellom": 275000,
+     "tyre": 275000,
+     "batroun": 275000,
+     "saida": 275000,
+     "dora": 275000
+    }
+   }
+  ],
+  "frenji": [
+   {
+    "id": "frenji-pepsi",
+    "ar": "كومبو مع بيبسي",
+    "en": "Combo with Pepsi",
+    "d_ar": "اضف بطاطا وسلطة وبيبسي.",
+    "d_en": "Add fries, salad and Pepsi to your sandwich.",
+    "prices": {
+     "chiyah": 300000,
+     "hayelsellom": 300000,
+     "tyre": 300000,
+     "saida": 300000,
+     "dora": 300000
+    }
+   }
+  ],
+  "arabic": [
+   {
+    "id": "arabic-pepsi",
+    "ar": "كومبو مع بيبسي",
+    "en": "Combo with Pepsi",
+    "d_ar": "اضف بطاطا وسلطة وبيبسي.",
+    "d_en": "Add fries, salad and Pepsi to your sandwich.",
+    "prices": {
+     "chiyah": 275000,
+     "hayelsellom": 275000,
+     "tyre": 275000,
+     "batroun": 275000,
+     "saida": 275000,
+     "dora": 275000
+    }
+   },
+   {
+    "id": "arabic-nopepsi",
+    "ar": "كومبو بدون بيبسي",
+    "en": "Combo without Pepsi",
+    "d_ar": "اضف بطاطا وسلطة.",
+    "d_en": "Add fries and salad to your sandwich.",
+    "prices": {
+     "chiyah": 225000,
+     "hayelsellom": 225000,
+     "tyre": 225000,
+     "batroun": 225000,
+     "saida": 225000,
+     "dora": 225000
+    }
+   }
+  ],
+  "arayes": [
+   {
+    "id": "arayes-pepsi",
+    "ar": "كومبو مع بيبسي",
+    "en": "Combo with Pepsi",
+    "d_ar": "اضف بطاطا وسلطة وبيبسي.",
+    "d_en": "Add fries, salad and Pepsi to your order.",
+    "prices": {
+     "chiyah": 275000,
+     "hayelsellom": 275000,
+     "tyre": 275000,
+     "saida": 275000,
+     "dora": 275000
+    }
+   },
+   {
+    "id": "arayes-nopepsi",
+    "ar": "كومبو بدون بيبسي",
+    "en": "Combo without Pepsi",
+    "d_ar": "اضف بطاطا وسلطة.",
+    "d_en": "Add fries and salad to your order.",
+    "prices": {
+     "chiyah": 225000,
+     "hayelsellom": 225000,
+     "tyre": 225000,
+     "saida": 225000,
+     "dora": 225000
+    }
+   }
+  ],
+  "burgers": [
+   {
+    "id": "burgers-pepsi",
+    "ar": "كومبو مع بيبسي",
+    "en": "Combo with Pepsi",
+    "d_ar": "اضف بطاطا وسلطة وبيبسي.",
+    "d_en": "Add fries, salad and Pepsi to your burger.",
+    "prices": {
+     "chiyah": 275000,
+     "hayelsellom": 275000,
+     "tyre": 275000,
+     "batroun": 275000,
+     "saida": 275000,
+     "dora": 275000
+    }
+   },
+   {
+    "id": "burgers-nopepsi",
+    "ar": "كومبو بدون بيبسي",
+    "en": "Combo without Pepsi",
+    "d_ar": "اضف بطاطا وسلطة.",
+    "d_en": "Add fries and salad to your burger.",
+    "prices": {
+     "chiyah": 225000,
+     "hayelsellom": 225000,
+     "tyre": 225000,
+     "batroun": 225000,
+     "saida": 225000,
+     "dora": 225000
+    }
+   }
+  ],
+  "broasted": [
+   {
+    "id": "broasted-nopepsi",
+    "ar": "كومبو بدون بيبسي",
+    "en": "Combo without Pepsi",
+    "d_ar": "اضف بطاطا وسلطة.",
+    "d_en": "Add fries and salad to your meal.",
+    "prices": {
+     "chiyah": 225000,
+     "hayelsellom": 225000,
+     "tyre": 225000,
+     "batroun": 225000,
+     "saida": 225000,
+     "dora": 225000
+    }
+   },
+   {
+    "id": "broasted-pepsi",
+    "ar": "كومبو مع بيبسي",
+    "en": "Combo with Pepsi",
+    "d_ar": "اضف بطاطا وسلطة وبيبسي.",
+    "d_en": "Add fries, salad and Pepsi to your meal.",
+    "prices": {
+     "chiyah": 275000,
+     "hayelsellom": 275000,
+     "tyre": 275000,
+     "batroun": 275000,
+     "saida": 275000,
+     "dora": 275000
+    }
+   }
+  ],
+  "grilled": [
+   {
+    "id": "grilled-nopepsi",
+    "ar": "كومبو بدون بيبسي",
+    "en": "Combo without Pepsi",
+    "d_ar": "اضف بطاطا وسلطة.",
+    "d_en": "Add fries and salad to your meal.",
+    "prices": {
+     "chiyah": 225000,
+     "tyre": 225000,
+     "dora": 225000
+    }
+   },
+   {
+    "id": "grilled-pepsi",
+    "ar": "كومبو مع بيبسي",
+    "en": "Combo with Pepsi",
+    "d_ar": "اضف بطاطا وسلطة وبيبسي.",
+    "d_en": "Add fries, salad and Pepsi to your meal.",
+    "prices": {
+     "chiyah": 275000,
+     "tyre": 275000,
+     "dora": 275000
+    }
+   }
+  ]
+ }
+}
