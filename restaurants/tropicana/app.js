@@ -11,7 +11,7 @@
   const T = {
     en: {
       h1a: "The tastiest", h1b: "khabsa", sub: "Burgers, crispy, taouk and arayes, extra messy. Six branches, one tap to order.",
-      today: "Today's khabsa", roadA: "Tastiest khabsa", roadB: "at the light",
+      today: "Today's khabsa", seeMenu: "See the menu", seeDeals: "Deals 🔥", stats: ["branches", "dishes", "deals"], roadA: "Tastiest khabsa", roadB: "at the light",
       step1: "Pick your branch", chip: "Branch", step2: "Fill your order", step3: "Go", step1Need: "Prices and menu change by branch", step2Need: "Tap + on anything", step3Need: "Send it on WhatsApp", step3Ready: (n, p) => `${n} item${n === 1 ? "" : "s"} · ${p}, tap to send`,
       items: (n) => `${n} item${n === 1 ? "" : "s"}`, dealsTitle: "Friday khabsa & deals", menuTitle: "The menu", menuFor: (b) => `Prices for ${b}`, menuPick: "Pick a branch to see its prices",
       searchPh: "Search burger, crispy, taouk…", noMatch: "Nothing found. Try “zinger” or “taouk”.", from: "from",
@@ -26,7 +26,7 @@
     },
     ar: {
       h1a: "أطيب", h1b: "خبصة", sub: "برغر، كرسبي، طاووق وعرايس، بخبصة زيادة. ست فروع، وكبسة وحدة للطلب.",
-      today: "خبصة اليوم", roadA: "أطيب خبصة", roadB: "عالإشارة",
+      today: "خبصة اليوم", seeMenu: "شوف المنيو", seeDeals: "العروض 🔥", stats: ["فروع", "صنف", "عروض"], roadA: "أطيب خبصة", roadB: "عالإشارة",
       step1: "اختار الفرع", chip: "اختار الفرع", step2: "عبّي طلبك", step3: "انطلق", step1Need: "المنيو والأسعار بتختلف حسب الفرع", step2Need: "كبسة + على يلّي بيعجبك", step3Need: "ابعتو عالواتساب", step3Ready: (n, p) => `${n} صنف · ${p}، كبسة وبتبعت`,
       items: (n) => `${n} صنف`, dealsTitle: "خبصة الجمعة والعروض", menuTitle: "المنيو", menuFor: (b) => `أسعار فرع ${b}`, menuPick: "اختار الفرع لتشوف أسعارو",
       searchPh: "ابحث: برغر، كرسبي، طاووق…", noMatch: "ما لقينا شي. جرّب «زنجر» أو «طاووق».", from: "من",
@@ -113,20 +113,24 @@
 
   // ---------- Hero plate: deals and favourites take turns ----------
   let plateIdx = 0, plateTimer = null;
-  const plateItems = () => [...S.deals, ...["burgers-honey-mustard-burger", "broasted-broasted-chicken", "frenji-red-taouk", "apps-buffalo-chicken-wings"].map((id) => S.byId.get(id))].filter((x) => x && x.img && (!S.branch || x.prices[S.branch]));
+  const plateItems = () => [...S.deals, ...["burgers-honey-mustard-burger", "broasted-broasted-chicken", "frenji-red-taouk", "apps-buffalo-chicken-wings"].map((id) => S.byId.get(id))].filter((x) => x && (!S.branch || x.prices[S.branch]));
+  // the pile: small plates of favourites, each opens its dish; size/position slots are in styles.css (.pile .it:nth-child)
+  const PILE = ["sandwiches-zinger", "apps-buffalo-chicken-wings", "burgers-nashville-chicken-burger", "frenji-red-taouk", "apps-fries-box", "arayes-kafta", "sandwiches-fajita"];
   function renderPlate(rebuild) {
     if (!S.data) return;
+    if (rebuild) {
+      const list = PILE.map((id) => S.byId.get(id)).filter((x) => x && x.img && (!S.branch || x.prices[S.branch]));
+      $("#pile").innerHTML = list.map((x, n) => `<button type="button" class="it" data-open="${esc(x.id)}" style="animation-delay:${(n * 0.5).toFixed(1)}s"><i><img src="${esc(x.img)}" alt="" loading="eager" /></i><span class="nm">${esc(name(x))}</span><em>${(priceOf(x) || fromPrice(x)).toLocaleString("en")}</em></button>`).join("");
+      const st = t("stats"), nums = [S.data.branches.length, S.branch ? S.data.dishes.filter((d) => d.prices[S.branch]).length : S.data.dishes.length, S.deals.length];
+      $("#stats").innerHTML = nums.map((n, i) => `<div><b>${n}</b>${esc(st[i])}</div>`).join("");
+    }
     const list = plateItems(); if (!list.length) return;
-    const k = plateIdx % list.length, x = list[k];
-    if (rebuild) $("#heroPlate").innerHTML = list.map((y, n) => `<img src="${esc(y.img)}" alt="" class="${n === k ? "on" : ""}" />`).join("");
-    else $$("#heroPlate img").forEach((im, n) => im.classList.toggle("on", n === k));
-    $("#heroPlate").dataset.id = x.id;
+    const x = list[plateIdx % list.length];
     const pick = $("#heroPick");
     pick.innerHTML = `<b>${esc(name(x))}</b>${priceHtml(x)}${addBtn(x, countIn(x.id))}`;
     pick.classList.remove("pop"); void pick.offsetWidth; pick.classList.add("pop");
   }
   function startPlate() { if (reduce) return; clearInterval(plateTimer); plateTimer = setInterval(() => { if (document.hidden) return; plateIdx++; renderPlate(false); }, 4500); }
-  $("#heroPlate").addEventListener("click", (e) => openDish(e.currentTarget.dataset.id));
 
   // ---------- Traffic light ----------
   function renderLight() {

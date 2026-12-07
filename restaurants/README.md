@@ -125,7 +125,7 @@ Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegaso
 
 ## Tropicana
 
-Snack chain with 6 branches (Chiyah, Hay el Sellom, Dora, Saida, Tyre, Batroun); their menu is tropicanasnack.com/ar/menu, Instagram tropicana.restaurant, slogan "أطيب خبصة". Pitch: **"Khabsa"**: loud orange, red and green, a big أطيب خبصة hero with a spinning plate, and a **traffic light 🚦** that walks the order: 🔴 pick a branch → 🟠 fill your order → 🟢 send it on WhatsApp. Opens in Arabic (English button at the top).
+Snack chain with 6 branches (Chiyah, Hay el Sellom, Dora, Saida, Tyre, Batroun); their menu is tropicanasnack.com/ar/menu, Instagram tropicana.restaurant, slogan "أطيب خبصة". Pitch: **"Khabsa"**: loud orange, red and green, a big أطيب خبصة hero next to a loose pile of small bobbing plates (name and price tags, tap to open; `PILE` in `app.js`), and a **traffic light 🚦** that walks the order: 🔴 pick a branch → 🟠 fill your order → 🟢 send it on WhatsApp. Opens in Arabic (English button at the top).
 
 - **Branches and prices:** every branch has its own prices and its own menu (Batroun is smaller). Before a branch is chosen, prices show "from"; pressing + first asks for the branch. Changing branch drops items that branch doesn't have.
 - **Deals** (`data/deals.json`): the 4 offers from their Instagram posters, front and centre.

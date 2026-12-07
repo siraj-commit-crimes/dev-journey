@@ -55,11 +55,6 @@ img { display: block; max-width: 100%; }
 .h1b { display: block; font-size: clamp(4.8rem, 25vw, 7.8rem); color: var(--red); text-shadow: 0 5px 0 #fff; animation: up 0.7s 0.1s var(--ease) both; }
 html[lang="en"] .h1a, html[lang="en"] .h1b { font-size: clamp(3.2rem, 15vw, 5.4rem); line-height: 1; }
 .sub { max-width: 340px; margin: 10px auto 0; font-weight: 700; font-size: 1.02rem; line-height: 1.4; animation: up 0.7s 0.2s var(--ease) both; }
-.hero-plate { position: relative; width: min(72vw, 290px); margin: 22px auto 0; }
-.plate { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 8px #fff, 0 0 0 14px var(--red), 0 26px 40px -14px rgba(0, 0, 0, 0.45); }
-.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08) rotate(-12deg); opacity: 0; transition: opacity 0.6s, transform 1s var(--ease); }
-.plate img.on { opacity: 1; transform: scale(1.08); }
-.sticker { position: absolute; top: 4%; inset-inline-start: -4%; z-index: 2; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--big); font-size: 1.2rem; line-height: 1.05; text-align: center; padding: 10px; transform: rotate(-12deg); box-shadow: 0 0 0 4px #fff; animation: wobble 3s ease-in-out infinite; }
 @keyframes wobble { 50% { transform: rotate(-4deg) scale(1.05); } }
 .hero-pick { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 26px auto 0; padding-bottom: 6px; min-height: 52px; }
 .hero-pick b { font-size: 1.15rem; font-weight: 800; }
@@ -286,14 +281,67 @@ html[lang="en"] .h1a, html[lang="en"] .h1b { font-size: clamp(3.2rem, 15vw, 5.4r
   .pole i { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-/* compact hero on phones: plate + its name, price and + fit on the first screen */
+/* compact hero on phones */
 @media (max-width: 759px) {
   .h1a { font-size: clamp(3.3rem, 17vw, 5rem); }
   .h1b { font-size: clamp(4rem, 21vw, 6rem); }
   .sub { font-size: 0.95rem; margin-top: 6px; }
-  .hero-plate { width: min(56vw, 230px); margin-top: 16px; }
-  .sticker { width: 78px; height: 78px; font-size: 1rem; }
   .hero-pick { margin-top: 20px; flex-wrap: wrap; }
 }
 html, body { overflow-anchor: none; }
 .dish-top.noimg { height: 150px; } .dish-top.noimg .none { font-size: 4rem; }
+
+/* ---------- Hero pile: small plates in a loose heap, each opens its dish ---------- */
+.pile { position: relative; width: min(100%, 560px); aspect-ratio: 560 / 550; margin: 0 auto; }
+.pile .it { position: absolute; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; animation: bob 4s ease-in-out infinite; }
+.pile .it i { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 6px #fff, 0 16px 26px -12px rgba(0, 0, 0, 0.4); transition: transform 0.3s var(--spring); }
+.pile .it img { width: 100%; height: 100%; object-fit: cover; }
+.pile .it:hover i, .pile .it:focus-visible i { transform: scale(1.06) rotate(-3deg); }
+.pile .nm { position: absolute; left: 50%; bottom: -12px; translate: -50% 0; max-width: 130%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 3px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 800; font-size: 0.82rem; }
+.pile em { position: absolute; top: 4px; inset-inline-end: -6px; padding: 3px 8px; border-radius: 9px; background: #fff; color: var(--red); font-style: normal; font-weight: 800; font-size: 0.78rem; rotate: 8deg; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12); }
+.pile .it:nth-child(1) { inset-inline-start: 0; top: 1.8%; width: 35.7%; }
+.pile .it:nth-child(2) { inset-inline-start: 36.6%; top: 0; width: 26.8%; }
+.pile .it:nth-child(3) { inset-inline-start: 69.6%; top: 7.3%; width: 30.4%; }
+.pile .it:nth-child(4) { inset-inline-start: 10.7%; top: 45.5%; width: 28.6%; }
+.pile .it:nth-child(5) { inset-inline-start: 44.6%; top: 39.1%; width: 30.4%; }
+.pile .it:nth-child(6) { inset-inline-start: 75%; top: 49.1%; width: 25%; }
+.pile .it:nth-child(7) { inset-inline-start: 30.4%; top: 72.7%; width: 23.2%; }
+@keyframes bob { 50% { translate: 0 -10px; } }
+.hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: 22px; }
+.hero-cta a { padding: 13px 22px; border-radius: 16px; font-weight: 800; font-size: 1.02rem; text-decoration: none; }
+.hero-cta .c1 { background: var(--red); color: #fff; box-shadow: 0 4px 0 #8f150f; }
+.hero-cta .c2 { background: #fff; color: var(--red); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15); }
+.stats { display: flex; gap: 26px; margin-top: 28px; font-weight: 800; }
+.stats b { display: block; font-family: var(--big); font-weight: 400; font-size: 2.4rem; line-height: 1; color: var(--red); text-shadow: 0 2px 0 #fff; }
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; padding: 100px max(40px, calc((100% - 1200px) / 2)) 40px; text-align: start; }
+  .hero-txt { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero .sub { margin-inline: 0; max-width: 440px; font-size: 1.2rem; }
+  .hero-pick { justify-content: flex-start; margin: 22px 0 0; }
+}
+@media (max-width: 899px) {
+  .hero-txt { display: contents; }
+  .hero { display: flex; flex-direction: column; align-items: center; padding-bottom: 8px; }
+  .pile { order: 3; width: min(100%, 400px); margin-top: 18px; }
+  .hero-pick { order: 4; margin-top: 22px; }
+  .hero-cta { order: 5; }
+  .stats { display: none; }
+}
+@media (max-width: 759px) {
+  .pile .nm { font-size: 0.7rem; padding: 2px 7px; bottom: -9px; }
+  .pile em { font-size: 0.66rem; padding: 2px 6px; }
+  .pile .it i { box-shadow: 0 0 0 4px #fff, 0 12px 20px -10px rgba(0, 0, 0, 0.4); }
+  .hero-cta { margin-top: 16px; } .hero-cta a { padding: 11px 18px; font-size: 0.95rem; }
+}
+/* phones: 6 plates in a shorter heap so the featured deal and + stay on the first screen */
+@media (max-width: 759px) {
+  .pile { aspect-ratio: 560 / 425; margin-top: 14px; }
+  .pile .it:nth-child(n + 7) { display: none; }
+  .pile .it:nth-child(1) { top: 2.3%; }
+  .pile .it:nth-child(3) { top: 9.4%; }
+  .pile .it:nth-child(4) { top: 58.9%; }
+  .pile .it:nth-child(5) { top: 50.6%; }
+  .pile .it:nth-child(6) { top: 63.5%; }
+  .hero-pick { margin-top: 18px; }
+}
+@media (max-width: 759px) { .pile .nm { width: max-content; max-width: 104%; white-space: normal; text-align: center; line-height: 1.15; } }
