@@ -13,7 +13,7 @@
   const arN = (n) => (n === 1 ? "صنف واحد" : n === 2 ? "صنفين" : n <= 10 ? `${n} أصناف` : `${n} صنف`);
   const T = {
     en: {
-      h1a: "The tastiest", h1b: "khabsa", gloss: "khabsa (n.): a glorious, saucy mess", sub: "Burgers, crispy, taouk and arayes, extra messy. Six branches, one tap to order.",
+      h1a: "The tastiest", h1b: "khabsa", gloss: "khabsa (n.): a glorious, saucy mess", sub: "Burgers, crispy and taouk, extra messy. Six branches, one tap to order.",
       today: "Today's khabsa", seeMenu: "See the menu", seeDeals: "Deals 🔥", stats: ["branches", "dishes", "deals"], roadA: "Order by", roadB: "the lights",
       step1: "Pick your branch", chip: "Branch", step2: "Fill your order", step3: "Go", step1Need: "Prices and menu change by branch", step2Need: "Tap + on anything", step3Need: "Send it on WhatsApp", step3Ready: (n, p) => `${n} item${n === 1 ? "" : "s"} · ${p}, tap to send`,
       items: (n) => `${n} item${n === 1 ? "" : "s"}`, dealsTitle: "Friday khabsa & deals", menuTitle: "The menu", menuFor: (b) => `Prices for ${b}`, menuPick: "Pick a branch to see its prices",
@@ -31,7 +31,7 @@
       wa: { hi: "Hello Tropicana! New order:", branch: "Branch", type: "Order type", del: "Delivery", pick: "Pickup", name: "Name", addr: "Address", note: "Note", total: "Total", combo: "Combo" },
     },
     ar: {
-      h1a: "أطيب", h1b: "خبصة", gloss: "", sub: "برغر، كرسبي، طاووق وعرايس، بخبصة زيادة. ست فروع، وكبسة وحدة للطلب.",
+      h1a: "أطيب", h1b: "خبصة", gloss: "", sub: "برغر، كرسبي وطاووق، بخبصة زيادة. ست فروع، وكبسة وحدة للطلب.",
       today: "خبصة اليوم", seeMenu: "شوف المنيو", seeDeals: "العروض 🔥", stats: ["فروع", "صنف", "عروض"], roadA: "أطيب خبصة", roadB: "عالإشارة",
       step1: "اختار الفرع", chip: "اختار الفرع", step2: "عبّي طلبك", step3: "انطلق", step1Need: "المنيو والأسعار بتختلف حسب الفرع", step2Need: "كبسة + على يلّي بيعجبك", step3Need: "ابعتو عالواتساب", step3Ready: (n, p) => `${arN(n)} · ${p}، كبسة وبتبعت`,
       items: arN, dealsTitle: "خبصة الجمعة والعروض", menuTitle: "المنيو", menuFor: (b) => `أسعار فرع ${b}`, menuPick: "اختار الفرع لتشوف أسعارو",
