@@ -355,6 +355,7 @@ const money = (n) => { const v = Math.round(n * 100) / 100; return "$" + (Number
     const card = page.locator(`.card[data-id="${item.id}"]`);
     await card.scrollIntoViewIfNeeded(); await card.locator(".add").click();
     await page.evaluate(() => scrollTo(0, 0)); await page.click("#ticketBtn"); await page.waitForSelector("#ticketDrawer[open]");
+    await page.fill("#custName", "سامي"); await page.fill("#custAddress", "خلدة، الطابق 2");
     const [pop] = await Promise.all([page.waitForEvent("popup", { timeout: 6000 }), page.click("#sendBtn")]);
     const url = decodeURIComponent(pop.url()).replace(/\+/g, " "); await pop.close();
     expect(url.includes(WA.khaldeh), "wrong number");
@@ -394,6 +395,88 @@ const money = (n) => { const v = Math.round(n * 100) / 100; return "$" + (Number
     await page.keyboard.press("Escape"); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
     const broken = await page.$$eval(".ht-line .wd", (ws) => ws.filter((w) => w.getClientRects().length > 1).length);
     eq(broken, 0, "words split across lines");
+  });
+  await page.context().close();
+
+  // ======================================================================
+  console.log("\nOrdering details (phone)");
+  page = await newPage({ ...devices["iPhone 13"] }, { "station.branch": "saida" });
+  await waitMenu(page);
+  const popups = [];
+  page.context().on("page", (p) => { popups.push(p.url()); p.close().catch(() => {}); });
+  await test("same-name dishes are told apart (Markouk / Pita) on cards", async () => {
+    const tags = await page.$$eval("#cat-shawarma .card h4", (hs) => hs.map((h) => h.textContent.replace(/\s+/g, " ").trim()));
+    expect(tags.includes("Chicken Shawarma Markouk") && tags.includes("Chicken Shawarma Pita"), "tags: " + tags.join(" | "));
+  });
+  await test("double-tapping '+ Ticket' adds one", async () => {
+    const card = page.locator('.card[data-id="17662770"]'); await card.scrollIntoViewIfNeeded();
+    await card.locator(".add").dblclick(); await page.waitForTimeout(300);
+    eq(await ticketCount(page), 1, "ticket count");
+    const pita = page.locator('.card[data-id="17662776"]'); await pita.locator(".add").click();
+    await page.waitForFunction(() => document.querySelector("#ticketCount").textContent === "2");
+  });
+  await test("Back closes the dish window instead of leaving", async () => {
+    await page.locator('.card[data-id="17662678"]').click(); await page.waitForSelector("#itemSheet[open]");
+    expect(await page.evaluate(() => document.documentElement.classList.contains("locked")), "page behind isn't locked");
+    await page.goBack(); await page.waitForFunction(() => !document.querySelector("#itemSheet").open);
+    expect(page.url().startsWith(BASE), "left the site");
+    expect(!(await page.evaluate(() => document.documentElement.classList.contains("locked"))), "page still locked");
+  });
+  await test("closing with × doesn't leave a stale Back step", async () => {
+    await page.click("#ticketBar"); await page.waitForSelector("#ticketDrawer[open]");
+    await page.click("#ticketDrawer [data-close]"); await page.waitForFunction(() => !document.querySelector("#ticketDrawer").open);
+    await page.waitForTimeout(300);
+    eq(await page.evaluate(() => history.state?.sheet || null), null, "history entry left behind");
+  });
+  await test("send needs a name and (for delivery) an address", async () => {
+    await page.click("#ticketBar"); await page.waitForSelector("#ticketDrawer[open]");
+    await page.fill("#custName", ""); await page.fill("#custAddress", "");
+    await page.click("#sendBtn"); await page.waitForTimeout(1000);
+    eq(popups.length, 0, "WhatsApp opened without details");
+    expect(await page.locator("#custNameErr").isVisible() && await page.locator("#custAddressErr").isVisible(), "no error messages");
+  });
+  await test("pickup needs no address; message tells Markouk from Pita and says pickup", async () => {
+    await page.locator('label:has(#modePickup)').click();
+    expect(!(await page.locator("#custAddress").isVisible()), "address still asked for pickup");
+    await page.fill("#custName", "Rana");
+    await page.click("#sendBtn"); await page.click("#sendBtn"); // double tap
+    for (let k = 0; k < 20 && !popups.length; k++) await page.waitForTimeout(200);
+    await page.waitForTimeout(1200);
+    eq(popups.length, 1, "WhatsApp windows opened");
+    const msg = decodeURIComponent(popups[0]).replace(/\+/g, " ");
+    expect(msg.includes("Chicken Shawarma (Markouk) / شاورما دجاج (مرقوق)") && msg.includes("Chicken Shawarma (Pita) / شاورما دجاج (عربي)"), "lines not told apart: " + msg.slice(0, 200));
+    expect(/Order: Pickup/.test(msg) && !/Address:/.test(msg), "pickup not in message");
+  });
+  await page.context().close();
+
+  page = await newPage({ ...devices["iPhone 13"] }, { "station.branch": "mazraa", "station.lang": "ar" });
+  await waitMenu(page);
+  await test("Arabic: English-only descriptions are isolated left-to-right", async () => {
+    const bad = await page.$$eval(".card-body p", (ps) => ps.filter((p) => !/[\u0600-\u06FF]/.test(p.textContent) && p.getAttribute("dir") !== "ltr").length);
+    eq(bad, 0, "English descriptions without dir=ltr");
+  });
+  await test("Arabic: menu date is readable, digits are Western", async () => {
+    const note = await page.textContent("#menuNote");
+    expect(/\d+ (كانون|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين)/.test(note) && !/[٠-٩]/.test(await page.textContent("body")), "note: " + note);
+  });
+  await page.context().close();
+
+  page = await newPage({}, { "station.branch": "saida" });
+  await test("menu that fails to load shows a translated error and Try again works", async () => {
+    await page.context().route("**/data/menus/*.json", (r) => r.abort());
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".menu-error [data-retry]");
+    expect(!/coming soon/i.test(await page.textContent("#menu")), "says 'coming soon' for a load error");
+    await page.context().unroute("**/data/menus/*.json");
+    await page.click(".menu-error [data-retry]"); await waitMenu(page);
+  });
+  await page.context().close();
+
+  page = await newPage({}, { "station.branch": "ferzol" });
+  await test("station without an online menu says so in the menu (not 'choose your station')", async () => {
+    const txt = await page.textContent("#menuBody");
+    expect(/Ferzol/.test(txt) && !/Choose your station/.test(txt), "menu text: " + txt.slice(0, 80));
+    expect((await page.getAttribute("#menuBody a[href^='tel:']", "href")).startsWith("tel:+961"), "no call button");
   });
   await page.context().close();
 

@@ -10,6 +10,7 @@
   const VERSION_URL = "/api/menu?scope=version";
   const SNAPSHOT_URL = "menu-snapshot.json";
   const DEFAULT_DISCOUNT = 10;
+  const MAX_QTY = 50; // same cap in the dish window, quick add and cart
   const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   const SPICE = [
     { name: "Mild", flames: "🔥", say: "Mild: all the flavour, none of the regret." },
@@ -60,24 +61,59 @@
     return "img/logo.webp";
   }
 
-  // Same pricing rules as Blaze's current site.
+  // Pricing: an exact copy of Blaze's own site (blaze-menu.com, main bundle).
+  // Their site first rebuilds each item's discount from its `discountMode`
+  // ("none" | "restaurant" | "percent" | "sale") and IGNORES the stored
+  // `noDiscount` / `salePrice` / `discountPercent` fields of other modes
+  // (those are leftovers in their data). Then the price is:
+  //   noDiscount → base;  sale → salePrice;  else base − pct%, rounded to cents.
+  // Option charges are added on top, undiscounted (same as theirs).
+  function normalizeItem(it, settings) {
+    const m = it.discountMode;
+    const base = Number(it.basePrice);
+    return {
+      ...it,
+      name: fixText(it.name),
+      description: fixText(it.description),
+      basePrice: base,
+      noDiscount: m === "none" || (m === "restaurant" && Number(settings.discount) === 0) || (m === "percent" && Number(it.discountPercent) === 0) || (m === "sale" && Number(it.salePrice) === base),
+      salePrice: m === "sale" ? Number(it.salePrice) : null,
+      discountPercent: m === "percent" ? Number(it.discountPercent) : m === "sale" ? (base ? Math.round(100 * (1 - Number(it.salePrice) / base)) : 0) : Number(settings.discount),
+    };
+  }
   function discountPct(item) {
     const p = Number(item.discountPercent);
-    if (Number.isFinite(p) && (p > 0 || (p === 0 && item.discountMode))) return p;
-    const g = Number(state.settings.discount);
-    return Number.isFinite(g) ? g : DEFAULT_DISCOUNT;
+    return Number.isFinite(p) && (p > 0 || (p === 0 && item.discountMode)) ? p : DEFAULT_DISCOUNT;
   }
   function unitPrice(item, optionDelta = 0) {
-    const base = Number(item.basePrice || 0);
-    if (item.noDiscount) return base + optionDelta;
+    const base = Number(item.basePrice || 0), r = Number(optionDelta || 0);
+    if (item.noDiscount) return base + r;
     const sale = Number(item.salePrice);
-    if (item.salePrice != null && Number.isFinite(sale) && (sale > 0 || (sale === 0 && item.discountMode === "sale"))) return sale + optionDelta;
-    return Math.round(base * (1 - discountPct(item) / 100) * 100) / 100 + optionDelta;
+    if (item.salePrice != null && Number.isFinite(sale) && (sale > 0 || (sale === 0 && item.discountMode === "sale"))) return sale + r;
+    return Math.round(base * (1 - discountPct(item) / 100) * 100) / 100 + r;
+  }
+  // Percent off shown on badges (0 when the item isn't discounted).
+  const offPct = (item) => (unitPrice(item) < Number(item.basePrice || 0) ? Math.round((1 - unitPrice(item) / Number(item.basePrice)) * 100) : 0);
+  // "Best deals": items discounted more than the restaurant-wide discount (e.g. combos, drinks).
+  const isBestDeal = (item) => isAvailable(item) && offPct(item) > (Number(state.settings.discount) || 0);
+
+  // Small display fixes for typos in Blaze's menu text (their live data stays as is).
+  const TEXT_FIXES = [
+    [/\bMiranda\b/g, "Mirinda"],
+    [/\bhuge nashville chicken\b/g, "huge Nashville chicken"],
+    [/\bwith blaze sauce\b/g, "with Blaze sauce"],
+    [/^3 Huge Mozzarella bricks\.$/, "3 huge mozzarella bricks."],
+    [/\b4 pickles, and 4 coleslaw\b/, "4 Pickles, and 4 Coleslaw"],
+  ];
+  function fixText(s) {
+    if (typeof s !== "string") return s;
+    return TEXT_FIXES.reduce((t, [re, to]) => t.replace(re, to), s);
   }
   const status = (it) => it.status || (it.inStock === false ? "stock" : it.available === false ? "temporary" : "active");
   const isAvailable = (it) => status(it) === "active";
   const groupsOf = (it) => it.groups || (it.options ? [{ id: "legacy", name: "Options", mode: "multiple", min: 0, max: it.options.length, choices: it.options }] : []);
-  const hasSpice = (it) => !!it.isMeal;
+  // Same rule as Blaze's site: meals ask for a spice level unless the item turns it off.
+  const hasSpice = (it) => (!!it.isMeal || String(it.id || "").includes("_meal") || it.id === "item_blaze_feast") && it.hasSpiceLevels !== false;
 
   // ---------- Data ----------
   async function fetchJson(url) {
@@ -93,12 +129,16 @@
     const pub = data.published || data;
     state.version = data.version ?? null;
     state.settings = pub.settings || {};
-    state.categories = (pub.categories || []).map((c) => ({ ...c, items: (c.items || []).filter((i) => status(i) !== "hidden") })).filter((c) => c.items.length);
+    state.categories = (pub.categories || []).map((c) => ({ ...c, items: (c.items || []).filter((i) => status(i) !== "hidden").map((i) => normalizeItem(i, state.settings)) })).filter((c) => c.items.length);
     state.items = new Map(state.categories.flatMap((c) => c.items.map((i) => [i.id, { ...i, category: c.name }])));
-    const note = $("#syncNote");
-    note.classList.toggle("offline", !live);
-    note.lastChild.textContent = live ? " Live from the Blaze kitchen" : " Showing a saved copy of the menu";
+    setSyncNote(live ? "live" : "saved");
     return live;
+  }
+  function setSyncNote(mode) {
+    const note = $("#syncNote");
+    note.classList.toggle("offline", mode !== "live");
+    note.classList.toggle("failed", mode === "failed");
+    note.lastChild.textContent = { live: " Live from the Blaze kitchen", saved: " Showing a saved copy of the menu", failed: " Menu unavailable right now" }[mode];
   }
 
   function startVersionPolling() {
@@ -192,18 +232,20 @@
   function renderAreas() {
     const html = areas().map((a) => `
       <button type="button" class="area ${state.area === a.id ? "sel" : ""}" data-area="${esc(a.id)}" ${a.available === false ? "disabled" : ""}>
-        ${pin}<span><strong>${esc(a.name)}</strong><small>${a.available === false ? "Currently unavailable" : state.area === a.id ? "Your area ✓" : "Deliver here"}</small></span>
+        ${pin}<span><strong>${esc(shortArea(a))}</strong><small>${esc(coverage(a))}</small><small>${a.available === false ? "Currently unavailable" : state.area === a.id ? "Your area ✓" : "Deliver here"}</small></span>
       </button>`).join("");
     $("#areaPicker").innerHTML = html;
     renderLocations();
     const sel = areaById(state.area);
-    $("#areaChipName").textContent = sel ? sel.name.split("/")[0].trim() : "Choose area";
-    $("#cartArea").innerHTML = `<option value="">Choose your area</option>` + areas().filter((a) => a.available !== false).map((a) => `<option value="${esc(a.id)}" ${state.area === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("");
+    $("#areaChipName").textContent = sel ? shortArea(sel) : "Choose area";
+    $("#cartArea").innerHTML = `<option value="">Choose your area</option>` + areas().filter((a) => a.available !== false).map((a) => `<option value="${esc(a.id)}" ${state.area === a.id ? "selected" : ""}>${esc(shortArea(a))} (${esc(coverage(a))})</option>`).join("");
     const phone = (sel || areas()[0] || {}).phone || state.settings.whatsapp;
     $("#waContact").href = phone ? `https://wa.me/${String(phone).replace(/\D/g, "")}?text=${encodeURIComponent("Hi Blaze!")}` : "#";
   }
 
-  const shortArea = (a) => a.name.split("/")[0].trim().split(/\s+/)[0];
+  // "Beirut and surrounding / Hazmieh / Baabda" → "Beirut"; coverage → "Beirut and surrounding · Hazmieh · Baabda"
+  const shortArea = (a) => (a ? a.name.split("/")[0].trim().split(/\s+/)[0] : "");
+  const coverage = (a) => a.name.split("/").map((x) => x.trim()).filter(Boolean).join(" · ");
   function phoneLabel(digits) {
     const d = String(digits).replace(/\D/g, "");
     if (d.startsWith("961") && d.length === 11) return `+961 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8)}`;
@@ -217,7 +259,7 @@
       const off = a.available === false;
       return `<article class="loc reveal ${state.area === a.id ? "sel" : ""}" style="--d:${i * 0.12}s">
         <div class="loc-head"><h3>${esc(shortArea(a))}</h3><span class="loc-tag">${off ? "Unavailable right now" : "Delivery"}</span></div>
-        <p class="loc-areas">${a.name.split("/").map((x) => esc(x.trim())).join(" · ")}</p>
+        <p class="loc-areas">${esc(coverage(a))}</p>
         ${digits ? `<a class="loc-phone" href="tel:+${digits}">${phoneLabel(digits)}</a>` : ""}
         <div class="loc-actions">
           <button type="button" class="btn btn-fire" data-order-area="${esc(a.id)}" ${off ? "disabled" : ""}>${state.area === a.id ? "Ordering here ✓" : `Order to ${esc(shortArea(a))}`}</button>
@@ -248,18 +290,25 @@
   }
   function badgeHtml(item) {
     if (!isAvailable(item)) return "";
-    const now = unitPrice(item), was = Number(item.basePrice || 0);
-    if (!(now < was)) return "";
-    const pct = Math.round((1 - now / was) * 100);
+    const pct = offPct(item);
+    if (!pct) return "";
     const delay = `style="--wd:${(Math.random() * 4).toFixed(2)}s"`;
-    return item.salePrice != null ? `<span class="badge hot" ${delay}>-${pct}% DEAL</span>` : `<span class="badge" ${delay}>-${pct}%</span>`;
+    return isBestDeal(item) ? `<span class="badge hot" ${delay}>-${pct}% DEAL</span>` : `<span class="badge" ${delay}>-${pct}%</span>`;
   }
+  // Photo, or (for dishes without one, e.g. drinks) a branded red tile with the rooster.
+  const hasPhoto = (item) => typeof item.image === "string" && item.image !== "" && item.image !== "asset:logo";
+  const mediaImg = (item, lazy = true) => hasPhoto(item)
+    ? `<img src="${imageUrl(item.image)}" alt="" ${lazy ? 'loading="lazy"' : ""} />`
+    : `<span class="no-photo" aria-hidden="true"><img src="img/logo.webp" alt="" /></span>`;
+  // Cards that already played their entrance (and price count-up) don't replay it on search/filter.
+  const landed = new Set();
   function cardHtml(item, i) {
     const avail = isAvailable(item);
     const label = status(item) === "stock" ? "Sold out" : "Unavailable";
+    const done = landed.has(item.id) || reduceMotion;
     return `
-      <article class="card pop ${avail ? "" : "sold"}" data-id="${esc(item.id)}" tabindex="${avail ? 0 : -1}" style="--d:${(i % 4) * 0.09}s;--r:${i % 2 ? 4 : -4}deg" aria-label="${esc(item.name)}">
-        <div class="card-media"><img src="${imageUrl(item.image)}" alt="" loading="lazy" />${badgeHtml(item)}</div>
+      <article class="card pop ${done ? "in landed" : ""} ${avail ? "" : "sold"}" data-id="${esc(item.id)}" tabindex="${avail ? 0 : -1}" style="--d:${(i % 4) * 0.09}s;--r:${i % 2 ? 4 : -4}deg" aria-label="${esc(item.name)}">
+        <div class="card-media">${mediaImg(item)}${badgeHtml(item)}</div>
         <div class="card-body">
           <h4>${esc(item.name)}${hasSpice(item) && avail ? ` <span class="spicy" title="Pick your heat" aria-hidden="true">🔥</span>` : ""}</h4>
           ${item.description ? `<p>${esc(item.description)}</p>` : ""}
@@ -275,7 +324,7 @@
     const q = state.query.trim().toLowerCase();
     if (q && !(`${item.name} ${item.description || ""} ${item.category}`.toLowerCase().includes(q))) return false;
     const f = state.activeFilters;
-    if (f.has("sale") && !(unitPrice(item) < Number(item.basePrice || 0) && item.salePrice != null)) return false;
+    if (f.has("sale") && !isBestDeal(item)) return false;
     if (f.has("meal") && !item.isMeal) return false;
     if (f.has("under10") && unitPrice(item) >= 10) return false;
     return true;
@@ -358,17 +407,17 @@
       return `
       <article class="combo reveal ${isAvailable(item) ? "" : "sold"}" data-id="${esc(item.id)}" tabindex="0" style="--d:${i * 0.18}s">
         <div class="card-media box">
-          <img src="${imageUrl(item.image)}" alt="" loading="lazy" />${badgeHtml(item)}
+          ${mediaImg(item)}${badgeHtml(item)}
           <div class="box-door l" aria-hidden="true"><span>BLAZE</span></div>
           <div class="box-door r" aria-hidden="true"><span>BLAZE</span></div>
         </div>
         <div class="combo-body">
-          <h4>${esc(item.name)}</h4>
+          <h4>${esc(feeds ? item.name.replace(FEEDS_RE, "").trim() : item.name)}</h4>
           ${contents.length >= 3
             ? `<ul class="contents" aria-label="What's inside">${contents.map((c, j) => `<li style="--j:${j}">${esc(c)}</li>`).join("")}</ul>`
             : item.description ? `<p>${esc(item.description)}</p>` : ""}
           ${feeds ? `<div class="feeds" aria-label="Feeds ${feeds}">
-              <span class="feeds-label">Feeds <b data-feeds="${feeds}">${feeds}</b></span>
+              <span class="feeds-label">Feeds <b>${feeds}</b></span>
               <span class="people" aria-hidden="true">${Array.from({ length: feeds }, (_, k) => `<i style="--k:${k}"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3.5 23c0-5.5 3.8-9 8.5-9s8.5 3.5 8.5 9Z"/></svg></i>`).join("")}</span>
             </div>` : ""}
           ${saved > 0.009 ? `<div class="save-meter" style="--pay:${((now / was) * 100).toFixed(1)}%">
@@ -395,8 +444,9 @@
   const FEEDS_GUESS = {
     item_blaze_takeover: 4, // PLACEHOLDER: not in Blaze's menu data. Confirm with the owner.
   };
+  const FEEDS_RE = /\s*\((\d+)\s*(people|persons|pax|ppl)\)/i;
   function feedsOf(item) {
-    const m = /\((\d+)\s*(people|persons|pax|ppl)\)/i.exec(item.name || "");
+    const m = FEEDS_RE.exec(item.name || "");
     const n = m ? Number(m[1]) : FEEDS_GUESS[item.id];
     return n > 0 && n <= 12 ? n : 0;
   }
@@ -421,12 +471,6 @@
       const base = (parseFloat(e.target.style.getPropertyValue("--d")) || 0) * 1000;
       const save = $("[data-save]", e.target);
       if (save) countUp(save, Number(save.dataset.save), base + 1700);
-      const feeds = $("[data-feeds]", e.target);
-      if (feeds) {
-        const n = Number(feeds.dataset.feeds);
-        feeds.textContent = "0";
-        for (let k = 1; k <= n; k++) setTimeout(() => { if (feeds.isConnected) feeds.textContent = k; }, base + 1900 + (k - 1) * 140);
-      }
     }), { rootMargin: "0px 0px -10% 0px" });
     cards.forEach((c) => comboObs.observe(c));
   }
@@ -463,9 +507,24 @@
   $(".strip").addEventListener("pointerleave", () => { stripHover = false; });
   $("#stripTrack").addEventListener("click", (e) => { const s = e.target.closest("[data-shot]"); if (s) openItem(s.dataset.shot); });
 
+  // Hero sticker, worked out from the menu so it's always true:
+  // every meal discounted → "10% OFF ALL MEALS" (+ "SOME EVEN MORE" when some, e.g. combos, get more);
+  // only some meals discounted → "15% OFF SELECTED MEALS" (the biggest); none → no sticker.
+  function renderSticker() {
+    const meals = [...state.items.values()].filter((i) => i.isMeal && isAvailable(i));
+    const pcts = meals.map(offPct);
+    const min = Math.min(...pcts), max = Math.max(...pcts);
+    const el = $("#discountSticker");
+    el.hidden = !meals.length || max <= 0;
+    if (el.hidden) return;
+    const every = min > 0;
+    $("#discountValue").textContent = every ? `${min}%` : `${max}%`;
+    $("#discountRing").textContent = !every ? "OFF SELECTED MEALS • OFF SELECTED MEALS • "
+      : max > min ? "OFF ALL MEALS • SOME EVEN MORE • " : "OFF ALL MEALS • OFF ALL MEALS • ";
+  }
+
   function renderAll() {
-    const d = state.settings.discount;
-    $("#discountValue").textContent = (Number.isFinite(Number(d)) && Number(d) > 0 ? Number(d) : DEFAULT_DISCOUNT) + "%";
+    renderSticker();
     renderHours();
     renderAreas();
     renderMenu();
@@ -483,14 +542,19 @@
   function openItem(id) {
     const item = state.items.get(id);
     if (!item || !isAvailable(item)) return;
+    // A tap during the previous sheet's closing animation: finish that close first,
+    // so the new sheet doesn't get closed by the old animation.
+    finishClose(sheet);
+    if (sheet.open) return;
     current = item; qty = 1;
-    $("#itemImg").src = imageUrl(item.image);
+    $("#itemImg").src = hasPhoto(item) ? imageUrl(item.image) : "img/logo.webp";
+    $(".sheet-media", sheet).classList.toggle("is-logo", !hasPhoto(item));
     $("#itemTitle").textContent = item.name;
     $("#itemPrice").innerHTML = priceHtml(item);
     $("#itemDesc").textContent = item.description || "";
     $("#itemNotes").value = "";
     $("#itemSpice").innerHTML = hasSpice(item) ? `
-      <span class="opt-title">Heat level <small>Required</small></span>
+      <span class="opt-title">Spice level <small>Pick one</small></span>
       <div class="spice-row">${SPICE.map((s, i) => `<label><input type="radio" name="spice" value="${s.name}" ${i === state.heat ? "checked" : ""} /><span><em>${s.flames}</em>${s.name}</span></label>`).join("")}</div>` : "";
     $("#itemGroups").innerHTML = groupsOf(item).map((g) => {
       const single = g.mode === "single";
@@ -505,7 +569,7 @@
       </div>`;
     }).join("");
     updateSheet();
-    sheet.showModal();
+    openDialog(sheet);
     sheet.querySelector(".sheet-body").scrollTop = 0;
   }
 
@@ -537,29 +601,71 @@
 
   $("#itemGroups").addEventListener("change", updateSheet);
   $("#qtyMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); updateSheet(); });
-  $("#qtyPlus").addEventListener("click", () => { qty = Math.min(50, qty + 1); updateSheet(); });
+  $("#qtyPlus").addEventListener("click", () => { qty = Math.min(MAX_QTY, qty + 1); updateSheet(); });
   $("#itemForm").addEventListener("submit", (e) => {
     e.preventDefault();
+    // Ignore a second tap while the sheet is already closing (double-tap = one add).
+    if (!sheet.open || sheet.classList.contains("closing") || !current) return;
     if (e.submitter?.value === "cancel") return closeDialog(sheet);
     if (!$("#addBtn").dataset.ok) { $("#itemGroups .err:not([hidden])")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     const { opts, spice } = selections();
-    addToCart(current, qty, { opts, spice, notes: $("#itemNotes").value.trim() }, $("#itemImg"));
+    const item = current;
     closeDialog(sheet);
+    addToCart(item, qty, { opts, spice, notes: $("#itemNotes").value.trim() }, $("#itemImg"));
   });
 
   // Animated close for dialogs
   function closeDialog(d) {
     if (!d.open || d.classList.contains("closing")) return;
-    if (reduceMotion) { d.close(); return; }
+    if (reduceMotion) { d.close(); afterClose(d); return; }
     d.classList.add("closing");
     const inner = d.firstElementChild;
-    const done = () => { d.classList.remove("closing"); d.close(); };
-    inner.addEventListener("animationend", done, { once: true });
-    setTimeout(() => d.open && d.classList.contains("closing") && done(), 450);
+    const token = (d._closeToken = (d._closeToken || 0) + 1);
+    const done = () => { if (d._closeToken !== token || !d.classList.contains("closing")) return; d._closeToken++; d.classList.remove("closing"); d.close(); afterClose(d); };
+    const onEnd = (e) => { if (e.target === inner) { inner.removeEventListener("animationend", onEnd); done(); } };
+    inner.addEventListener("animationend", onEnd);
+    d._finish = done;
+    setTimeout(() => { inner.removeEventListener("animationend", onEnd); done(); }, 450);
   }
+  // Runs synchronously when a dialog closes, so a sheet reopened right away keeps its own history entry.
+  function afterClose(d) {
+    if (d._histDone) return;
+    d._histDone = true;
+    if (!d._byBack && history.state?.sheet === d.id) { skipPops++; history.back(); }
+    d._byBack = false;
+    if (d.contains($("#toast"))) document.body.appendChild($("#toast"));
+  }
+  // Close right now if a closing animation is still running.
+  function finishClose(d) { if (d.classList.contains("closing")) d._finish?.(); }
+
+  // Back button closes the open sheet/cart instead of leaving the site.
+  // Each open dialog gets one history entry; closing it by X/Escape/backdrop/Add consumes that entry.
+  let skipPops = 0, pendingPush = null;
+  function openDialog(d) {
+    finishClose(d);
+    if (d.open) return;
+    d.showModal();
+    d._byBack = false;
+    d._histDone = false;
+    // If our own history.back() is still on its way, push after it lands.
+    if (skipPops > 0) pendingPush = d;
+    else if (history.state?.sheet !== d.id) history.pushState({ sheet: d.id }, "");
+  }
+  addEventListener("popstate", () => {
+    if (skipPops > 0) {
+      skipPops--;
+      if (!skipPops && pendingPush) { if (pendingPush.open) history.pushState({ sheet: pendingPush.id }, ""); pendingPush = null; }
+      return;
+    }
+    const open = $$("dialog[open]:not(.closing)");
+    const top = open[open.length - 1];
+    if (top) { top._byBack = true; closeDialog(top); }
+  });
   $$("dialog").forEach((d) => {
     d.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(d); });
     d.addEventListener("click", (e) => { if (e.target === d) closeDialog(d); });
+    // (the close event is async: only a fallback for closes that bypass closeDialog)
+    d.addEventListener("close", () => { if (!d.open) afterClose(d); });
   });
 
   // ---------- Cart ----------
@@ -568,7 +674,7 @@
   function addToCart(item, n, sel, fromEl) {
     const key = lineKey(item.id, sel);
     const existing = state.cart.find((l) => l.key === key);
-    if (existing) existing.qty = Math.min(50, existing.qty + n);
+    if (existing) existing.qty = Math.min(MAX_QTY, existing.qty + n);
     else state.cart.push({ key, id: item.id, qty: n, spice: sel.spice, opts: sel.opts, notes: sel.notes });
     save("blaze.cart", state.cart);
     flyToCart(fromEl, imageUrl(item.image));
@@ -596,7 +702,18 @@
   function pruneCart() {
     const before = state.cart.length;
     state.cart = state.cart.filter((l) => { const it = state.items.get(l.id); return it && isAvailable(it); });
-    if (state.cart.length !== before) { save("blaze.cart", state.cart); toast("Something in your cart just sold out, so we removed it."); }
+    const removed = state.cart.length !== before;
+    // Saved lines with a spice level for a dish that no longer asks for one (e.g. Hot Honey Tenders): drop it, merge duplicates.
+    let changed = removed;
+    const merged = [];
+    for (const l of state.cart) {
+      if (l.spice && !hasSpice(state.items.get(l.id))) { l.spice = ""; l.key = lineKey(l.id, { spice: "", opts: l.opts || [], notes: l.notes || "" }); changed = true; }
+      const same = merged.find((m) => m.key === l.key);
+      if (same) same.qty = Math.min(MAX_QTY, same.qty + l.qty); else merged.push(l);
+    }
+    state.cart = merged;
+    if (changed) save("blaze.cart", state.cart);
+    if (removed) toast("Something in your cart just sold out, so we removed it.");
   }
 
   function renderCart(bump = false) {
@@ -615,18 +732,18 @@
 
     $("#cartLines").innerHTML = lines.length ? lines.map(({ l, c }) => `
       <div class="line-item" data-key="${esc(l.key)}">
-        <img src="${imageUrl(c.item.image)}" alt="" />
+        ${hasPhoto(c.item) ? `<img src="${imageUrl(c.item.image)}" alt="" />` : `<span class="no-photo"><img src="img/logo.webp" alt="" /></span>`}
         <div><h4>${esc(c.item.name)}</h4>
           <p>${[l.spice && "🔥 " + esc(l.spice), l.opts.length && esc(l.opts.map((o) => o.name).join(", ")), l.notes && "“" + esc(l.notes) + "”"].filter(Boolean).join(" · ") || money(c.unit) + " each"}</p></div>
         <div class="line-right"><strong>${money(c.total)}</strong>
-          <div class="mini-stepper"><button type="button" data-dec aria-label="Fewer">−</button><span>${l.qty}</span><button type="button" data-inc aria-label="More">+</button></div></div>
+          <div class="mini-stepper"><button type="button" data-dec aria-label="One fewer ${esc(c.item.name)}">−</button><span>${l.qty}</span><button type="button" data-inc aria-label="One more ${esc(c.item.name)}" ${l.qty >= MAX_QTY ? "disabled" : ""}>+</button></div></div>
       </div>`).join("") : `<div class="cart-empty"><b>🍗</b><p>Your order is empty.<br />The chicken is getting lonely.</p></div>`;
 
     $("#cartFoot").hidden = !lines.length;
     $("#cartTotal").textContent = money(total);
     const saved = full - total;
     $("#saveLine").textContent = saved > 0.009 ? `You're saving ${money(saved)} 🎉` : "";
-    $("#checkoutBtn").disabled = !!state.settings.paused;
+    $("#checkoutBtn").disabled = !!state.settings.paused || !lines.length;
   }
 
   $("#cartLines").addEventListener("click", (e) => {
@@ -634,7 +751,7 @@
     if (!row) return;
     const line = state.cart.find((l) => l.key === row.dataset.key);
     if (!line) return;
-    if (e.target.closest("[data-inc]")) line.qty = Math.min(50, line.qty + 1);
+    if (e.target.closest("[data-inc]")) line.qty = Math.min(MAX_QTY, line.qty + 1);
     else if (e.target.closest("[data-dec]")) line.qty -= 1;
     else return;
     const commit = () => { state.cart = state.cart.filter((l) => l.qty > 0); save("blaze.cart", state.cart); renderCart(); };
@@ -659,31 +776,35 @@
     return out.join("\n");
   }
 
+  let lastSend = 0;
   $("#checkoutBtn").addEventListener("click", () => {
+    if (!state.cart.some((l) => lineCalc(l))) { toast("Your order is empty. Add something first 🍗"); return; }
+    if (Date.now() - lastSend < 1500) return; // double tap: open WhatsApp once
     const area = areaById($("#cartArea").value);
     if (!area) { $("#cartArea").focus(); toast("Pick your delivery area first 📍"); return; }
     const phone = String(area.phone || state.settings.whatsapp || "").replace(/\D/g, "");
     if (!/^[1-9]\d{7,14}$/.test(phone)) { toast("This area can't take WhatsApp orders right now."); return; }
     save("blaze.customer", { name: $("#cartName").value, address: $("#cartAddress").value });
+    lastSend = Date.now();
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildMessage(area))}`, "_blank", "noopener");
   });
   $("#cartArea").addEventListener("change", (e) => setArea(e.target.value));
 
   const drawer = $("#cartDrawer");
-  function openCart() { renderCart(); drawer.showModal(); }
+  function openCart() { renderCart(); openDialog(drawer); }
   $("#cartBtn").addEventListener("click", openCart);
   $("#cartBar").addEventListener("click", openCart);
   $("#cartClose").addEventListener("click", () => closeDialog(drawer));
 
   // ---------- Area picker ----------
   const areaSheet = $("#areaSheet");
-  $("#areaChip").addEventListener("click", () => areaSheet.showModal());
+  $("#areaChip").addEventListener("click", () => openDialog(areaSheet));
   $("#areaClose").addEventListener("click", () => closeDialog(areaSheet));
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-area]");
     if (!b || b.disabled) return;
     setArea(b.dataset.area);
-    if (areaSheet.open) { closeDialog(areaSheet); toast("Delivering to " + areaById(b.dataset.area).name.split("/")[0].trim() + " 🛵"); }
+    if (areaSheet.open) { closeDialog(areaSheet); toast("Delivering to " + shortArea(areaById(b.dataset.area)) + " 🛵"); }
   });
 
   // ---------- Menu interactions ----------
@@ -693,20 +814,18 @@
     const card = e.target.closest(".card[data-id], .combo[data-id]");
     if (card) openItem(card.dataset.id);
     const tab = e.target.closest(".tab");
-    if (tab) {
-      tabLock = Date.now() + 900;
-      setActiveTab(tab.dataset.target);
-      document.getElementById(tab.dataset.target)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    }
+    if (tab) jumpTo(tab.dataset.target);
   });
   document.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".card[data-id], .combo[data-id]")) { e.preventDefault(); openItem(e.target.dataset.id); }
   });
 
-  let searchT;
+  // Phones: the search box shares its row with the filters, so keep the hint short.
+  if (matchMedia("(max-width: 600px)").matches) $("#search").placeholder = "Search menu";
+  let searchT, userFiltered = false;
   $("#search").addEventListener("input", (e) => {
     clearTimeout(searchT);
-    searchT = setTimeout(() => { state.query = e.target.value; renderMenu(); }, 120);
+    searchT = setTimeout(() => { state.query = e.target.value; userFiltered = true; renderMenu(); }, 120);
   });
   $("#chips").addEventListener("click", (e) => {
     const c = e.target.closest(".chip");
@@ -714,8 +833,26 @@
     const f = c.dataset.filter;
     state.activeFilters.has(f) ? state.activeFilters.delete(f) : state.activeFilters.add(f);
     c.classList.toggle("on");
+    userFiltered = true;
     renderMenu();
   });
+
+  // Tab jump: land the section heading just under the sticky tabs, whichever way we scroll.
+  // The header is tucked away for the jump (it would otherwise reappear when scrolling up
+  // and cover the heading); scrolling up by hand brings it back as usual.
+  let jumpUntil = 0, jumpTarget = null;
+  function jumpTo(id) {
+    const sec = document.getElementById(id);
+    if (!sec) return;
+    tabLock = Date.now() + 1200;
+    setActiveTab(id);
+    const tools = $("#menuTools");
+    topbar.classList.add("hide"); document.body.classList.add("nav-hidden");
+    const y = sec.getBoundingClientRect().top + scrollY - tools.offsetHeight + 22; // .cat has 34px top padding → heading ~12px under the bar
+    jumpTarget = Math.round(Math.min(Math.max(0, y), document.documentElement.scrollHeight - innerHeight));
+    jumpUntil = Date.now() + 2500; // safety net if the scroll gets interrupted
+    scrollTo({ top: jumpTarget, behavior: reduceMotion ? "auto" : "smooth" });
+  }
 
   // ---------- Heat meter ----------
   const heatSec = $("#heat");
@@ -742,13 +879,15 @@
   // Cards slap in with a bounce, then their price counts up.
   let popObs;
   function landCard(card) {
+    landed.add(card.dataset.id);
     card.classList.add("in");
     const done = () => card.classList.add("landed");
     if (reduceMotion) { done(); return; }
     card.addEventListener("animationend", (e) => { if (e.animationName === "slap") done(); });
     setTimeout(done, 1600);
     const price = card.querySelector(".price strong[data-v]");
-    if (price) countUp(price, Number(price.dataset.v), (parseFloat(getComputedStyle(card).getPropertyValue("--d")) || 0) * 1000 + 250);
+    // Prices count up on the first visit only, never while someone is searching or filtering.
+    if (price && !userFiltered) countUp(price, Number(price.dataset.v), (parseFloat(getComputedStyle(card).getPropertyValue("--d")) || 0) * 1000 + 250);
   }
   function observePops(root) {
     const cards = $$(".card.pop:not(.in)", root);
@@ -838,9 +977,12 @@
   function onScroll() {
     const y = scrollY;
     topbar.classList.toggle("scrolled", y > 40);
-    const hide = y > 500 && y > lastY + 4 && !document.querySelector("dialog[open]");
-    if (hide) { topbar.classList.add("hide"); document.body.classList.add("nav-hidden"); }
-    else if (y < lastY - 4 || y < 500) { topbar.classList.remove("hide"); document.body.classList.remove("nav-hidden"); }
+    if (jumpTarget !== null && (Math.abs(y - jumpTarget) < 3 || Date.now() > jumpUntil)) { jumpTarget = null; lastY = y; }
+    if (jumpTarget === null) {
+      const hide = y > 500 && y > lastY + 4 && !document.querySelector("dialog[open]");
+      if (hide) { topbar.classList.add("hide"); document.body.classList.add("nav-hidden"); }
+      else if (y < lastY - 4 || y < 500) { topbar.classList.remove("hide"); document.body.classList.remove("nav-hidden"); }
+    }
     stripBoost = Math.min(14, stripBoost + Math.abs(y - lastY) * 0.06);
     lastY = y;
     if (!reduceMotion) document.documentElement.style.setProperty("--drift", (-y * 0.12).toFixed(1));
@@ -996,6 +1138,10 @@
   let toastT;
   function toast(msg) {
     const t = $("#toast");
+    // Open dialogs sit in the top layer, above everything else: show the toast inside the top one.
+    const open = $$("dialog[open]:not(.closing)");
+    const host = open[open.length - 1] || document.body;
+    if (t.parentElement !== host) host.appendChild(t);
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toastT);
@@ -1014,15 +1160,44 @@
     embers();
     observeReveals(document);
     onScroll();
+    await start();
+    setInterval(renderHours, 60000);
+  }
+  let polling = false;
+  async function start() {
     try {
       const live = await loadMenu();
       renderAll();
-      if (live) startVersionPolling();
+      if (live && !polling) { polling = true; startVersionPolling(); }
     } catch (err) {
       console.error(err);
-      $("#menuBody").innerHTML = `<p class="empty">We couldn't load the menu. Please refresh.</p>`;
+      showMenuError();
     }
-    setInterval(renderHours, 60000);
+  }
+  // Neither the live menu nor the saved copy loaded: say so plainly, offer a retry.
+  function showMenuError() {
+    setSyncNote("failed");
+    renderHours();
+    renderAreas();
+    renderCart();
+    $("#combos").hidden = true;
+    $("#discountSticker").hidden = true;
+    $$(".tab", $("#tabs")).forEach((t) => t.remove());
+    $("#emptyState").hidden = true;
+    $("#menuBody").innerHTML = `<div class="menu-error" role="alert">
+        <b aria-hidden="true">🐔</b>
+        <h3>The menu didn't load</h3>
+        <p>Check your connection and try again. You can still order by WhatsApp.</p>
+        <div class="menu-error-actions">
+          <button type="button" class="btn btn-fire" id="retryMenu">Try again</button>
+          <a class="btn btn-line" href="#find">WhatsApp us</a>
+        </div>
+      </div>`;
+    $("#retryMenu").addEventListener("click", async (e) => {
+      e.currentTarget.disabled = true;
+      e.currentTarget.textContent = "Loading…";
+      await start();
+    });
   }
   boot();
 })();

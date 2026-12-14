@@ -33,59 +33,73 @@
       skip: "Skip to menu", navStations: "Stations", navMenu: "Menu", navAbout: "Since 1993", yourStation: "Your station", choose: "Choose",
       tenStations: "10 stations across Lebanon", heroL1: "All aboard", heroL2: "the flavour line",
       heroSub: "Shawarma spins, mashawi grills, saj flips. You pick the station, we’ll handle the delivery.",
-      ctaStation: "Choose your station", ctaMenu: "See the menu", departures: "Departures", departuresAlt: "المغادرة",
-      colTime: "Time", colDish: "Destination", colPrice: "Fare", colStatus: "Status", boarding: "Boarding", onTime: "On time",
-      boardFrom: (b) => `Now departing from ${b} station`, boardPreview: (b) => `Showing ${b} station · pick yours below`,
+      ctaStation: "Choose your station", ctaMenu: "See the menu",
       stationsEyebrow: "The network", stationsTitle: "Choose your station", stationsLede: "Every station has its own kitchen, menu and prices. Tap yours.",
       nowArriving: "Now arriving", openNow: (t) => `Open now · until ${t}`, closedNow: (t) => `Closed · opens at ${t}`, hoursUnknown: "Call for opening hours",
       seeMenu: "See the menu", whatsapp: "WhatsApp", call: "Call", noMenuYet: "This station's online menu is coming soon. Call to order.",
+      menuSoon: "Menu coming soon",
+      noMenuAt: (b) => `${b} station's menu isn't online yet. Call the station to order.`, callStation: (b) => `Call ${b}`, orBrowse: "Or browse another station's menu:",
+      loadErr: "We couldn't load this station's menu. Check your connection and try again.", retry: "Try again",
+      trainOffline: "The menu didn't load · try again below", freshDaily: "Fresh daily",
       pickPrompt: "Tap a station on the map to see where we'll roll out from.", menuEyebrow: "Timetable", menuTitle: "The menu",
-      menuAt: (b) => `· ${b}`, gate: "Choose your station to see its menu and prices", menuUpdated: (d, n) => `${n} dishes · prices as of ${d}`,
-      searchPh: "Search shawarma, tawook, hummus…", express: "Express line", shawarma: "Shawarma",
+      menuAt: (b) => `· ${b}`, gate: "Choose your station to see its menu and prices", menuUpdated: (d, n) => `${n} dishes · prices as of <span class="nowrap">${d}</span>`,
+      searchPh: "Search shawarma, tawook, hummus…", searchLabel: "Search the menu", express: "Express line",
       q_shawarma: "Shawarma", q_grill: "Grills", q_saj: "Saj & breakfast", q_mezze: "Mezze & salads", q_sweets: "Sweets", q_drinks: "Drinks",
       noMatch: "No dish on this line. Try “shawarma” or “tawook”.", add: "+ Ticket", added: "✓ Punched", out: "Sold out",
       aboutEyebrow: "Since 1993", aboutTitle: "Thirty years on the same line",
       aboutText: "Fresh ingredients from local farmers, traditional recipes with a modern touch, and a menu that runs from breakfast saj to midnight shawarma.",
       statYears: "years of experience", statBranches: "stations in Lebanon", statOrders: "orders delivered",
       viewTicket: "View ticket", pickTitle: "Where are you ordering from?", notes: "Notes for the kitchen", notesPh: "Extra garlic, no pickles…",
-      addTicket: "Add to ticket", ticket: "Ticket", from: "From", to: "To", yourDoor: "Your door", total: "Total fare", name: "Your name",
+      addTicket: "Add to ticket", ticket: "Ticket", ticketAlt: "تذكرة", from: "From", to: "To", yourDoor: "Your door", pickupTo: "Pickup", total: "Total fare", name: "Your name",
       address: "Delivery address", addressPh: "Building, street, floor", sendTo: (b) => `Send to ${b} on WhatsApp`,
+      orderType: "Delivery or pickup", delivery: "Delivery", pickup: "Pickup",
+      needName: "Please add your name.", needAddress: "Please add the delivery address.",
       sendFine: "You'll check the message in WhatsApp before it's sent.", emptyTicket: "Your ticket is blank. Punch something delicious.",
-      size: "Size", options: "Extras", optional: "Optional", required: "Required",
+      size: "Size", options: "Extras", optional: "Optional", required: "Required", fewer: "Fewer", more: "More", close: "Close", openTicket: "Open your ticket",
       switchConfirm: (a, b) => `Your ticket is for ${a}. Switch to ${b}? Prices differ per station, so your ticket will be cleared.`,
       addedToast: (n) => `${n} punched on your ticket`, arrivingToast: (b) => `Now arriving at ${b} station 🚉`, chooseFirst: "Choose your station first",
       waHello: (b) => `Hello Station ${b}! I'd like to order:`, waTotal: "Total", waName: "Name", waAddress: "Address", waNote: "Note", waSize: "Size",
-      waExtras: "Extras", footFine: (y) => `© ${y} Station Resto-Café · المحطة`, lineName: (l) => l.en, langLabel: "العربية", todaysSpecial: "Today's special", platform: "Platform 1", tapPlate: "Tap a plate to order it", trainPreview: (b) => `Today's train from ${b} · choose your station to order`,
+      waExtras: "Extras", waType: "Order", waDelivery: "Delivery", waPickup: "Pickup (I'll collect it)",
+      footFine: (y) => `© ${y} Station Resto-Café · المحطة`, lineName: (l) => l.en, langLabel: "العربية", todaysSpecial: "Today's special", platform: "Platform 1", tapPlate: "Tap a plate to order it", trainPreview: (b) => `Today's train from ${b} · choose your station to order`,
+      dishes: (n) => `${n} ${n === 1 ? "dish" : "dishes"}`,
     },
     ar: {
-      skip: "انتقل إلى القائمة", navStations: "المحطات", navMenu: "القائمة", navAbout: "منذ ١٩٩٣", yourStation: "محطتك", choose: "اختر",
-      tenStations: "١٠ محطات في لبنان", heroL1: "أهلاً بكم", heroL2: "في خط النكهة",
+      skip: "انتقل إلى القائمة", navStations: "المحطات", navMenu: "القائمة", navAbout: "منذ 1993", yourStation: "محطتك", choose: "اختر",
+      tenStations: "10 محطات في لبنان", heroL1: "أهلاً بكم", heroL2: "في خط النكهة",
       heroSub: "الشاورما عم تلفّ، المشاوي عالفحم، والصاج عم ينقلب. إنت اختار المحطة، والتوصيل علينا.",
-      ctaStation: "اختر محطتك", ctaMenu: "شوف القائمة", departures: "المغادرة", departuresAlt: "Departures",
-      colTime: "الوقت", colDish: "الوجهة", colPrice: "السعر", colStatus: "الحالة", boarding: "صعود", onTime: "في الموعد",
-      boardFrom: (b) => `المغادرة الآن من محطة ${b}`, boardPreview: (b) => `معروض: محطة ${b} · اختر محطتك تحت`,
+      ctaStation: "اختر محطتك", ctaMenu: "شوف القائمة",
       stationsEyebrow: "الشبكة", stationsTitle: "اختر محطتك", stationsLede: "كل محطة إلها مطبخها وقائمتها وأسعارها. اضغط على محطتك.",
       nowArriving: "وصلنا إلى", openNow: (t) => `مفتوح الآن · حتى ${t}`, closedNow: (t) => `مغلق · يفتح الساعة ${t}`, hoursUnknown: "اتصل لمعرفة الدوام",
       seeMenu: "شوف القائمة", whatsapp: "واتساب", call: "اتصل", noMenuYet: "قائمة هالمحطة أونلاين قريباً. اتصل لتطلب.",
+      menuSoon: "القائمة قريباً",
+      noMenuAt: (b) => `قائمة محطة ${b} مش أونلاين بعد. اتصل بالمحطة لتطلب.`, callStation: (b) => `اتصل بـ${b}`, orBrowse: "أو تصفّح قائمة محطة تانية:",
+      loadErr: "ما قدرنا نحمّل قائمة هالمحطة. تأكد من الإنترنت وجرّب مرة تانية.", retry: "جرّب مرة تانية",
+      trainOffline: "ما تحمّلت القائمة · جرّب مرة تانية تحت", freshDaily: "طازج كل يوم",
       pickPrompt: "اضغط على محطة عالخريطة لتشوف من وين رح ننطلق.", menuEyebrow: "جدول المواعيد", menuTitle: "القائمة",
-      menuAt: (b) => `· ${b}`, gate: "اختر محطتك لتشوف قائمتها وأسعارها", menuUpdated: (d, n) => `${n} صنف · الأسعار بتاريخ ${d}`,
-      searchPh: "ابحث: شاورما، طاووق، حمص…", express: "الخط السريع", shawarma: "شاورما",
+      menuAt: (b) => `· ${b}`, gate: "اختر محطتك لتشوف قائمتها وأسعارها", menuUpdated: (d, n) => `${arCount(n, "صنف", "صنفين", "أصناف")} · الأسعار بتاريخ <span class="nowrap">${d}</span>`,
+      searchPh: "ابحث: شاورما، طاووق، حمص…", searchLabel: "ابحث بالقائمة", express: "الخط السريع",
       q_shawarma: "شاورما", q_grill: "مشاوي", q_saj: "صاج وفطور", q_mezze: "مقبلات وسلطات", q_sweets: "حلويات", q_drinks: "مشروبات",
       noMatch: "ما في صنف عهالخط. جرّب «شاورما» أو «طاووق».", add: "+ للتذكرة", added: "✓ انخرمت", out: "نفد",
-      aboutEyebrow: "منذ ١٩٩٣", aboutTitle: "ثلاثين سنة على نفس الخط",
+      aboutEyebrow: "منذ 1993", aboutTitle: "ثلاثين سنة على نفس الخط",
       aboutText: "مكونات طازجة من مزارعين محليين، وصفات تقليدية بلمسة عصرية، وقائمة من صاج الصبح لشاورما نص الليل.",
       statYears: "سنة خبرة", statBranches: "محطات في لبنان", statOrders: "طلب انوصل",
       viewTicket: "شوف التذكرة", pickTitle: "من أي محطة بدك تطلب؟", notes: "ملاحظات للمطبخ", notesPh: "ثوم زيادة، بلا كبيس…",
-      addTicket: "زيد عالتذكرة", ticket: "تذكرة", from: "من", to: "إلى", yourDoor: "باب بيتك", total: "المجموع", name: "اسمك",
+      addTicket: "زيد عالتذكرة", ticket: "تذكرة", ticketAlt: "Ticket", from: "من", to: "إلى", yourDoor: "باب بيتك", pickupTo: "استلام", total: "المجموع", name: "اسمك",
       address: "عنوان التوصيل", addressPh: "البناية، الشارع، الطابق", sendTo: (b) => `ابعت لمحطة ${b} عالواتساب`,
+      orderType: "توصيل أو استلام", delivery: "توصيل", pickup: "استلام",
+      needName: "اكتب اسمك لو سمحت.", needAddress: "اكتب عنوان التوصيل لو سمحت.",
       sendFine: "رح تشوف الرسالة بالواتساب قبل ما تنبعت.", emptyTicket: "تذكرتك فاضية. اخرم شي طيب.",
-      size: "الحجم", options: "إضافات", optional: "اختياري", required: "إجباري",
+      size: "الحجم", options: "إضافات", optional: "اختياري", required: "إجباري", fewer: "أقل", more: "أكتر", close: "إغلاق", openTicket: "افتح تذكرتك",
       switchConfirm: (a, b) => `تذكرتك لمحطة ${a}. بدك تنتقل لمحطة ${b}؟ الأسعار بتختلف بين المحطات، فرح تنمسح التذكرة.`,
       addedToast: (n) => `انخرمت ${n} عتذكرتك`, arrivingToast: (b) => `وصلنا إلى محطة ${b} 🚉`, chooseFirst: "اختر محطتك أولاً",
       waHello: (b) => `مرحبا محطة ${b}! بدي اطلب:`, waTotal: "المجموع", waName: "الاسم", waAddress: "العنوان", waNote: "ملاحظة", waSize: "الحجم",
-      waExtras: "إضافات", footFine: (y) => `© ${y} المحطة · Station Resto-Café`, lineName: (l) => l.ar, langLabel: "English", todaysSpecial: "طبق اليوم", platform: "رصيف ١", tapPlate: "اضغط على صحن لتطلبه", trainPreview: (b) => `قطار اليوم من ${b} · اختر محطتك لتطلب`,
+      waExtras: "إضافات", waType: "الطلب", waDelivery: "توصيل", waPickup: "استلام من المحطة",
+      footFine: (y) => `© ${y} المحطة · Station Resto-Café`, lineName: (l) => l.ar, langLabel: "English", todaysSpecial: "طبق اليوم", platform: "رصيف 1", tapPlate: "اضغط على صحن لتطلبه", trainPreview: (b) => `قطار اليوم من ${b} · اختر محطتك لتطلب`,
+      dishes: (n) => arCount(n, "صنف", "صنفين", "أصناف"),
     },
   };
+  // Arabic counted nouns: 1 صنف واحد, 2 صنفين, 3–10 أصناف, 11+ صنف
+  function arCount(n, one, two, few) { return n === 1 ? `${one} واحد` : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${one}`; }
   const QUICK = [
     ["shawarma", /shawarma|taste box/i], ["grill", /mashawi|grill|steak/i], ["saj", /saj|breakfast|man.?oushe/i],
     ["mezze", /appetizer|salad|nayyee|mezze/i], ["sweets", /crepe|waffle|pancake|cake|ice cream|fruit|sweet|dessert/i],
@@ -125,27 +139,141 @@
     return { h: g("hour") % 24, m: g("minute"), s: g("second"), mins: (g("hour") % 24) * 60 + g("minute") };
   }
   function toast(msg) {
-    const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+    const el = $("#toast"); el.textContent = msg;
+    // open dialogs sit in the browser's top layer: show the toast inside the open one so it stays visible
+    const host = [...document.querySelectorAll("dialog[open]")].pop() || document.body;
+    if (el.parentNode !== host) host.appendChild(el);
+    el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
     clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
   // ---------- Data ----------
-  async function getMenu(id) {
-    if (state.menus[id]) return state.menus[id];
-    const r = await fetch(`data/menus/${id}.json`);
-    if (!r.ok) throw new Error("menu " + id);
-    const m = await r.json();
-    m.items = new Map(m.categories.flatMap((c) => c.items.map((i) => [i.id, { ...i, cat: c }])));
-    state.menus[id] = m;
+  // Menus are saved copies of each branch's online ordering menu (tools/update-menus.js).
+  // Their text comes straight from the branches, so small display fixes are applied here
+  // when a menu loads (the saved files stay exactly as the source has them).
+  const AR_RE = /[؀-ۿ]/;
+  const TEXT_FIX = [
+    [/\bRocca Salald\b/g, "Rocca Salad"], [/\bColslaw\b/g, "Coleslaw"], [/\bbelguin\b/gi, "Belgian"],
+    [/\bgrounded beef\b/gi, "minced beef"], [/\bof you choice\b/gi, "of your choice"],
+    [/\b1 pieces of crispy served\b/g, "1 piece of crispy chicken served"], [/\bpieces of crispy served\b/g, "pieces of crispy chicken served"],
+    [/السيزرu/g, "السيزر"], [/^مقلات /, "مقبلات "],
+  ];
+  const fixText = (v) => (v ? TEXT_FIX.reduce((x, [re, to]) => x.replace(re, to), v) : v);
+  // Arabic names missing from a branch's menu (taken from the same dish at the other branches)
+  const AR_NAMES = {
+    "chicken shawarma": "شاورما دجاج", "hummus with shawarma": "حمص بالشاورما", "mixed seafood bucket": "سطل بحريات مشكّل",
+    "banana & milk nutella": "موز وحليب نوتيلا", cakes: "كيك", burgers: "برغر",
+  };
+  // Short English descriptions we can say in Arabic with confidence (sizes, counts, bread).
+  function shortAr(d) {
+    if (!d) return "";
+    const x = d.trim(), lo = x.toLowerCase();
+    let m;
+    if ((m = lo.match(/^(\d+)\s*pieces?$/))) return arCount(+m[1], "قطعة", "قطعتين", "قطع").replace("قطعة واحد", "قطعة واحدة");
+    if ((m = lo.match(/^(\d+)\s*g$/))) return `${m[1]} غ`;
+    if ((m = lo.match(/^(\d+(?:\.\d+)?)\s*kg$/))) return `${m[1]} كغ`;
+    if ((m = lo.match(/^(\d+)\s*scoops?$/))) return arCount(+m[1], "كرة", "كرتين", "كرات").replace("كرة واحد", "كرة واحدة");
+    return { "markouk bread": "خبز مرقوق", "pita bread": "خبز عربي", "half portion": "نص حصة", "full portion": "حصة كاملة",
+      "served with veggie": "مع خضار", "all flavors": "كل النكهات", "espresso, milk": "إسبريسو، حليب" }[lo] || "";
+  }
+  // What tells two same-name dishes apart (Markouk vs Pita shawarma, full vs half chicken, medium vs large fries).
+  const VARIANTS = [
+    { re: /markouk|مرقوق/i, en: "Markouk", ar: "مرقوق" }, { re: /\bpita\b|خبز عربي/i, en: "Pita", ar: "عربي" },
+    { re: /\bfull\b|كامل/i, en: "Full", ar: "كامل" }, { re: /\bhalf\b|نصف|(^|\s)نص(\s|$)/i, en: "Half", ar: "نص" },
+    { re: /\bsmall\b|صغير/i, en: "Small", ar: "صغير" }, { re: /\bmedium\b|وسط/i, en: "Medium", ar: "وسط" },
+    { re: /\blarge\b|كبير/i, en: "Large", ar: "كبير" },
+  ];
+  function tagTwins(items) {
+    const groups = new Map();
+    items.forEach((i) => { const k = (i.en || i.ar).toLowerCase().trim(); groups.set(k, [...(groups.get(k) || []), i]); });
+    for (const g of groups.values()) {
+      if (g.length < 2) continue;
+      const found = g.map((i) => VARIANTS.filter((v) => v.re.test(`${i.en} ${i.ar} ${i.desc_en} ${i.desc_ar}`)));
+      g.forEach((i, k) => {
+        const own = found[k].filter((v) => !found.every((f) => f.includes(v)));
+        if (own.length) i.tag = { en: own.map((v) => v.en).join(" "), ar: own.map((v) => v.ar).join(" ") };
+        else if (i.desc_en && i.desc_en.split(/\s+/).length <= 3 && g.some((o) => o.desc_en !== i.desc_en)) i.tag = { en: i.desc_en, ar: shortAr(i.desc_en) || i.desc_en };
+      });
+    }
+  }
+  function normalizeMenu(m) {
+    for (const c of m.categories) {
+      // "TASTE BOX (takeaway & delivery)" / "تايست بوكس - للطلبات الخارجية والتوصيل فقط -" → name + small note
+      const ta = /\s*\(takeaway & delivery\)\s*/i;
+      if (ta.test(c.en)) { c.en = c.en.replace(ta, ""); c.note = { en: "Takeaway & delivery only", ar: "للطلبات الخارجية والتوصيل فقط" }; }
+      if (c.en === c.en.toUpperCase()) c.en = c.en.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase());
+      const arNote = (c.ar || "").match(/^(.*?)\s+-\s+(.*?)[\s-]*$/);
+      if (arNote) c.ar = arNote[1];
+      c.ar = fixText(c.ar) || AR_NAMES[c.en.toLowerCase()] || "";
+      for (const i of c.items) {
+        i.en = fixText(i.en); i.ar = fixText(i.ar) || AR_NAMES[(i.en || "").toLowerCase()] || "";
+        // some branches put the English description in the Arabic field
+        if (i.desc_ar && !AR_RE.test(i.desc_ar)) { i.desc_en = i.desc_en || i.desc_ar; i.desc_ar = ""; }
+        i.desc_en = fixText(i.desc_en); i.desc_ar = fixText(i.desc_ar);
+      }
+      tagTwins(c.items);
+    }
     return m;
   }
+  const loading = {};
+  async function getMenu(id) {
+    if (state.menus[id]) return state.menus[id];
+    if (!loading[id]) {
+      loading[id] = (async () => {
+        const r = await fetch(`data/menus/${id}.json`);
+        if (!r.ok) throw new Error("menu " + id);
+        const m = normalizeMenu(await r.json());
+        m.items = new Map(m.categories.flatMap((c) => c.items.map((i) => [i.id, { ...i, cat: c }])));
+        state.menus[id] = m;
+        return m;
+      })().finally(() => { delete loading[id]; });
+    }
+    return loading[id];
+  }
+  // Opening hours: every entry counts (days is a weekday bitmask, Monday = 1 … Sunday = 64;
+  // 127 = every day). Minutes past midnight; a close above 1440 runs past midnight.
   function openStatus(menu) {
-    const h = menu?.hours?.[0];
-    if (!h) return null;
+    const hours = (menu?.hours || []).filter((h) => h && h.open != null && h.close != null);
+    if (!hours.length) return null;
+    const p = new Intl.DateTimeFormat("en-US", { timeZone: BEIRUT, weekday: "short" }).format(new Date());
+    const today = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(p);
+    const on = (h, d) => h.days == null || (h.days & (1 << ((d + 7) % 7))) !== 0;
     const now = nowBeirut().mins;
-    const open = h.open, close = h.close;
-    const isOpen = close > 1440 ? now >= open || now < close - 1440 : now >= open && now < close;
-    return isOpen ? { open: true, label: t("openNow", fmtMin(close)) } : { open: false, label: t("closedNow", fmtMin(open)) };
+    for (const h of hours) {
+      if (on(h, today) && now >= h.open && now < h.close) return { open: true, label: t("openNow", fmtMin(h.close)) };
+      if (on(h, today - 1) && h.close > 1440 && now < h.close - 1440) return { open: true, label: t("openNow", fmtMin(h.close)) };
+    }
+    const next = hours.filter((h) => on(h, today) && h.open > now).sort((a, b) => a.open - b.open)[0]
+      || hours.filter((h) => on(h, today + 1)).sort((a, b) => a.open - b.open)[0] || hours[0];
+    return { open: false, label: t("closedNow", fmtMin(next.open)) };
+  }
+  const MONTHS = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    ar: ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"] };
+  const fmtDate = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? `${+m[3]} ${MONTHS[state.lang][+m[2] - 1]} ${m[1]}` : esc(iso || ""); };
+  // Branch addresses as shown on the site (the ordering pages' versions have postcodes and repeats).
+  const ADDRESS = {
+    hadath: { en: "Old Saida Road, Hadath, near the Lebanese University", ar: "طريق صيدا القديمة، الحدث، قرب الجامعة اللبنانية" },
+    mazraa: { en: "Mazraa, Beirut", ar: "المزرعة، بيروت" },
+    moawad: { en: "Moawad, Haret Hreik, Beirut", ar: "معوض، حارة حريك، بيروت" },
+    khaldeh: { en: "Khaldeh, before Ahmad Al Abdallah Chicken", ar: "خلدة، قبل دجاج أحمد العبدالله" },
+    saida: { en: "Takieddine El Solh Street, Saida", ar: "شارع تقي الدين الصلح، صيدا" },
+  };
+  // A dish's name plus what sets it apart from a same-name dish (e.g. "Markouk").
+  // (skipped when the name already says it, e.g. "بطاطا مقلية وسط")
+  const tagIn = (i, lang) => { const tg = i?.tag?.[lang], n = i?.[lang] || ""; return tg && !n.includes(tg) ? tg : ""; };
+  const tagOf = (i) => (i?.tag ? (state.lang === "ar" && i.ar ? tagIn(i, "ar") : tagIn(i, i.en ? "en" : "ar")) : "");
+  const nameHtml = (i) => `${esc(nm(i))}${tagOf(i) ? ` <span class="vtag">${esc(tagOf(i))}</span>` : ""}`;
+  // Description in the visitor's language; English-only text in Arabic mode is shown as an isolated
+  // left-to-right aside (no machine translation).
+  function descOf(i) {
+    const ar = i.desc_ar || shortAr(i.desc_en), en = i.desc_en;
+    if (state.lang === "ar") return ar ? { text: ar, lang: "ar" } : en ? { text: en, lang: "en" } : null;
+    return en ? { text: en, lang: "en" } : ar ? { text: ar, lang: "ar" } : null;
+  }
+  function descHtml(i, cls = "") {
+    const d = descOf(i); if (!d) return "";
+    const foreign = d.lang !== state.lang;
+    return `<p class="${cls}${foreign ? " foreign" : ""}" lang="${d.lang}" dir="${d.lang === "ar" ? "rtl" : "ltr"}">${esc(d.text)}</p>`;
   }
 
   // ---------- Language ----------
@@ -155,6 +283,8 @@
     document.documentElement.dir = ar ? "rtl" : "ltr";
     $$("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    $$("[data-dir-auto]").forEach(autoDir);
     const lb = $("#langBtn");
     lb.textContent = ar ? "EN" : "ع";
     lb.setAttribute("aria-label", t("langLabel"));
@@ -162,6 +292,10 @@
     splitHeroTitle();
     renderAll();
   }
+  // Typed text picks its own direction (an English address in Arabic mode), but an empty field
+  // follows the page so its placeholder reads the right way.
+  function autoDir(el) { el.dir = el.value.trim() ? "auto" : state.lang === "ar" ? "rtl" : "ltr"; }
+  document.addEventListener("input", (e) => { if (e.target.matches?.("[data-dir-auto]")) autoDir(e.target); });
   $("#langBtn").addEventListener("click", () => {
     state.lang = state.lang === "ar" ? "en" : "ar";
     save("station.lang", state.lang);
@@ -225,7 +359,17 @@
     fitTrain();
     const id = state.branch && branchById(state.branch)?.menu ? state.branch : PREVIEW_BRANCH;
     let menu;
-    try { menu = await getMenu(id); } catch { return; }
+    const b = branchById(id);
+    $("#platformSign").innerHTML = `<b>${esc(t("platform"))}</b><span>${esc(nm(b))}</span>`;
+    try { menu = await getMenu(id); } catch {
+      // Menu didn't load: the train still pulls in, carrying covered plates (nothing to tap but the menu link)
+      trainDishes = []; trainBranch = null;
+      $("#platformHint").textContent = t("trainOffline");
+      $("#special").hidden = true; clearInterval(spTimer);
+      loadWagons();
+      if (!trainLoop) runTrain();
+      return;
+    }
     const pri = (c) => (/shawarma|taste box/i.test(c.en) ? 0 : /mashawi|grill/i.test(c.en) ? 1 : /saj|burger|appetizer|plate/i.test(c.en) ? 2 : 3);
     const seen = new Set();
     trainDishes = [...menu.categories].sort((a, b) => pri(a) - pri(b)).flatMap((c) => c.items)
@@ -233,8 +377,6 @@
     const changed = trainBranch !== id;
     trainBranch = id;
     if (changed) trainTrip = 0;
-    const b = branchById(id);
-    $("#platformSign").innerHTML = `<b>${esc(t("platform"))}</b><span>${esc(nm(b))}</span>`;
     $("#platformHint").textContent = state.branch === id ? t("tapPlate") : t("trainPreview", nm(b));
     loadWagons();
     renderSpecial();
@@ -250,7 +392,7 @@
     specials = list.filter((_, k) => k % 3 === 1).slice(0, 4);
     if (specials.length < 2) specials = list.slice(0, 4);
     $("#special").hidden = !specials.length;
-    $("#ttDots").innerHTML = specials.map((_, k) => `<button type="button" data-sp="${k}" aria-label="${k + 1}"></button>`).join("");
+    $("#ttDots").innerHTML = specials.map((_, k) => `<button type="button" data-sp="${k}" aria-label="${esc(t("todaysSpecial"))} ${k + 1}"></button>`).join("");
     showSpecial(0, true);
     clearInterval(spTimer);
     if (!reduceMotion && specials.length > 1) spTimer = setInterval(() => { if (!document.hidden && heroInView) showSpecial(spIdx + 1); }, 6000);
@@ -261,9 +403,9 @@
     const i = specials[spIdx], el = $("#special");
     const apply = () => {
       $("#ttImg").src = i.img;
-      $("#ttName").textContent = nm(i);
+      $("#ttName").innerHTML = nameHtml(i);
       $("#ttPrice").textContent = money(i.price);
-      $("#ttRing").setAttribute("aria-label", nm(i));
+      $("#ttRing").setAttribute("aria-label", `${t("todaysSpecial")}: ${nm(i)}`);
       $$("#ttDots button").forEach((b, n) => b.classList.toggle("on", n === spIdx));
     };
     if (instant || reduceMotion) { apply(); return; }
@@ -273,18 +415,24 @@
   $("#ttDots").addEventListener("click", (e) => { const b = e.target.closest("[data-sp]"); if (b) showSpecial(+b.dataset.sp); });
   const openSpecial = () => {
     const i = specials[spIdx]; if (!i) return;
-    if (state.branch !== trainBranch) { toast(t("chooseFirst")); $("#pickSheet").showModal(); return; }
+    if (state.branch !== trainBranch) { openDialog($("#pickSheet")); toast(t("chooseFirst")); return; }
     openItem(i.id);
   };
   $("#ttRing").addEventListener("click", openSpecial);
   $("#ttCard").addEventListener("click", openSpecial);
   function loadWagons() {
     const n = wagonsPerTrip(), len = trainDishes.length;
-    if (!len) { $("#wagons").innerHTML = ""; return; }
+    if (!len) {
+      $("#wagons").innerHTML = Array.from({ length: Math.min(n, 2) }, () => `<a class="wagon idle" href="#menu" tabindex="-1" aria-hidden="true">
+        <span class="plate"><span class="cloche"><img src="img/logo.webp" alt="" /></span></span>
+        <span class="chassis"><span class="wtag"><b>${esc(t("freshDaily"))}</b></span></span>
+        <span class="wheel"></span><span class="wheel"></span></a>`).join("");
+      return;
+    }
     const set = Array.from({ length: Math.min(n, len) }, (_, k) => trainDishes[(trainTrip * n + k) % len]);
-    $("#wagons").innerHTML = set.map((i) => `<button type="button" class="wagon" data-dish="${esc(i.id)}" aria-label="${esc(nm(i))} ${money(i.price)}">
+    $("#wagons").innerHTML = set.map((i) => `<button type="button" class="wagon" data-dish="${esc(i.id)}" aria-label="${esc(nm(i))}${tagOf(i) ? " " + esc(tagOf(i)) : ""} ${money(i.price)}">
         <span class="plate"><img src="${esc(i.img)}" alt="" /></span>
-        <span class="chassis"><span class="wtag"><b>${esc(nm(i))}</b><i dir="ltr">${money(i.price)}</i></span></span>
+        <span class="chassis"><span class="wtag"><b class="${nm(i).length > 15 ? "long" : ""}">${esc(nm(i))}</b><i dir="ltr">${money(i.price)}</i></span></span>
         <span class="wheel"></span><span class="wheel"></span>
       </button>`).join("");
   }
@@ -364,7 +512,7 @@
   $("#cargoTrain").addEventListener("click", (e) => {
     const w = e.target.closest("[data-dish]");
     if (!w) return;
-    if (state.branch !== trainBranch) { toast(t("chooseFirst")); $("#pickSheet").showModal(); return; }
+    if (state.branch !== trainBranch) { openDialog($("#pickSheet")); toast(t("chooseFirst")); return; }
     openItem(w.dataset.dish);
   });
 
@@ -378,7 +526,7 @@
         <div class="line-name"><i>${line.code}</i>${esc(t("lineName", line))}</div>
         <div class="line-track">
           ${stops.map((b) => `<button type="button" class="stop ${b.menu ? "" : "nomenu"} ${state.branch === b.id ? "sel" : ""}" data-branch="${b.id}" style="--i:${i++}" aria-pressed="${state.branch === b.id}">
-              <span class="stop-dot"></span><span class="stop-name">${esc(nm(b))}</span>${b.menu ? "" : `<small>${state.lang === "ar" ? "قريباً" : "menu soon"}</small>`}
+              <span class="stop-dot"></span><span class="stop-name">${esc(nm(b))}</span>${b.menu ? "" : `<small>${esc(t("menuSoon"))}</small>`}
             </button>`).join("")}
           <span class="mini-train" aria-hidden="true"></span>
         </div>
@@ -407,13 +555,14 @@
     let menu = null;
     if (b.menu) { try { menu = await getMenu(b.id); } catch { /* offline */ } }
     const st = menu ? openStatus(menu) : null;
+    const addr = ADDRESS[b.id] ? nm(ADDRESS[b.id]) : menu?.address || "";
     const wa = b.wa ? `https://wa.me/${b.wa}?text=${encodeURIComponent(t("waHello", nm(b)))}` : "";
     box.innerHTML = `<div class="arrival-card" style="--c:${line.c}">
       <div class="arrival-sign"><small>${esc(t("nowArriving"))}</small><b>${esc(nm(b))}</b></div>
       <div class="arrival-info">
-        <p><b>${esc(t("lineName", line))}</b>${menu?.address ? ` · ${esc(menu.address)}` : ""}</p>
+        <p><b>${esc(t("lineName", line))}</b>${addr ? ` · ${esc(addr)}` : ""}</p>
         <p class="${st ? (st.open ? "open" : "closed") : ""}">${esc(st ? st.label : b.menu ? t("hoursUnknown") : t("noMenuYet"))}</p>
-        <p dir="ltr" style="text-align:${state.lang === "ar" ? "right" : "left"}">${b.wa ? "+" + fmtPhone(b.wa) + " · " : ""}+${fmtPhone(b.tel)}</p>
+        <p class="phones">${[b.wa, b.tel].filter(Boolean).map((n) => `<a href="tel:+${n}" dir="ltr">+${fmtPhone(n)}</a>`).join("")}</p>
       </div>
       <div class="arrival-actions">
         ${b.menu ? `<a class="btn btn-brass" href="#menu">${esc(t("seeMenu"))}</a>` : ""}
@@ -432,7 +581,7 @@
       state.cart = { branch: id, lines: [] }; save("station.cart", state.cart);
     }
     state.branch = id; save("station.branch", id);
-    state.quick = null; state.query = ""; $("#search").value = "";
+    state.quick = null; state.query = ""; $("#search").value = ""; autoDir($("#search"));
     toast(t("arrivingToast", nm(b)));
     await renderAll();
     if (scroll) $(b.menu ? "#menu" : "#arrival").scrollIntoView({ behavior: "smooth" });
@@ -449,28 +598,42 @@
     $("#chipName").textContent = b ? nm(b) : t("choose");
     $("#chipDot").style.setProperty("--chip", b ? lineOf(b).c : "var(--brass)");
     $("#pickList").innerHTML = BRANCHES.map((x) => `<button type="button" class="pick ${state.branch === x.id ? "sel" : ""}" data-branch="${x.id}" style="--c:${lineOf(x).c}">
-      <i></i><span><b>${esc(nm(x))}</b><small>${esc(t("lineName", lineOf(x)))}${x.menu ? "" : " · " + esc(state.lang === "ar" ? "القائمة قريباً" : "menu coming soon")}</small></span></button>`).join("");
+      <i></i><span><b>${esc(nm(x))}</b><small>${esc(t("lineName", lineOf(x)))}${x.menu ? "" : " · " + esc(t("menuSoon"))}</small></span></button>`).join("");
   }
-  $("#stationChip").addEventListener("click", () => $("#pickSheet").showModal());
+  $("#stationChip").addEventListener("click", () => openDialog($("#pickSheet")));
 
   // ---------- Menu ----------
   async function renderMenu() {
     const body = $("#menuBody");
     const b = branchById(state.branch);
     $("#menuAt").textContent = b ? t("menuAt", nm(b)) : "";
-    $("#menuTools").hidden = true; $("#express").hidden = true; $("#emptyState").hidden = true;
-    if (!b || !b.menu) {
-      $("#menuNote").textContent = b ? t("noMenuYet") : "";
-      body.innerHTML = `<div class="menu-gate"><p>${esc(t("gate"))}</p><div class="gate-list">${BRANCHES.filter((x) => x.menu).map((x) =>
-        `<button type="button" class="btn btn-ghost" data-branch="${x.id}" style="--c:${lineOf(x).c}">${esc(nm(x))}</button>`).join("")}</div></div>`;
+    $("#menuTools").hidden = true; $("#quickRow").hidden = true; $("#express").hidden = true; $("#emptyState").hidden = true;
+    const gateList = BRANCHES.filter((x) => x.menu).map((x) =>
+      `<button type="button" class="btn btn-ghost" data-branch="${x.id}" style="--c:${lineOf(x).c}">${esc(nm(x))}</button>`).join("");
+    if (!b) {
+      $("#menuNote").textContent = "";
+      body.innerHTML = `<div class="menu-gate"><p>${esc(t("gate"))}</p><div class="gate-list">${gateList}</div></div>`;
       return;
     }
-    body.innerHTML = `<div class="skeleton-grid">${'<div class="skeleton"></div>'.repeat(4)}</div>`;
+    if (!b.menu) {
+      // A station without an online menu: say so, offer the call, and the other menus
+      $("#menuNote").textContent = "";
+      body.innerHTML = `<div class="menu-gate nomenu"><p class="gate-lead">${esc(t("noMenuAt", nm(b)))}</p>
+        <a class="btn btn-brass" href="tel:+${b.tel}">${esc(t("callStation", nm(b)))} <span dir="ltr">+${fmtPhone(b.tel)}</span></a>
+        <p>${esc(t("orBrowse"))}</p><div class="gate-list">${gateList}</div></div>`;
+      return;
+    }
+    if (!state.menus[b.id]) body.innerHTML = `<div class="skeleton-grid">${'<div class="skeleton"></div>'.repeat(4)}</div>`;
     let menu;
-    try { menu = await getMenu(b.id); } catch { body.innerHTML = `<p class="empty">${esc(t("noMenuYet"))}</p>`; return; }
+    try { menu = await getMenu(b.id); } catch {
+      if (state.branch !== b.id) return;
+      $("#menuNote").textContent = "";
+      body.innerHTML = `<div class="menu-error" role="alert"><p>${esc(t("loadErr"))}</p><button type="button" class="btn btn-brass" data-retry>${esc(t("retry"))}</button></div>`;
+      return;
+    }
     if (state.branch !== b.id) return; // switched while loading
-    $("#menuNote").textContent = t("menuUpdated", menu.updated, menu.items.size);
-    $("#menuTools").hidden = false;
+    $("#menuNote").innerHTML = t("menuUpdated", fmtDate(menu.updated), menu.items.size);
+    $("#menuTools").hidden = false; $("#quickRow").hidden = false;
 
     // Quick lines (only the ones this branch has)
     const quick = QUICK.filter(([, re]) => menu.categories.some((c) => re.test(c.en)));
@@ -482,11 +645,11 @@
     const sections = menu.categories.map((c) => {
       pf++;
       if (re && !re.test(c.en)) return "";
-      const items = c.items.filter((i) => !q || `${i.en} ${i.ar} ${i.desc_en} ${i.desc_ar} ${c.en} ${c.ar}`.toLowerCase().includes(q));
+      const items = c.items.filter((i) => !q || `${i.en} ${i.ar} ${i.tag ? i.tag.en + " " + i.tag.ar : ""} ${i.desc_en} ${i.desc_ar} ${c.en} ${c.ar}`.toLowerCase().includes(q));
       if (!items.length) return "";
       shown += items.length;
       return `<section class="cat" id="cat-${esc(c.id)}" data-pf="${pf}" data-name="${esc(nm(c))}">
-        <div class="cat-head"><span class="pf">P${pf}</span><div><h3>${esc(nm(c))}</h3>${altNm(c) ? `<span class="alt">${esc(altNm(c))}</span>` : ""}</div></div>
+        <div class="cat-head"><span class="pf">P${pf}</span><div><h3>${esc(nm(c))}</h3>${altNm(c) ? `<span class="alt" lang="${state.lang === "ar" ? "en" : "ar"}">${esc(altNm(c))}</span>` : ""}${c.note ? `<span class="cat-note">${esc(nm(c.note))}</span>` : ""}</div></div>
         <div class="grid">${items.map(cardHtml).join("")}</div>
       </section>`;
     }).join("");
@@ -504,16 +667,16 @@
     return `<article class="card pop ${i.out ? "out" : ""}" data-id="${esc(i.id)}" tabindex="${i.out ? -1 : 0}" style="--d:${(n % 4) * 0.06}s">
       <div class="card-media">${img}</div>
       <div class="card-body">
-        <h4>${esc(nm(i))}</h4>${altNm(i) ? `<span class="alt">${esc(altNm(i))}</span>` : ""}
-        ${(state.lang === "ar" ? i.desc_ar || i.desc_en : i.desc_en || i.desc_ar) ? `<p>${esc(state.lang === "ar" ? i.desc_ar || i.desc_en : i.desc_en || i.desc_ar)}</p>` : ""}
+        <h4>${nameHtml(i)}</h4>${altNm(i) ? `<span class="alt" lang="${state.lang === "ar" ? "en" : "ar"}">${esc(altNm(i))}</span>` : ""}
+        ${descHtml(i)}
         <div class="card-foot">
-          <span class="fare" data-fare="${money(i.price)}" dir="ltr">${fareHtml(money(i.price))}</span>
-          ${i.out ? `<span class="out-tag">${esc(t("out"))}</span>` : `<button type="button" class="add" data-add="${esc(i.id)}" aria-label="${esc(t("addTicket"))}: ${esc(nm(i))}">${esc(t("add"))}</button>`}
+          <span class="fare" data-fare="${money(i.price)}" dir="ltr" aria-label="${money(i.price)}">${fareHtml(money(i.price))}</span>
+          ${i.out ? `<span class="out-tag">${esc(t("out"))}</span>` : `<button type="button" class="add" data-add="${esc(i.id)}" aria-label="${esc(t("addTicket"))}: ${esc(nm(i))}${tagOf(i) ? " " + esc(tagOf(i)) : ""}">${esc(t("add"))}</button>`}
         </div>
       </div>
     </article>`;
   }
-  const fareHtml = (s) => [...s].map((c) => `<span class="flap">${esc(c)}</span>`).join("");
+  const fareHtml = (s) => [...s].map((c) => `<span class="flap${/\d/.test(c) ? "" : " sym"}" aria-hidden="true">${esc(c)}</span>`).join("");
   function renderPlatforms() {
     $("#platforms").innerHTML = $$(".cat").map((s, k) => `<button type="button" class="platform ${k === 0 ? "active" : ""}" data-target="${s.id}"><b>P${s.dataset.pf}</b>${esc(s.dataset.name)}</button>`).join("");
   }
@@ -524,7 +687,7 @@
     if (!items.length) { $("#express").hidden = true; return; }
     $("#express").hidden = false;
     $("#expressTitle").textContent = nm(cat);
-    $("#expressTrack").innerHTML = items.map((i) => `<button type="button" class="xcar" data-open="${esc(i.id)}"><img src="${esc(i.img)}" alt="" loading="lazy" /><span>${esc(nm(i))}<small>${money(i.price)}</small></span></button>`).join("");
+    $("#expressTrack").innerHTML = items.map((i) => `<button type="button" class="xcar" data-open="${esc(i.id)}"><img src="${esc(i.img)}" alt="" loading="lazy" /><span>${nameHtml(i)}<small>${money(i.price)}</small></span></button>`).join("");
   }
 
   let cardObs, catObs, tabLock = 0;
@@ -591,6 +754,10 @@
     }
     sec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   });
+  // Phones: quick filters get their own row under the sticky bar (next to the search they were cut off)
+  const phoneMq = matchMedia("(max-width: 600px)");
+  function placeQuick() { const host = phoneMq.matches ? $("#quickRow") : $(".tools-row"); if ($("#quick").parentNode !== host) host.appendChild($("#quick")); }
+  phoneMq.addEventListener?.("change", placeQuick); placeQuick();
   $("#quick").addEventListener("click", (e) => {
     const c = e.target.closest("[data-quick]"); if (!c) return;
     state.quick = state.quick === c.dataset.quick ? null : c.dataset.quick;
@@ -600,6 +767,7 @@
   $("#search").addEventListener("input", (e) => { clearTimeout(searchT); searchT = setTimeout(() => { state.query = e.target.value; renderMenu(); }, 160); });
 
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-retry]")) { renderAll(); return; }
     const add = e.target.closest("[data-add]");
     if (add) { e.stopPropagation(); quickAdd(add.dataset.add, add); return; }
     const open = e.target.closest("[data-open]");
@@ -612,6 +780,7 @@
   });
 
   // ---------- Dish sheet ----------
+  const MAX_QTY = 50; // same cap in the dish sheet, quick add and the ticket's +
   const sheet = $("#itemSheet");
   let current = null, qty = 1;
   function curMenu() { return state.branch ? state.menus[state.branch] : null; }
@@ -620,11 +789,11 @@
     if (!item || item.out) return;
     current = item; qty = 1;
     $("#itemMedia").innerHTML = item.img ? `<img src="${esc(item.img)}" alt="" />` : `<div class="noimg"><img src="img/logo.webp" alt="" /></div>`;
-    $("#itemTitle").textContent = nm(item);
+    $("#itemTitle").innerHTML = nameHtml(item);
     $("#itemAlt").textContent = altNm(item);
-    const desc = state.lang === "ar" ? item.desc_ar || item.desc_en : item.desc_en || item.desc_ar;
-    $("#itemDesc").textContent = desc || "";
-    $("#itemNotes").value = "";
+    $("#itemAlt").lang = state.lang === "ar" ? "en" : "ar";
+    $("#itemDesc").outerHTML = descHtml(item, "sheet-desc").replace("<p ", '<p id="itemDesc" ') || '<p class="sheet-desc" id="itemDesc"></p>';
+    $("#itemNotes").value = ""; autoDir($("#itemNotes"));
     let html = "";
     if (item.sizes.length) html += `<div class="opt-block"><span class="opt-title">${esc(t("size"))} <small>${esc(t("required"))}</small></span>${item.sizes.map((s, k) =>
       `<label class="opt"><input type="radio" name="size" value="${k}" ${k === 0 ? "checked" : ""} /><span>${esc(nm(s))}</span><em>${money(s.price)}</em></label>`).join("")}</div>`;
@@ -634,52 +803,57 @@
     });
     $("#itemOptions").innerHTML = html;
     updateSheet();
-    sheet.showModal();
+    openDialog(sheet);
     $(".sheet-body", sheet).scrollTop = 0;
   }
   function selection() {
     const sizeIdx = $("#itemOptions input[name=size]:checked")?.value;
     const size = sizeIdx != null ? current.sizes[+sizeIdx] : null;
-    const opts = $$("#itemOptions [data-g] input:checked").map((inp) => current.groups[+inp.closest("[data-g]").dataset.g].options[+inp.value]);
+    const picked = $$("#itemOptions [data-g] input:checked").map((inp) => [+inp.closest("[data-g]").dataset.g, +inp.value]);
+    const opts = picked.map(([g, k]) => current.groups[g].options[k]);
     const unit = (size ? size.price : current.price) + opts.reduce((s, o) => s + o.price, 0);
-    return { size, opts, unit };
+    return { size, sizeIdx: sizeIdx != null ? +sizeIdx : null, opts, optKeys: picked.map(([g, k]) => `${g}.${k}`), unit };
   }
   function updateSheet() {
     if (!current) return;
     const { unit } = selection();
-    $("#itemPrice").innerHTML = `<span class="fare" dir="ltr">${fareHtml(money(unit))}</span>`;
+    $("#itemPrice").innerHTML = `<span class="fare" dir="ltr" aria-label="${money(unit)}">${fareHtml(money(unit))}</span>`;
     $("#qtyOut").textContent = qty;
     $("#addTotal").textContent = money(unit * qty);
   }
   $("#itemOptions").addEventListener("change", updateSheet);
   $("#qtyMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); updateSheet(); });
-  $("#qtyPlus").addEventListener("click", () => { qty = Math.min(50, qty + 1); updateSheet(); });
+  $("#qtyPlus").addEventListener("click", () => { qty = Math.min(MAX_QTY, qty + 1); updateSheet(); });
   $("#itemForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const { size, opts } = selection();
-    addToCart(current, qty, { size, opts, notes: $("#itemNotes").value.trim() }, $("#itemMedia"));
+    if (!sheet.open || sheet.classList.contains("closing") || !current) return; // double tap on Add
+    const { size, sizeIdx, opts, optKeys } = selection();
+    addToCart(current, qty, { size, sizeIdx, opts, optKeys, notes: $("#itemNotes").value.trim() }, $("#itemMedia"));
     closeDialog(sheet);
   });
   function quickAdd(id, btn) {
     const item = curMenu()?.items.get(id);
     if (!item) return;
     if (item.sizes.length || item.groups.length) return openItem(id);
-    addToCart(item, 1, { size: null, opts: [], notes: "" }, btn);
+    if (btn.dataset.busy) return; // double tap adds once
+    btn.dataset.busy = "1";
+    addToCart(item, 1, { size: null, sizeIdx: null, opts: [], optKeys: [], notes: "" }, btn);
     btn.classList.add("done"); btn.textContent = t("added");
-    setTimeout(() => { if (btn.isConnected) { btn.classList.remove("done"); btn.textContent = t("add"); } }, 1300);
+    setTimeout(() => { delete btn.dataset.busy; if (btn.isConnected) { btn.classList.remove("done"); btn.textContent = t("add"); } }, 1300);
   }
 
   // ---------- Ticket (cart) ----------
+  // Line key: dish id | size index | extras (group.option) | note, so lines never depend on the display language.
   function addToCart(item, n, sel, fromEl) {
     if (state.cart.branch !== state.branch) state.cart = { branch: state.branch, lines: [] };
-    const key = [item.id, sel.size ? nm(sel.size) : "", sel.opts.map((o) => o.en).join("+"), sel.notes].join("|");
+    const key = [item.id, sel.sizeIdx ?? "", (sel.optKeys || []).join("+"), sel.notes].join("|");
     const ex = state.cart.lines.find((l) => l.key === key);
-    if (ex) ex.qty = Math.min(50, ex.qty + n);
-    else state.cart.lines.push({ key, id: item.id, qty: n, size: sel.size, opts: sel.opts, notes: sel.notes });
+    if (ex) ex.qty = Math.min(MAX_QTY, ex.qty + n);
+    else state.cart.lines.push({ key, id: item.id, qty: Math.min(MAX_QTY, n), size: sel.size, opts: sel.opts, notes: sel.notes });
     save("station.cart", state.cart);
     flyStub(fromEl, n);
     renderCart(true);
-    toast(t("addedToast", nm(item)));
+    toast(t("addedToast", nm(item) + (tagOf(item) ? ` (${tagOf(item)})` : "")));
   }
   function lineCalc(l) {
     const item = state.menus[state.cart.branch]?.items.get(l.id);
@@ -687,6 +861,11 @@
     const unit = (l.size ? l.size.price : item.price) + l.opts.reduce((s, o) => s + o.price, 0);
     return { item, unit, total: unit * l.qty };
   }
+  // Typed text in the other script (an Arabic note in an English message, a Latin address in an Arabic one)
+  // is wrapped in Unicode isolates so WhatsApp keeps it the right way round.
+  const isolate = (s) => ((state.lang === "ar" ? /[A-Za-z]/ : AR_RE).test(s) ? `\u2068${s}\u2069` : s);
+  // quotes stay outside the isolated note, so they never flip around Arabic text in English (or vice versa)
+  const quoteHtml = (s) => (state.lang === "ar" ? `«<bdi>${esc(s)}</bdi>»` : `“<bdi>${esc(s)}</bdi>”`);
   async function renderCart(bump = false) {
     if (state.cart.branch && !state.menus[state.cart.branch]) { try { await getMenu(state.cart.branch); } catch { /* ignore */ } }
     const lines = state.cart.lines.map((l) => ({ l, c: lineCalc(l) })).filter((x) => x.c);
@@ -698,53 +877,99 @@
     const b = branchById(state.cart.branch || state.branch);
     $("#ticketFrom").textContent = b ? nm(b) : "—";
     $("#punches").innerHTML = "<i></i>".repeat(Math.min(count, 24));
-    $("#ticketLines").innerHTML = lines.length ? lines.map(({ l, c }) => `<div class="tline" data-key="${esc(l.key)}">
-        <h4>${esc(nm(c.item))}</h4><span class="tprice" dir="ltr">${money(c.total)}</span>
-        <p>${[l.size && esc(nm(l.size)), l.opts.length && esc(l.opts.map(nm).join(", ")), l.notes && "“" + esc(l.notes) + "”"].filter(Boolean).join(" · ") || money(c.unit)}</p>
-        <div class="tqty"><button type="button" data-dec aria-label="−">−</button><span>${l.qty}</span><button type="button" data-inc aria-label="+">+</button></div>
-      </div>`).join("") : `<div class="ticket-empty"><b>🎫</b>${esc(t("emptyTicket"))}</div>`;
+    $("#ticketLines").innerHTML = lines.length ? lines.map(({ l, c }) => {
+      const extra = [l.size && esc(nm(l.size)), l.opts.length && esc(l.opts.map(nm).join(", ")), l.notes && quoteHtml(l.notes)].filter(Boolean).join(" · ");
+      return `<div class="tline" data-key="${esc(l.key)}">
+        <h4>${nameHtml(c.item)}</h4><span class="tprice" dir="ltr">${money(c.total)}</span>
+        <p class="tunit"><bdi dir="ltr">${l.qty} × ${money(c.unit)}</bdi></p>
+        <div class="tqty"><button type="button" data-dec aria-label="${esc(t("fewer"))}: ${esc(nm(c.item))}">−</button><span>${l.qty}</span><button type="button" data-inc aria-label="${esc(t("more"))}: ${esc(nm(c.item))}">+</button></div>
+        ${extra ? `<p class="textra">${extra}</p>` : ""}
+      </div>`;
+    }).join("") : `<div class="ticket-empty"><b>🎫</b>${esc(t("emptyTicket"))}</div>`;
     $("#ticketFoot").hidden = !lines.length;
     $("#ticketTotal").textContent = money(total);
     $("#sendLabel").textContent = t("sendTo", b ? nm(b) : "");
     $("#sendBtn").disabled = !b?.wa;
+    applyMode();
   }
   $("#ticketLines").addEventListener("click", (e) => {
-    const row = e.target.closest(".tline"); if (!row) return;
+    const row = e.target.closest(".tline"); if (!row || row.classList.contains("leaving")) return;
     const l = state.cart.lines.find((x) => x.key === row.dataset.key); if (!l) return;
-    if (e.target.closest("[data-inc]")) l.qty = Math.min(50, l.qty + 1);
+    if (e.target.closest("[data-inc]")) l.qty = Math.min(MAX_QTY, l.qty + 1);
     else if (e.target.closest("[data-dec]")) l.qty -= 1; else return;
     const commit = () => { state.cart.lines = state.cart.lines.filter((x) => x.qty > 0); save("station.cart", state.cart); renderCart(); };
     if (l.qty <= 0 && !reduceMotion) { row.classList.add("leaving"); setTimeout(commit, 280); } else commit();
   });
+
+  // Delivery or pickup: name always, address only for delivery
+  const orderMode = () => ($("input[name=mode]:checked")?.value === "pickup" ? "pickup" : "delivery");
+  function applyMode() {
+    const pickup = orderMode() === "pickup";
+    $("#addrField").hidden = pickup;
+    $("#ticketTo").textContent = t(pickup ? "pickupTo" : "yourDoor");
+    if (pickup) showErr("#custAddress", "");
+  }
+  function showErr(sel, msg) {
+    const inp = $(sel), err = $(`#${inp.id}Err`);
+    inp.toggleAttribute("aria-invalid", !!msg);
+    err.textContent = msg; err.hidden = !msg;
+  }
+  $$("input[name=mode]").forEach((r) => r.addEventListener("change", () => { applyMode(); saveCustomer(); }));
+  $("#custName").addEventListener("input", () => showErr("#custName", ""));
+  $("#custAddress").addEventListener("input", () => showErr("#custAddress", ""));
+  const saveCustomer = () => save("station.customer", { name: $("#custName").value, address: $("#custAddress").value, mode: orderMode() });
+  function validOrder() {
+    const name = $("#custName").value.trim(), addr = $("#custAddress").value.trim();
+    showErr("#custName", name ? "" : t("needName"));
+    showErr("#custAddress", orderMode() === "pickup" || addr ? "" : t("needAddress"));
+    const bad = $("#ticketFoot [aria-invalid]");
+    if (bad) { bad.focus({ preventScroll: true }); bad.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }); return false; }
+    return true;
+  }
+
+  // The kitchen must be able to tell every line apart: same-name dishes carry their tag
+  // (Markouk / Pita…), and if two lines would still read the same, the section is added.
   function waMessage() {
     const b = branchById(state.cart.branch);
     const out = [t("waHello", nm(b)), ""];
     let total = 0;
-    state.cart.lines.forEach((l, i) => {
-      const c = lineCalc(l); if (!c) return;
+    const rows = state.cart.lines.map((l) => ({ l, c: lineCalc(l) })).filter((x) => x.c);
+    const label = ({ c }) => {
+      const en = tagIn(c.item, "en"), ar = tagIn(c.item, "ar");
+      return [c.item.en && c.item.en + (en ? ` (${en})` : ""), c.item.ar && c.item.ar + (ar ? ` (${ar})` : "")].filter(Boolean).join(" / ");
+    };
+    const sig = (x) => `${label(x)}|${x.l.size ? x.l.size.en : ""}|${x.l.opts.map((o) => o.en).join("+")}|${x.l.notes}`;
+    rows.forEach((x, i) => {
+      const { l, c } = x;
       total += c.total;
-      const both = [c.item.en, c.item.ar].filter(Boolean).join(" / ");
+      let both = label(x);
+      if (rows.some((y) => y !== x && y.l.id !== l.id && sig(y) === sig(x))) both += ` [${nm(c.item.cat)}]`;
       out.push(`${i + 1}) ${both} × ${l.qty} — ${money(c.total)}`);
       if (l.size) out.push(`   ${t("waSize")}: ${nm(l.size)}`);
       if (l.opts.length) out.push(`   ${t("waExtras")}: ${l.opts.map(nm).join(", ")}`);
-      if (l.notes) out.push(`   ${t("waNote")}: ${l.notes}`);
+      if (l.notes) out.push(`   ${t("waNote")}: ${isolate(l.notes)}`);
     });
     out.push("", `${t("waTotal")}: ${money(total)}`);
-    const name = $("#custName").value.trim(), addr = $("#custAddress").value.trim();
-    if (name) out.push(`${t("waName")}: ${name}`);
-    if (addr) out.push(`${t("waAddress")}: ${addr}`);
+    const name = $("#custName").value.trim(), addr = $("#custAddress").value.trim(), pickup = orderMode() === "pickup";
+    out.push(`${t("waType")}: ${t(pickup ? "waPickup" : "waDelivery")}`);
+    if (name) out.push(`${t("waName")}: ${isolate(name)}`);
+    if (addr && !pickup) out.push(`${t("waAddress")}: ${isolate(addr)}`);
     return out.join("\n");
   }
+  let sendLock = 0;
   $("#sendBtn").addEventListener("click", () => {
     const b = branchById(state.cart.branch);
     if (!b?.wa || !state.cart.lines.length) return;
-    save("station.customer", { name: $("#custName").value, address: $("#custAddress").value });
+    if (!validOrder()) return;
+    if (Date.now() < sendLock) return; // double tap opens WhatsApp once
+    sendLock = Date.now() + 1500;
+    saveCustomer();
     const stamp = $("#stamp"); stamp.classList.remove("go"); void stamp.offsetWidth; stamp.classList.add("go");
     const url = `https://wa.me/${b.wa}?text=${encodeURIComponent(waMessage())}`;
     setTimeout(() => window.open(url, "_blank", "noopener"), reduceMotion ? 0 : 700);
   });
   const drawer = $("#ticketDrawer");
-  function openTicket() { renderCart(); drawer.showModal(); }
+  function openTicket() { renderCart(); openDialog(drawer); }
   $("#ticketBtn").addEventListener("click", openTicket);
   $("#ticketBar").addEventListener("click", openTicket);
 
@@ -766,15 +991,54 @@
   }
 
   // ---------- Dialogs ----------
-  function closeDialog(d) {
-    if (!d.open || d.classList.contains("closing")) return;
-    if (reduceMotion) { d.close(); return; }
-    d.classList.add("closing");
-    setTimeout(() => { d.classList.remove("closing"); d.close(); }, 280);
+  // Each open sheet adds a history entry, so the phone's Back button closes it instead of
+  // leaving the site. Closing by ×, Escape, backdrop or Add consumes that entry again.
+  const openStack = []; // ids of dialogs we opened, oldest first
+  let backPending = false, pushAfterBack = null;
+  const syncLock = () => document.documentElement.classList.toggle("locked", !!document.querySelector("dialog[open]:not(.closing)"));
+  function openDialog(d) {
+    if (d.open) return;
+    d.classList.remove("closing");
+    d.showModal();
+    syncLock();
+    if (openStack.includes(d.id)) return;
+    openStack.push(d.id);
+    if (backPending) pushAfterBack = d.id; else pushSheet(d.id);
   }
+  // The scroll position isn't restored when we come back to the page's entry (the sheet kept
+  // the page still; after picking a station we may have scrolled to the menu on purpose).
+  // scrollRestoration belongs to each history entry, so set it on the page's entry before pushing.
+  function pushSheet(id) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    history.pushState({ sheet: id }, "");
+  }
+  function finishClose(d) { d.classList.remove("closing"); if (d.open) d.close(); syncLock(); }
+  function closeDialog(d, fromHistory = false) {
+    if (!d.open || d.classList.contains("closing")) return;
+    const k = openStack.indexOf(d.id);
+    if (k >= 0) openStack.splice(k, 1);
+    if (!fromHistory && history.state?.sheet === d.id) { backPending = true; history.back(); }
+    if (reduceMotion) { finishClose(d); return; }
+    d.classList.add("closing");
+    syncLock(); // the page can scroll again right away (e.g. to the menu after picking a station)
+    setTimeout(() => finishClose(d), 280);
+  }
+  addEventListener("popstate", (e) => {
+    if ("scrollRestoration" in history && !e.state?.sheet) history.scrollRestoration = "auto";
+    if (backPending) { // our own history.back() after a close
+      backPending = false;
+      if (pushAfterBack && openStack.includes(pushAfterBack)) pushSheet(pushAfterBack);
+      pushAfterBack = null;
+      return;
+    }
+    // Back pressed: close every sheet opened after the entry we're now on
+    const keep = e.state?.sheet ? openStack.indexOf(e.state.sheet) : -1;
+    openStack.slice(keep + 1).reverse().forEach((id) => closeDialog(document.getElementById(id), true));
+  });
   $$("dialog").forEach((d) => {
     d.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(d); });
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) closeDialog(d); });
+    d.addEventListener("close", () => { const k = openStack.indexOf(d.id); if (k >= 0) openStack.splice(k, 1); syncLock(); });
   });
 
   // ---------- Scroll effects ----------
@@ -823,6 +1087,8 @@
   const cust = load("station.customer", {});
   $("#custName").value = cust.name || "";
   $("#custAddress").value = cust.address || "";
+  if (cust.mode === "pickup") $("#modePickup").checked = true;
+  $$("[data-dir-auto]").forEach(autoDir);
   applyLang();
   observeReveals();
   observeStats();

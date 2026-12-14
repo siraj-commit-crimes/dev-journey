@@ -18,6 +18,7 @@ const SECTIONS = [
   [/عصير/, 'juice', 'afternoon'], [/بيتزا/, 'pizza', 'afternoon'], [/مقرمش/, 'crispy', 'afternoon'], [/سندويشات/, 'sandwich', 'afternoon'],
   [/المرطبات/, 'soda', 'afternoon'], [/مشاوي/, 'grill', 'night'], [/شاورما/, 'shawarma', 'night'], [/لحوم/, 'raw', 'night'], [/اراكيل/, 'argileh', 'night'],
 ];
+const INTERNAL = /موظفين|صالة/;
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
 (async () => {
@@ -30,7 +31,8 @@ const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
     const key = menus[c.MENUID]; if (!key) continue;
     const name = clean(c.DESCRIPT);
     const sec = SECTIONS.find(([re]) => re.test(name)) || [null, 'plate', 'lunch'];
-    const items = m.products.filter((p) => p.CATUID === c.CATID && p.ENABLED && !/^test$/i.test(clean(p.DESCRIPT)) && +p.PRICE > 0)
+    // Staff / dine-in-hall items that appear in their take-away list are left out (app.js also filters them).
+    const items = m.products.filter((p) => p.CATUID === c.CATID && p.ENABLED && !/^test$/i.test(clean(p.DESCRIPT)) && +p.PRICE > 0 && !(key === 'takeaway' && INTERNAL.test(clean(p.DESCRIPT))))
       .sort((a, b) => a.SEQ - b.SEQ)
       .map((p) => ({ id: String(p.UID), ar: clean(p.DESCRIPT), price: Math.round(+p.PRICE * 100) / 100, ...(clean(p.PRODINFO) ? { info: clean(p.PRODINFO) } : {}) }));
     if (items.length) out.menus[key].push({ id: c.CATID, ar: name, icon: sec[1], time: sec[2], items });

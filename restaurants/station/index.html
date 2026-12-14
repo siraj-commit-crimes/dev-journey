@@ -9,6 +9,14 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0f0e0c" />
   <link rel="icon" href="img/logo.webp" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Station | المحطة · Resto-Café since 1993" />
+  <meta property="og:description" content="Shawarma, mashawi, saj and more from 10 stations across Lebanon. Pick your station and order on WhatsApp." />
+  <meta property="og:image" content="img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -34,7 +42,7 @@
         <span class="chip-dot" id="chipDot"></span>
         <span><small data-i18n="yourStation">Your station</small><strong id="chipName" data-i18n="choose">Choose</strong></span>
       </button>
-      <button class="ticket-btn" id="ticketBtn" type="button" aria-label="Open your ticket">
+      <button class="ticket-btn" id="ticketBtn" type="button" aria-label="Open your ticket" data-i18n-aria="openTicket">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4Z"/><path d="M14 5v14" stroke-dasharray="2 2.4"/></svg>
         <span class="ticket-count" id="ticketCount">0</span>
       </button>
@@ -135,11 +143,13 @@
         <div class="tools-row">
           <label class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search shawarma, tawook, hummus…" />
+            <input id="search" type="search" autocomplete="off" dir="auto" data-dir-auto aria-label="Search the menu" data-i18n-aria="searchLabel" data-i18n-ph="searchPh" placeholder="Search shawarma, tawook, hummus…" />
           </label>
           <div class="quick" id="quick"></div>
         </div>
       </div>
+      <!-- phones: the quick filters move here, on their own row (app.js placeQuick) -->
+      <div class="quick-row" id="quickRow" hidden></div>
 
       <div class="express" id="express" hidden>
         <div class="express-head"><span class="express-badge" data-i18n="express">Express line</span><h3 id="expressTitle"></h3></div>
@@ -174,9 +184,9 @@
       <div><b>STATION</b><span>المحطة · RESTO-CAFÉ</span></div>
     </div>
     <div class="socials">
-      <a href="https://www.instagram.com/station.restaurants/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/station.restaurants" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.tiktok.com/@station.restaurants" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/station.restaurants/" target="_blank" rel="noopener" dir="ltr">Instagram</a>
+      <a href="https://www.facebook.com/station.restaurants" target="_blank" rel="noopener" dir="ltr">Facebook</a>
+      <a href="https://www.tiktok.com/@station.restaurants" target="_blank" rel="noopener" dir="ltr">TikTok</a>
     </div>
     <p class="fine" id="footFine"></p>
   </footer>
@@ -191,7 +201,7 @@
   <!-- Station picker -->
   <dialog class="sheet small" id="pickSheet" aria-labelledby="pickTitle">
     <div class="sheet-inner pad">
-      <button class="x" data-close aria-label="Close">×</button>
+      <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
       <h3 id="pickTitle" data-i18n="pickTitle">Where are you ordering from?</h3>
       <div class="pick-list" id="pickList"></div>
     </div>
@@ -200,7 +210,7 @@
   <!-- Dish -->
   <dialog class="sheet" id="itemSheet" aria-labelledby="itemTitle">
     <form method="dialog" class="sheet-inner" id="itemForm">
-      <button class="x" type="button" data-close aria-label="Close">×</button>
+      <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
       <div class="sheet-media" id="itemMedia"></div>
       <div class="sheet-body">
         <h3 id="itemTitle"></h3>
@@ -210,11 +220,11 @@
         <div id="itemOptions"></div>
         <label class="field">
           <span data-i18n="notes">Notes for the kitchen</span>
-          <textarea id="itemNotes" rows="2" maxlength="200" data-i18n-ph="notesPh" placeholder="Extra garlic, no pickles…"></textarea>
+          <textarea id="itemNotes" rows="2" maxlength="200" dir="auto" data-dir-auto data-i18n-ph="notesPh" placeholder="Extra garlic, no pickles…"></textarea>
         </label>
       </div>
       <div class="sheet-foot">
-        <div class="stepper"><button type="button" id="qtyMinus" aria-label="Fewer">−</button><output id="qtyOut">1</output><button type="button" id="qtyPlus" aria-label="More">+</button></div>
+        <div class="stepper"><button type="button" id="qtyMinus" aria-label="Fewer" data-i18n-aria="fewer">−</button><output id="qtyOut">1</output><button type="button" id="qtyPlus" aria-label="More" data-i18n-aria="more">+</button></div>
         <button type="submit" class="btn btn-brass grow" id="addBtn"><span data-i18n="addTicket">Add to ticket</span> · <span id="addTotal"></span></button>
       </div>
     </form>
@@ -223,23 +233,32 @@
   <!-- Ticket (cart) -->
   <dialog class="drawer" id="ticketDrawer" aria-labelledby="ticketTitle">
     <div class="drawer-inner">
-      <button class="x" data-close aria-label="Close">×</button>
+      <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
       <div class="ticket" id="ticket">
         <div class="ticket-top">
           <div class="tt-brand"><b>STATION</b><span>المحطة</span></div>
-          <div class="tt-kind" id="ticketTitle"><span data-i18n="ticket">Ticket</span><i>تذكرة</i></div>
+          <div class="tt-kind" id="ticketTitle"><span data-i18n="ticket">Ticket</span><i data-i18n="ticketAlt">تذكرة</i></div>
         </div>
         <div class="route-line">
           <div><small data-i18n="from">From</small><b id="ticketFrom">—</b></div>
           <span class="route-arrow" aria-hidden="true">→</span>
-          <div><small data-i18n="to">To</small><b data-i18n="yourDoor">Your door</b></div>
+          <div><small data-i18n="to">To</small><b id="ticketTo">Your door</b></div>
         </div>
         <div class="punches" id="punches" aria-hidden="true"></div>
         <div class="ticket-lines" id="ticketLines"></div>
         <div class="ticket-foot" id="ticketFoot">
           <p class="total-line"><span data-i18n="total">Total fare</span><strong id="ticketTotal">$0</strong></p>
-          <label class="field"><span data-i18n="name">Your name</span><input id="custName" autocomplete="name" /></label>
-          <label class="field"><span data-i18n="address">Delivery address</span><input id="custAddress" autocomplete="street-address" data-i18n-ph="addressPh" placeholder="Building, street, floor" /></label>
+          <fieldset class="mode">
+            <legend class="sr-only" data-i18n="orderType">Delivery or pickup</legend>
+            <label><input type="radio" name="mode" value="delivery" id="modeDelivery" checked /><span data-i18n="delivery">Delivery</span></label>
+            <label><input type="radio" name="mode" value="pickup" id="modePickup" /><span data-i18n="pickup">Pickup</span></label>
+          </fieldset>
+          <label class="field"><span data-i18n="name">Your name</span><input id="custName" autocomplete="name" dir="auto" data-dir-auto required aria-describedby="custNameErr" /></label>
+          <p class="err" id="custNameErr" role="alert" hidden></p>
+          <div id="addrField">
+            <label class="field"><span data-i18n="address">Delivery address</span><input id="custAddress" autocomplete="street-address" dir="auto" data-dir-auto aria-describedby="custAddressErr" data-i18n-ph="addressPh" placeholder="Building, street, floor" /></label>
+            <p class="err" id="custAddressErr" role="alert" hidden></p>
+          </div>
           <button class="btn btn-wa" id="sendBtn" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21Z"/></svg>
             <span id="sendLabel"></span>

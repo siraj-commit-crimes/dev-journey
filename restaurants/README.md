@@ -26,7 +26,7 @@ For a **pitch link**, add `--demo`: the link asks for a password, stops working 
 ```
 
 `deploy/build-worker.js` packs a site's files into a single Cloudflare Worker (no build step), keeps the
-noindex header, and for Blaze adds the `/api/menu` live-menu proxy. All demos are hidden from search engines.
+noindex header, and for Blaze adds the `/api/menu` live-menu proxy. All demos are hidden from search engines. A pasted demo link shows a preview (name + the site's `og:image`, served at `/__og` without the password); everything else stays locked.
 
 | Restaurant | Folder | Status |
 |---|---|---|
@@ -49,6 +49,11 @@ Plain HTML/CSS/JS, no build step.
 Preview locally with any static server that proxies `/api/*` to `https://blaze-menu.com` (without the proxy it falls back to the snapshot).
 
 ### Things to confirm with Blaze before going live
+- **Prices** now follow Blaze's own discount rules (`discountMode`), checked against their live site.
+- **Soft Drinks:** the description lists 7 flavours but their data has no choice for it.
+- **Spice level** on the Duo and the Takeover (their own site asks for it).
+- How many people the Takeover feeds (we say 4), and the "two delivery zones" line.
+- Our display-only typo fixes (`TEXT_FIXES` in `app.js`), the Instagram handle, discount codes and delivery hours (not in the demo).
 - **Opening hours:** their system has the default 00:00–00:00 for every day, so the site shows no hours or open/closed status. Fill them in on their `/staff` page, or set `HOURS_OVERRIDE` in `blaze/app.js`.
 - **How many people The Blaze Takeover feeds:** currently a placeholder of 4 (`FEEDS_GUESS` in `blaze/app.js`).
 - **Instagram handle** in the footer: `@blaze.hotchicken`.
@@ -67,6 +72,8 @@ Plain HTML/CSS/JS, no build step. Train-station theme: a food train that pulls i
 `node tests/run-tests.js` (from `station/`) opens the site in a headless browser and checks 66 things: menu data, every branch, search and filters, the ticket and the WhatsApp message, Arabic, phone layout, reduced motion, and that scrolling never jumps. Add `--images` to also check that dish photos load. Failures save a screenshot to `tests/output/`. Run it after every change, and after refreshing menus.
 
 ### Things to confirm with Station before going live
+- Arabic names we added (سطل بحريات مشكّل، موز وحليب نوتيلا، كيك، برغر) and the Khaldeh landmark in Arabic.
+- Same-name dishes are told apart by a tag (Markouk / Pita, Full / Half, sizes) worked out from the description.
 - **WhatsApp numbers:** taken from each branch's ordering page (`wa` in `BRANCHES` in `station/app.js`). The Contact page lists different (landline) numbers, used for the Call button.
 - **Hadath's opening hours:** not in its menu data, so the site says "Call for opening hours".
 - **The about-section numbers** (20+ years, 10 branches, 85k orders) come from their current About page.
@@ -84,6 +91,10 @@ Phone-first ordering (95% of their orders are on phones), styled like their Inst
 - **Dips and Extras** are separate items on their current menu; here they are offered as optional add-ons inside dishes (dips on savoury dishes, extras on burgers/zingers/sandwiches).
 
 ### Things to confirm with Food Bae before going live
+- Orders sent while closed: the site warns and asks "send anyway?". Is that OK?
+- Rice, Baked Potato and Grilled Veggies offered as burger extras.
+- Bae 4 Two: can the two picks be one burger and one sandwich?
+- "High protein since 2019", the Arabic wording and the 27 translated descriptions.
 - **WhatsApp per branch:** both branches use the WhatsApp number on their current ordering page (`BRANCHES` in `foodbae/app.js`).
 - **Opening hours:** their page data says 09:00–17:00 every day.
 - **Bir El Abed dine-in:** Instagram said it was temporarily closed, then reopening; check its current status.
@@ -103,6 +114,9 @@ Lebanese restaurant (manakish, mezze, grills, shawarma, juices, argileh). Pitch:
 - **Language:** phones set to Arabic open in Arabic, others in English; switch at the top.
 
 ### Things to confirm with Khalifeh before going live
+- **Hidden from take-away:** shrimp provençal ($0.13 vs $17.32 dine-in), the staff water and the "صالة" herbal tea.
+- Small costs more than medium (mango juice 3.91 vs 3.35, mango and fruit-cocktail chunks); shawarma has both Regular and Medium; dine-in chicken burger listed twice; kafta 1 kg = 12-skewer platter.
+- Names we couldn't decode: Mango mo, Loroa cup, Mango napolio plate, Chocolate boot cup.
 - **WhatsApp number:** none on their page. `WHATSAPP` in `khalifeh/app.js` is empty, so orders open WhatsApp with the message ready and the customer picks the contact.
 - **Opening hours and the time-of-day grouping** (which sections show in the morning, lunch, afternoon, night).
 - **English dish names** in `data/menu-en.json`.
@@ -118,6 +132,8 @@ Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegaso
 - **Ordering:** WhatsApp to 70 999 321 with both names; checkout mentions cash or Whish Money.
 
 ### Things to confirm with Al Qaysar before going live
+- Prices: meat shawarma meal $11.11 vs markouk meal $8.33, grilled meat 1 kg $44.40, Tea $1.27 ("Tea Box").
+- "Zaghloul" in the charcoal chicken dish, salt in the crab sandwich, and the "Featured" offer label.
 - **WhatsApp:** is 70 999 321 on WhatsApp? (`WHATSAPP` in `qaysar/app.js`)
 - **Whish number:** 70 678 929 is from their Whish post.
 - **English and Arabic names**, the story dishes and words (`STORIES` in `app.js`) and the offer groups (`who`).
@@ -134,6 +150,9 @@ Snack chain with 6 branches (Chiyah, Hay el Sellom, Dora, Saida, Tyre, Batroun);
 - **Ordering:** WhatsApp to the chosen branch, Arabic names with English in brackets, delivery or pickup, address and total.
 
 ### Things to confirm with Tropicana before going live
+- **Their live menu changed after 7 Dec** (new Family Box, Seafood and drinks sections, Chiyah and Tyre reworked, some prices up, e.g. crispy meal 5 pcs 650k → 700k). The demo still uses the 7 Dec menu; a refresh with `tools/update-menu.js` needs the new sections reviewed.
+- Fries Box 400k / Fries Plate 200k at Saida and Batroun (the reverse of the other branches, but that's on their site).
+- Broasted chicken at Dora 1,500,000 (1.15M–1.2M elsewhere); the Sujuk dishes have no description; can Friday deals be ordered on other days?
 - **WhatsApp numbers:** 81 555 783 for Chiyah, Hay el Sellom, Dora, Saida and Batroun; 03 928 823 for Tyre (from their posters; `BRANCHES` in `tools/update-menu.js`).
 - **Deals:** prices and which branches have them are taken from the Instagram posters (`data/deals.json`).
 - **Currency:** prices are LBP only, as on their site.

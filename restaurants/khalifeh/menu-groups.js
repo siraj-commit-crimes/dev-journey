@@ -38,13 +38,13 @@ window.KH_GROUPS = (() => {
     juice: [[["shakes", /بوظة|غلاسي|شيك|بنانا|كيت كات|بووت|لوروا|نابوليو|ميلك|مانغا مو|بالشوكولا|كباية|كوب/]], "fresh"],
     grill: [[["platters", /جاط|1\s*ك|كلغ/], ["sandwiches", /سندويش/]], "plates"],
     shawarma: [[["platters", /جاط|كيلو|كلغ/], ["sandwiches", /سندويش|^س\.?\s/]], "plates"],
-    manakish: [[["extras", /زيادة/], ["meat", /لحم|كفتة|سجق|مرتديلا|مارتديلا|طرابلسية/], ["cheese", /جبنة|حبش/]], "zaatar"],
+    manakish: [[["extras", /زيادة/], ["mnkmeat", /لحم|كفتة|سجق|مرتديلا|مارتديلا|طرابلسية/], ["cheese", /جبنة|حبش/]], "zaatar"],
   };
   const SUBLABEL = {
-    en: { raw: "Raw", sea: "Seafood", chicken: "Chicken", meat: "Meat & burgers", light: "Cheese, eggs & veggie", shakes: "Shakes & ice cream", fresh: "Fresh juices", platters: "Platters & by the kilo", sandwiches: "Sandwiches", plates: "Plates", extras: "Extras", cheese: "Cheese", zaatar: "Za'atar, labneh & veggie" },
-    ar: { raw: "نيّ", sea: "بحريّات", chicken: "دجاج", meat: "لحمة وبرغر", light: "أجبان، بيض وخضرة", shakes: "شيك وبوظة", fresh: "عصير طازة", platters: "جاطات وبالكيلو", sandwiches: "سندويشات", plates: "صحون", extras: "إضافات", cheese: "جبنة", zaatar: "زعتر، لبنة وخضرة" },
+    en: { raw: "Raw", sea: "Seafood", chicken: "Chicken", meat: "Meat & burgers", light: "Cheese, eggs & veggie", shakes: "Shakes & ice cream", fresh: "Fresh juices", platters: "Platters & by the kilo", sandwiches: "Sandwiches", plates: "Plates", extras: "Extras", cheese: "Cheese", zaatar: "Za'atar, labneh & veggie", mnkmeat: "Meat, sujuk & mortadella" },
+    ar: { raw: "نيّ", sea: "بحريّات", chicken: "دجاج", meat: "لحمة وبرغر", light: "أجبان، بيض وخضرة", shakes: "شيك وبوظة", fresh: "عصير طازة", platters: "جاطات وبالكيلو", sandwiches: "سندويشات", plates: "صحون", extras: "إضافات", cheese: "جبنة", zaatar: "زعتر، لبنة وخضرة", mnkmeat: "لحمة، سجق ومرتديلا" },
   };
-  const SUBORDER = { sandwich: ["chicken", "meat", "raw", "sea", "light"], juice: ["fresh", "shakes"], grill: ["sandwiches", "plates", "platters"], shawarma: ["sandwiches", "plates", "platters"], manakish: ["zaatar", "cheese", "meat", "extras"] };
+  const SUBORDER = { sandwich: ["chicken", "meat", "raw", "sea", "light"], juice: ["fresh", "shakes"], grill: ["sandwiches", "plates", "platters"], shawarma: ["sandwiches", "plates", "platters"], manakish: ["zaatar", "cheese", "mnkmeat", "extras"] };
   function subOf(icon, ar) {
     const r = SUB[icon]; if (!r) return null;
     return (r[0].find(([, re]) => re.test(ar)) || [r[1]])[0];

@@ -1,5 +1,5 @@
 /* Station: a train-station theme. Black + brass signage, amber split-flap
-   departure board, cream ticket paper, three metro lines for the branches. */
+   fares, cream ticket paper, three metro lines for the branches. */
 :root {
   --ink: #0f0e0c;
   --ink-2: #191714;
@@ -133,62 +133,12 @@ h2 { font-family: var(--display); font-weight: 900; font-size: clamp(2.6rem, 6.5
 .hero-copy > *:nth-child(4) { animation-delay: 0.38s; }
 @keyframes up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 
-/* Departure board */
-.board {
-  position: relative; padding: 18px 18px 14px; border-radius: 14px; background: #0b0a09;
-  border: 1px solid #2c2822; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8), inset 0 0 0 6px #14120f, inset 0 0 0 7px #2c2822;
-  opacity: 0; animation: boardIn 1s 0.3s var(--ease) forwards;
-}
-@keyframes boardIn { from { opacity: 0; transform: perspective(900px) rotateX(18deg) translateY(30px); } to { opacity: 1; transform: none; } }
-.board::before, .board::after { /* hanging bolts */ content: ""; position: absolute; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9b8a6b, #3a3329); }
-.board::before { inset-inline-start: 10px; }
-.board::after { inset-inline-end: 10px; }
-.board-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 8px 12px; border-bottom: 1px solid #2c2822; }
-.board-title { font-family: var(--mono); color: var(--amber); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.95rem; }
-.board-title i { font-style: normal; font-family: "Cairo", sans-serif; letter-spacing: 0; margin-inline-start: 8px; opacity: 0.8; }
-[dir="rtl"] .board-title { letter-spacing: 0; font-family: var(--body); }
-.board-clock { font-family: var(--mono); font-size: 1.3rem; color: var(--amber); padding: 2px 10px; border-radius: 6px; background: #17140f; box-shadow: inset 0 0 0 1px #2c2822; text-shadow: 0 0 10px rgba(255, 190, 46, 0.5); }
-.board-cols, .board-row { display: grid; grid-template-columns: 62px 1fr 76px 92px; gap: 10px; align-items: center; }
-.board-cols { padding: 10px 8px 6px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 190, 46, 0.55); }
-[dir="rtl"] .board-cols { letter-spacing: 0; font-family: var(--body); font-size: 0.8rem; }
-.board-rows { list-style: none; margin: 0; padding: 0; }
-.board-row {
-  padding: 8px; border-radius: 8px; cursor: pointer; color: var(--amber); font-family: var(--mono); font-size: 0.95rem;
-  text-shadow: 0 0 8px rgba(255, 190, 46, 0.35); transition: background 0.2s;
-}
-.board-row + .board-row { border-top: 1px dashed #2a2620; }
-.board-row:hover, .board-row:focus-visible { background: #17140f; outline: none; }
-[dir="rtl"] .board-row { font-family: var(--body); font-weight: 700; }
-.board-row .dest { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.board-row .status { justify-self: end; font-size: 0.72rem; padding: 3px 7px; border-radius: 4px; background: rgba(255, 190, 46, 0.12); }
-.board-row .status.boarding { color: #0b0a09; background: var(--amber); animation: blink 1.2s steps(2, start) infinite; }
-@keyframes blink { 50% { opacity: 0.55; } }
-.board-foot { margin: 10px 8px 0; font-family: var(--mono); font-size: 0.72rem; color: rgba(255, 190, 46, 0.55); letter-spacing: 0.06em; }
-[dir="rtl"] .board-foot { font-family: var(--body); letter-spacing: 0; font-size: 0.85rem; }
 /* split-flap cells */
 .flap { display: inline-block; min-width: 0.62em; text-align: center; position: relative; }
 .flap.spin { animation: flapTick 0.07s linear; }
 @keyframes flapTick { 50% { transform: scaleY(0.2); filter: brightness(1.6); } }
-.board-row.flip { animation: rowFlip 0.55s var(--ease); }
-@keyframes rowFlip { 0% { transform: perspective(500px) rotateX(0); } 45% { transform: perspective(500px) rotateX(90deg); opacity: 0.3; } 100% { transform: perspective(500px) rotateX(0); } }
 
-/* Train */
-.track { position: absolute; inset-inline: 0; bottom: 26px; height: 74px; pointer-events: none; }
-.rails { position: absolute; inset-inline: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(90deg, #3a342b 0 6px, transparent 6px 26px), linear-gradient(#5a5244, #5a5244) 0 2px / 100% 2px no-repeat, linear-gradient(#5a5244, #5a5244) 0 8px / 100% 2px no-repeat; opacity: 0.85; }
-.train { position: absolute; bottom: 10px; inset-inline-start: 0; display: flex; gap: 6px; align-items: flex-end; animation: chug 16s linear infinite; }
-[dir="rtl"] .train { flex-direction: row-reverse; animation-name: chugRtl; }
-@keyframes chug { from { transform: translateX(-120%); } to { transform: translateX(110vw); } }
-@keyframes chugRtl { from { transform: translateX(120%); } to { transform: translateX(-110vw); } }
-.car { position: relative; display: grid; place-items: center; width: 64px; height: 40px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, #2b261f, #191612); box-shadow: inset 0 0 0 2px var(--brass-dk); font-size: 1.4rem; animation: bob 0.5s ease-in-out infinite alternate; }
-.car::before, .car::after { content: ""; position: absolute; bottom: -6px; width: 12px; height: 12px; border-radius: 50%; background: #0b0a09; box-shadow: inset 0 0 0 2px #6b5d47; }
-.car::before { left: 8px; } .car::after { right: 8px; }
-.car:nth-child(even) { animation-delay: 0.25s; }
-.car.loco { width: 104px; height: 52px; border-radius: 12px 26px 4px 4px; background: linear-gradient(180deg, var(--brass-2), var(--brass) 55%, var(--brass-dk)); color: var(--ink); font-family: "Poppins", sans-serif; font-weight: 900; font-size: 0.9rem; letter-spacing: 0.08em; box-shadow: none; }
-[dir="rtl"] .car.loco { border-radius: 26px 12px 4px 4px; }
-@keyframes bob { to { transform: translateY(-2px); } }
-.smoke { position: absolute; top: -10px; inset-inline-end: 18px; width: 16px; height: 16px; border-radius: 50%; background: rgba(239, 230, 210, 0.35); animation: puff 1.6s ease-out infinite; }
-.smoke.s2 { animation-delay: 0.5s; } .smoke.s3 { animation-delay: 1s; }
-@keyframes puff { from { transform: translate(0, 0) scale(0.4); opacity: 0.9; } to { transform: translate(-30px, -40px) scale(2.4); opacity: 0; } }
+@keyframes blink { 50% { opacity: 0.55; } }
 
 /* ---------- Stations / route map ---------- */
 .stations { padding: 110px 0 90px; position: relative; background:
@@ -461,12 +411,12 @@ dialog[open]::backdrop { animation: fade 0.3s; }
 .punches i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink-2); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6); animation: punchIn 0.4s var(--spring); }
 @keyframes punchIn { from { transform: scale(2.4); opacity: 0; } }
 .ticket-lines { display: grid; }
-.tline { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px dashed rgba(15, 14, 12, 0.2); animation: up 0.4s var(--ease); }
+.tline { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 12px 0; border-bottom: 1px dashed rgba(15, 14, 12, 0.2); animation: up 0.4s var(--ease); }
 .tline h4 { font-size: 1rem; }
 .tline p { grid-column: 1; margin: 0; font-size: 0.82rem; color: #6b5d47; }
 .tline .tprice { font-family: var(--mono); font-weight: 700; text-align: end; }
-.tline .tqty { grid-column: 2; justify-self: end; display: flex; align-items: center; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(15, 14, 12, 0.25); }
-.tline .tqty button { width: 30px; height: 30px; border: 0; background: none; font-weight: 800; color: var(--ink); }
+.tline .tqty { grid-column: 2; grid-row: 2 / span 2; align-self: start; justify-self: end; display: flex; align-items: center; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(15, 14, 12, 0.25); }
+.tline .tqty button { width: 40px; height: 40px; font-size: 1.1rem; border: 0; background: none; font-weight: 800; color: var(--ink); }
 .tline .tqty span { min-width: 18px; text-align: center; font-family: var(--mono); font-weight: 700; }
 .tline.leaving { animation: lineOut 0.3s forwards; }
 @keyframes lineOut { to { opacity: 0; transform: translateX(40px); } }
@@ -501,7 +451,6 @@ dialog[open]::backdrop { animation: fade 0.3s; }
 @media (max-width: 1000px) {
   .topnav { display: none; }
   .hero-inner { grid-template-columns: 1fr; }
-  .board { max-width: 620px; }
   .about-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
@@ -518,10 +467,6 @@ dialog[open]::backdrop { animation: fade 0.3s; }
   .station-chip { max-width: 150px; }
   .station-chip small { display: none; }
   .hero { padding-top: 92px; padding-bottom: 130px; min-height: auto; }
-  .board { padding: 14px 10px 10px; }
-  .board-cols, .board-row { grid-template-columns: 48px 1fr 58px; gap: 8px; }
-  .board-cols span:last-child, .board-row .status { display: none; }
-  .board-row { font-size: 0.85rem; }
   .menu-tools { top: 60px; }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .card-body { padding: 10px 12px 12px; }
@@ -538,7 +483,6 @@ dialog[open]::backdrop { animation: fade 0.3s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal, .card.pop { opacity: 1; transform: none; }
-  .train { display: none; }
 }
 
 /* =====================================================================
@@ -561,7 +505,6 @@ dialog[open]::backdrop { animation: fade 0.3s; }
   content: ""; position: absolute; inset: auto 0 0; height: 360px; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, transparent, rgba(15, 14, 12, 0.85) 70%, var(--ink));
 }
-.board, .track { display: none !important; }
 
 .scene { position: absolute; inset: auto 0 0; height: 330px; overflow: hidden; direction: ltr; }
 .cargo-train { position: absolute; left: 0; bottom: 86px; transform: translateX(-120%); will-change: transform; }
@@ -791,9 +734,9 @@ body { font-family: var(--body); }
 .hero-title { font-size: clamp(2.8rem, 5.2vw, 5rem) !important; line-height: 1.04 !important; }
 h2 { font-size: clamp(2.2rem, 5vw, 3.8rem) !important; line-height: 1.08 !important; }
 .brand-text b, .sign b, .tt-brand b { font-family: var(--display) !important; letter-spacing: 0.04em !important; font-weight: 800 !important; }
-.brand-text small, .sign span, .tt-brand span, .tt-kind i, .card-body .alt, .cat-head .alt, .board-title i { font-family: "Cairo", sans-serif !important; }
+.brand-text small, .sign span, .tt-brand span, .tt-kind i, .card-body .alt, .cat-head .alt { font-family: "Cairo", sans-serif !important; }
 [dir="rtl"] .card-body .alt, [dir="rtl"] .cat-head .alt { font-family: "Poppins", sans-serif !important; }
-.since, .eyebrow, .tt-card small, .line-name, .stop small, .tt-card i, .wtag i, .tt-kind, .route-line small, .platform b, .express-badge, .out-tag, .board-clock { font-family: var(--body) !important; letter-spacing: 0.04em !important; }
+.since, .eyebrow, .tt-card small, .line-name, .stop small, .tt-card i, .wtag i, .tt-kind, .route-line small, .platform b, .express-badge, .out-tag { font-family: var(--body) !important; letter-spacing: 0.04em !important; }
 .eyebrow { font-weight: 700 !important; }
 /* prices keep a little "ticket board" flavour via tabular digits, not a typewriter font */
 .fare, .fare .flap, .tline .tprice, .ticket-foot .total-line strong, .stepper output, .tb-count, .ticket-bar strong, .stat b { font-family: var(--body) !important; font-variant-numeric: tabular-nums; }
@@ -882,3 +825,156 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.8rem) !important; line-height: 1.08 !import
   .sheet-foot .stepper button { width: 38px; }
   .sheet-foot .btn { padding: 0 12px; font-size: 0.9rem; }
 }
+
+
+/* =====================================================================
+   QA fixes (Dec 2026)
+   ===================================================================== */
+/* Background doesn't scroll behind an open sheet / ticket */
+html.locked { overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.nowrap { white-space: nowrap; }
+
+/* Clear keyboard focus on the dark background (dark ring on the cream ticket) */
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.ticket :focus-visible, .ticket-bar:focus-visible { outline-color: var(--ink); }
+.search input:focus-visible { outline: none; }
+.search:focus-within { box-shadow: inset 0 0 0 2px var(--brass), 0 0 0 3px rgba(255, 190, 46, 0.45); }
+
+/* Same-name dishes: what sets them apart (Markouk / Pita, Full / Half, Medium / Large) */
+.vtag { display: inline-block; vertical-align: 0.12em; padding: 1px 7px; border-radius: 5px; background: rgba(200, 164, 93, 0.18); color: var(--brass-2); font-size: 0.72em; font-weight: 700; line-height: 1.5; letter-spacing: 0.01em; text-transform: none; white-space: nowrap; }
+.sheet-body h3 .vtag { font-size: 0.5em; vertical-align: 0.3em; }
+.tline .vtag { background: rgba(15, 14, 12, 0.1); color: var(--ink); }
+.tt-card .vtag { font-size: 0.62em; }
+.xcar span.vtag { display: inline-block; padding: 1px 7px; font-size: 0.7em; }
+
+/* English-only descriptions in Arabic mode: kept left-to-right, quieter, never mixed into the Arabic */
+.card-body p.foreign, .sheet-desc.foreign { font-family: "Poppins", sans-serif; font-size: 0.8rem; opacity: 0.85; unicode-bidi: isolate; }
+[dir="rtl"] .card-body p.foreign, [dir="rtl"] .sheet-desc.foreign { text-align: right; }
+.cat-note { display: block; margin-top: 4px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+
+/* Station chip: 44px tall, Arabic text not clipped */
+.station-chip { min-height: 44px; }
+[dir="rtl"] .station-chip > span:last-child { line-height: 1.4; }
+
+/* Route map stops: 44px hit area (the dot stays the same size) */
+.stop { width: 44px; height: 44px; align-content: center; }
+.stop-name { top: 43px; }
+.stop:nth-child(even) .stop-name { bottom: 43px; }
+.stop small { top: 65px; }
+.stop:nth-child(even) small { bottom: 65px; }
+.stop:focus-visible { outline-offset: 0; border-radius: 50%; }
+
+/* Arrival card: phone numbers are links, aligned with the rest of the card */
+.arrival-info .phones { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.arrival-info .phones a { color: var(--cream); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(200, 164, 93, 0.45); padding: 8px 0; unicode-bidi: isolate; }
+@media (hover: hover) { .arrival-info .phones a:hover { color: var(--brass-2); } }
+@media (max-width: 760px) { .arrival-info .phones { justify-content: center; } }
+
+/* Today's special dots: 40px hit area, same small pills */
+.tt-dots { gap: 0; }
+.tt-dots button { position: relative; width: 40px; height: 40px; background: none !important; }
+.tt-dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; transform: translate(-50%, -50%); border-radius: 9px; background: rgba(239, 230, 210, 0.3); transition: width 0.35s var(--ease), background 0.3s; }
+.tt-dots button.on { width: 40px; }
+.tt-dots button.on::before { width: 26px; background: var(--brass); }
+
+/* + Ticket button and footer links: ≥ 40px */
+.add { height: 42px; }
+.socials a { display: inline-block; padding: 10px 4px; border-bottom: 0; text-decoration: underline; text-decoration-color: rgba(200, 164, 93, 0.5); text-underline-offset: 5px; }
+
+/* Desktop fares: one amber board strip that reads "$13", not boxed letters with gaps */
+.fare { gap: 0; padding: 3px 8px; border-radius: 6px; background: #0b0a09; color: var(--amber); position: relative; overflow: hidden; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06); }
+.fare::after { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.7); }
+.fare .flap { padding: 0; min-width: 0; background: none; box-shadow: none; color: inherit; }
+.fare .flap::after { display: none; }
+.fare .flap:not(.sym) { min-width: 0.62em; }
+@media (max-width: 600px) { .fare { padding: 0; background: none; box-shadow: none; } .fare::after { display: none; } }
+
+/* Ticket lines: "2 × $9" always, then size / extras / note */
+.tline .tunit { grid-column: 1; }
+.tline .textra { grid-column: 1; margin: 0; font-size: 0.82rem; color: #6b5d47; }
+
+/* Delivery / pickup and the required fields */
+.mode { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 14px 0 4px; padding: 4px; border: 0; border-radius: 999px; background: rgba(15, 14, 12, 0.08); }
+.mode label { position: relative; display: grid; }
+.mode input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.mode span { display: grid; place-items: center; min-height: 42px; padding: 0 10px; border-radius: 999px; font-weight: 800; font-size: 0.92rem; text-align: center; line-height: 1.2; color: #4b4133; transition: background 0.2s, color 0.2s; }
+.mode input:checked + span { background: var(--ink); color: var(--paper); }
+.mode input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.ticket .field input[aria-invalid] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+.ticket .err { margin: -6px 0 10px; color: #a3261e; font-size: 0.85rem; font-weight: 700; }
+.ticket .err[hidden] { display: none; }
+.ticket .field input { min-height: 46px; }
+
+/* Send button: the WhatsApp icon never shrinks away, long Arabic labels wrap */
+.btn-wa { white-space: normal; text-align: center; line-height: 1.25; padding-block: 10px; }
+.btn-wa svg { flex: none; }
+
+/* Menu that couldn't load / station without an online menu */
+.menu-error { display: grid; justify-items: center; gap: 16px; padding: 46px 20px 20px; text-align: center; }
+.menu-error p { margin: 0; max-width: 42ch; color: var(--cream); font-size: 1.05rem; }
+.menu-gate.nomenu .gate-lead { color: var(--cream); font-size: 1.15rem; font-weight: 700; max-width: 40ch; }
+.menu-gate.nomenu .btn-brass { white-space: normal; text-align: center; }
+
+/* Hero train with nothing to show: covered plates, still a proper train */
+.wagon.idle { display: block; text-decoration: none; cursor: default; }
+.wagon.idle .plate { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #2e2a23, #171512); }
+.wagon.idle .cloche img { width: 74px; height: 74px; border-radius: 50%; opacity: 0.75; }
+.wagon.idle .wtag { justify-content: center; text-align: center; display: flex !important; }
+
+/* Hero plates: long names get two smaller lines instead of "…" */
+.wtag b.long { font-size: 0.8rem; }
+@media (max-width: 600px) { .wtag b.long { font-size: calc(10px / var(--z)) !important; line-height: 1.05 !important; -webkit-line-clamp: 3; } }
+
+/* Phones: search takes the whole row, quick filters get their own visible row */
+.quick-row { max-width: 1200px; margin: 12px auto 0; padding: 0 20px; }
+.quick-row[hidden] { display: none; }
+@media (max-width: 600px) {
+  .tools-row { overflow: visible; }
+  .search { flex: 1 1 auto; min-width: 0; }
+  .quick-row { padding: 0; }
+  .quick-row .quick { overflow-x: auto; padding: 2px 20px; scroll-padding-inline: 20px;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent); }
+  .quick-row .qchip { min-height: 40px; }
+}
+
+/* Small phones (320px): footer sign, stats */
+@media (max-width: 380px) {
+  .sign { gap: 12px; padding: 12px 16px; max-width: 100%; }
+  .sign img { width: 60px; height: 60px; }
+  .sign b { font-size: 1.9rem; letter-spacing: 0.08em !important; }
+  .sign span { font-size: 0.8rem; }
+  .about { padding-inline: 16px; }
+  .stats { gap: 8px; }
+  .stat { padding: 10px 8px; min-width: 0; }
+  .stat b { font-size: 1.6rem; }
+  .stat span { font-size: 0.78rem; display: block; line-height: 1.3; }
+  .socials { gap: 10px; }
+}
+
+/* Short / landscape screens: sheets fit, the photo shrinks, Add stays reachable */
+.sheet-inner { max-height: min(92dvh, 900px); }
+@media (max-height: 500px) {
+  .sheet { margin: auto; }
+  .sheet-inner { max-height: 100dvh; border-radius: 16px; }
+  .sheet-media { max-height: 32dvh; }
+  .sheet-body h3 { font-size: 1.5rem; }
+}
+
+/* Hover effects only where there is a real pointer (no stuck states after a tap) */
+@media (hover: none) {
+  .card:hover, .card.pop.in:hover { transform: none; box-shadow: inset 0 0 0 1px rgba(200, 164, 93, 0.16); }
+  .card:hover .card-media img { transform: none; }
+  .add:hover { transform: none; background: var(--paper); }
+  .add.done:hover { background: var(--wa); }
+  .btn-brass:hover, .xcar:hover, .tt-ring:hover, .lang-btn:hover, .pick:hover, .x:hover, .brand:hover img { transform: none; }
+  .ticket-btn:hover { transform: rotate(-6deg); }
+  .stop:hover .stop-dot { transform: scale(1) !important; }
+}
+@media (max-width: 600px) { .add { width: 42px; height: 42px !important; } }
+@media (max-width: 600px) { .chassis { height: calc(37px / var(--z)); } .plate { bottom: calc(49px / var(--z)); } }
+.express-badge { white-space: nowrap; }
+/* room for "Menu coming soon" under the first/last stop of a line */
+@media (max-width: 760px) { .line-track { padding-inline: 46px; gap: 16px; justify-content: space-between; } .line-track::before { inset-inline: 46px; } }
+.stop { flex: none; }
+[dir="rtl"] .station-chip strong { line-height: 1.6; }

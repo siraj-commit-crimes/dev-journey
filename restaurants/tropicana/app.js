@@ -7,36 +7,45 @@
 
   const SEC_ICON = { apps: "🍟", salads: "🥗", sandwiches: "🥪", frenji: "🥖", arabic: "🌯", arayes: "🫓", burgers: "🍔", broasted: "🍗", grilled: "🐔", drinks: "🥤", desserts: "🍮" };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MAX = 30; // same cap on cards, the dish window, the nudge and the cart
 
+  // Arabic counts: صنف / صنفين / 3 أصناف / 11 صنف
+  const arN = (n) => (n === 1 ? "صنف واحد" : n === 2 ? "صنفين" : n <= 10 ? `${n} أصناف` : `${n} صنف`);
   const T = {
     en: {
-      h1a: "The tastiest", h1b: "khabsa", sub: "Burgers, crispy, taouk and arayes, extra messy. Six branches, one tap to order.",
-      today: "Today's khabsa", seeMenu: "See the menu", seeDeals: "Deals 🔥", stats: ["branches", "dishes", "deals"], roadA: "Tastiest khabsa", roadB: "at the light",
+      h1a: "The tastiest", h1b: "khabsa", gloss: "khabsa (n.): a glorious, saucy mess", sub: "Burgers, crispy, taouk and arayes, extra messy. Six branches, one tap to order.",
+      today: "Today's khabsa", seeMenu: "See the menu", seeDeals: "Deals 🔥", stats: ["branches", "dishes", "deals"], roadA: "Order by", roadB: "the lights",
       step1: "Pick your branch", chip: "Branch", step2: "Fill your order", step3: "Go", step1Need: "Prices and menu change by branch", step2Need: "Tap + on anything", step3Need: "Send it on WhatsApp", step3Ready: (n, p) => `${n} item${n === 1 ? "" : "s"} · ${p}, tap to send`,
       items: (n) => `${n} item${n === 1 ? "" : "s"}`, dealsTitle: "Friday khabsa & deals", menuTitle: "The menu", menuFor: (b) => `Prices for ${b}`, menuPick: "Pick a branch to see its prices",
-      searchPh: "Search burger, crispy, taouk…", noMatch: "Nothing found. Try “zinger” or “taouk”.", from: "from",
-      comboHint: "Make it a combo: + fries & coleslaw (+ Pepsi)", makeCombo: "Make it a combo?", noCombo: "Just the sandwich", combo: "Combo",
+      searchPh: "Search burger, crispy, taouk…", searchLbl: "Search the menu", noMatch: "Nothing found. Try “zinger” or “taouk”.", from: "from",
+      comboHint: "Make it a combo: + fries & salad (+ Pepsi)", makeCombo: "Make it a combo?", noCombo: "Just the sandwich", combo: "Combo",
       findTitle: "Our branches", foot: "Tropicana · Flavorful moments · Prices in LBP, per branch",
       pickBranch: "Which Tropicana?", branchNote: "Each branch has its own menu and prices.", choose: "Choose", dishes: (n) => `${n} dishes`,
-      add: "Add", added: (n) => `${n} added`, yourOrder: "Your order", goOrder: "Send my order", emptyCart: "Your tray is empty. Go make a khabsa.",
-      delivery: "Delivery", pickup: "Pick up", name: "Your name", addressLbl: "Address", addressPh: "Area, street, building, floor", note: "Note", notePh: "No pickles, extra garlic…",
+      add: "Add", added: (n) => `${n} added`, yourOrder: "Your order", goOrder: "Send my order", emptyCart: "Your tray is empty. Go make a khabsa.", emptyGo: "See the menu",
+      delivery: "Delivery", pickup: "Pickup", name: "Your name", addressLbl: "Address", addressPh: "Area, street, building, floor", note: "Note", notePh: "No pickles, extra garlic…",
       total: "Total", sendWa: "Send order on WhatsApp", needName: "Add your name", needAddr: "Add your address for delivery",
       notHere: (b) => `Not on the ${b} menu`, removed: (n) => `${n} item${n === 1 ? "" : "s"} not available at this branch, removed`, branchSet: (b) => `📍 ${b}`, orderFrom: (b) => `Ordering from Tropicana ${b}`,
-      wa: { hi: "Hello Tropicana! New order:", branch: "Branch", type: "Order type", del: "Delivery", pick: "Pick up", name: "Name", addr: "Address", note: "Note", total: "Total", combo: "Combo" },
+      friOnly: "Fridays only", friToday: "Today! Fridays only", friHeads: "Heads up: this one is a Friday deal", friLine: "Friday deal",
+      errTitle: "The menu didn't load", errBody: "Check your connection and try again.", retry: "Try again", loading: "Loading the menu…",
+      close: "Close", prev: "Previous", next: "Next", lang: "عربي", bag: "Your order",
+      wa: { hi: "Hello Tropicana! New order:", branch: "Branch", type: "Order type", del: "Delivery", pick: "Pickup", name: "Name", addr: "Address", note: "Note", total: "Total", combo: "Combo" },
     },
     ar: {
-      h1a: "أطيب", h1b: "خبصة", sub: "برغر، كرسبي، طاووق وعرايس، بخبصة زيادة. ست فروع، وكبسة وحدة للطلب.",
+      h1a: "أطيب", h1b: "خبصة", gloss: "", sub: "برغر، كرسبي، طاووق وعرايس، بخبصة زيادة. ست فروع، وكبسة وحدة للطلب.",
       today: "خبصة اليوم", seeMenu: "شوف المنيو", seeDeals: "العروض 🔥", stats: ["فروع", "صنف", "عروض"], roadA: "أطيب خبصة", roadB: "عالإشارة",
-      step1: "اختار الفرع", chip: "اختار الفرع", step2: "عبّي طلبك", step3: "انطلق", step1Need: "المنيو والأسعار بتختلف حسب الفرع", step2Need: "كبسة + على يلّي بيعجبك", step3Need: "ابعتو عالواتساب", step3Ready: (n, p) => `${n} صنف · ${p}، كبسة وبتبعت`,
-      items: (n) => `${n} صنف`, dealsTitle: "خبصة الجمعة والعروض", menuTitle: "المنيو", menuFor: (b) => `أسعار فرع ${b}`, menuPick: "اختار الفرع لتشوف أسعارو",
-      searchPh: "ابحث: برغر، كرسبي، طاووق…", noMatch: "ما لقينا شي. جرّب «زنجر» أو «طاووق».", from: "من",
+      step1: "اختار الفرع", chip: "اختار الفرع", step2: "عبّي طلبك", step3: "انطلق", step1Need: "المنيو والأسعار بتختلف حسب الفرع", step2Need: "كبسة + على يلّي بيعجبك", step3Need: "ابعتو عالواتساب", step3Ready: (n, p) => `${arN(n)} · ${p}، كبسة وبتبعت`,
+      items: arN, dealsTitle: "خبصة الجمعة والعروض", menuTitle: "المنيو", menuFor: (b) => `أسعار فرع ${b}`, menuPick: "اختار الفرع لتشوف أسعارو",
+      searchPh: "ابحث: برغر، كرسبي، طاووق…", searchLbl: "ابحث بالمنيو", noMatch: "ما لقينا شي. جرّب «زنجر» أو «طاووق».", from: "من",
       comboHint: "اعملها كومبو: + بطاطا وسلطة (+ بيبسي)", makeCombo: "بتعملها كومبو؟", noCombo: "بس السندويش", combo: "كومبو",
       findTitle: "فروعنا", foot: "تروبيكانا · أطيب خبصة · الأسعار بالليرة وحسب الفرع",
-      pickBranch: "أي تروبيكانا؟", branchNote: "كل فرع إلو منيو وأسعار.", choose: "اختار", dishes: (n) => `${n} صنف`,
-      add: "زيد", added: (n) => `انزاد ${n}`, yourOrder: "طلبك", goOrder: "ابعت طلبي", emptyCart: "الصينية فاضية. روح اعمل خبصة.",
+      pickBranch: "أي تروبيكانا؟", branchNote: "كل فرع إلو منيو وأسعار.", choose: "اختار", dishes: arN,
+      add: "زيد", added: (n) => `انزاد ${n}`, yourOrder: "طلبك", goOrder: "ابعت طلبي", emptyCart: "الصينية فاضية. روح اعمل خبصة.", emptyGo: "شوف المنيو",
       delivery: "توصيل", pickup: "استلام", name: "اسمك", addressLbl: "العنوان", addressPh: "المنطقة، الشارع، البناية، الطابق", note: "ملاحظة", notePh: "بلا كبيس، توم زيادة…",
       total: "المجموع", sendWa: "ابعت الطلب عالواتساب", needName: "زيد اسمك", needAddr: "زيد عنوانك للتوصيل",
-      notHere: (b) => `مش موجود بمنيو ${b}`, removed: (n) => `انشال ${n} صنف مش موجود بهالفرع`, branchSet: (b) => `📍 ${b}`, orderFrom: (b) => `الطلب من تروبيكانا ${b}`,
+      notHere: (b) => `مش موجود بمنيو ${b}`, removed: (n) => `انشال ${arN(n)} مش موجود${n > 1 ? "ين" : ""} بهالفرع`, branchSet: (b) => `📍 ${b}`, orderFrom: (b) => `الطلب من تروبيكانا ${b}`,
+      friOnly: "الجمعة بس", friToday: "اليوم! الجمعة بس", friHeads: "انتبه: هيدا عرض الجمعة", friLine: "عرض الجمعة",
+      errTitle: "ما تحمّل المنيو", errBody: "شيك عالإنترنت وجرّب مرة تانية.", retry: "جرّب مرة تانية", loading: "عم يتحمّل المنيو…",
+      close: "سكّر", prev: "السابق", next: "التالي", lang: "English", bag: "طلبك",
       wa: { hi: "مرحبا تروبيكانا! طلب جديد:", branch: "الفرع", type: "نوع الطلب", del: "توصيل", pick: "استلام", name: "الاسم", addr: "العنوان", note: "ملاحظة", total: "المجموع", combo: "كومبو" },
     },
   };
@@ -44,8 +53,8 @@
   // ---------- State ----------
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
-  const autoLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "ar";
-  const S = { lang: load("tp.lang", autoLang), branch: load("tp.branch", null), cart: load("tp.cart", []), mode: load("tp.mode", "delivery"), q: "", data: null, deals: [], byId: new Map(), pending: null };
+  // Opens in Arabic, like their own menu; English only when the visitor chose it.
+  const S = { lang: load("tp.lang", "ar") === "en" ? "en" : "ar", branch: load("tp.branch", null), cart: load("tp.cart", []), mode: load("tp.mode", "delivery"), q: "", data: null, deals: [], byId: new Map(), pending: null, failed: false };
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -61,43 +70,79 @@
   const priceHtml = (x) => { const p = priceOf(x); return p ? `<span class="price">${lbp(p)}</span>` : `<span class="price"><small>${esc(t("from"))}</small> ${lbp(fromPrice(x))}</span>`; };
   const secOf = (x) => S.data.sections.find((s) => s.id === x.sec);
   const combosFor = (x) => (x.sec && S.data.combos[x.sec] ? S.data.combos[x.sec].filter((c) => !S.branch || c.prices[S.branch]) : []);
-  function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
+  const isFriday = () => { try { return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Beirut", weekday: "short" }).format(new Date()) === "Fri"; } catch { return new Date().getDay() === 5; } };
+  const topDialog = () => $$("dialog[open]").filter((d) => !d.classList.contains("closing")).pop();
+  // Toasts sit above whatever is showing: inside an open sheet (top layer), else above the combo bar / order bar.
+  function toast(m) {
+    const el = $("#toast"), dlg = topDialog(), host = dlg || document.body;
+    if (el.parentNode !== host) host.appendChild(el);
+    el.classList.toggle("in-dlg", !!dlg);
+    if (!dlg) {
+      // from the layout (not the bounding box), so a bar that is still sliding in counts at its final place
+      const n = $("#nudge"), ob = $("#orderBar"), over = (x) => parseFloat(getComputedStyle(x).bottom) + x.offsetHeight;
+      el.style.bottom = `${Math.max(16, (!n.hidden ? over(n) : !ob.hidden ? over(ob) : 6) + 10)}px`;
+    } else el.style.bottom = "";
+    el.textContent = m; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
   const vibrate = (ms) => { try { navigator.vibrate?.(ms); } catch { /* not supported */ } };
 
   // ---------- Data ----------
   async function boot() {
-    const [data, deals] = await Promise.all([fetch("data/menu.json").then((r) => r.json()), fetch("data/deals.json").then((r) => r.json()).catch(() => ({ deals: [] }))]);
+    S.failed = false; renderLoading();
+    const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+    const [data, deals] = await Promise.all([get("data/menu.json"), get("data/deals.json").catch(() => ({ deals: [] }))]);
     S.data = data;
     for (const d of data.dishes) S.byId.set(d.id, d);
+    // Same name twice on the menu (فتايل in Frenji and Arayes…): the order message adds the section.
+    const seen = new Map();
+    for (const d of data.dishes) for (const k of [d.ar, d.en]) if (k) seen.set(k, (seen.get(k) || 0) + 1);
+    for (const d of data.dishes) d.twin = seen.get(d.ar) > 1 || seen.get(d.en) > 1;
     // Deals become orderable items too ("deal:" ids), with their photo from a menu dish.
-    S.deals = deals.deals.map((d) => { const pic = S.byId.get(d.img); const prices = {}; for (const b of data.branches) if (!d.branches.length || d.branches.includes(b.key)) prices[b.key] = d.price; return { ...d, id: "deal:" + d.id, deal: true, img: pic ? pic.img : "", prices, sec: null }; });
+    S.deals = deals.deals.map((d) => { const pic = S.byId.get(d.img); const prices = {}; for (const b of data.branches) if (!d.branches.length || d.branches.includes(b.key)) prices[b.key] = d.price; return { ...d, id: "deal:" + d.id, deal: true, img: pic ? pic.img : "", img_l: pic ? pic.img_l || pic.img : "", prices, sec: null }; });
     for (const d of S.deals) S.byId.set(d.id, d);
     if (S.branch && !branch()) S.branch = null;
     S.cart = S.cart.filter((l) => S.byId.has(l.id));
     applyLang();
     startPlate();
   }
-  function applyLang() {
+  // While the menu loads: the hero text is already there, the pile shows empty plates.
+  function renderLoading() {
+    if (S.data) return;
+    $("#menuBody").innerHTML = `<p class="empty">${esc(t("loading"))}</p>`;
+    $("#pile").hidden = false;
+    if (!$("#pile").children.length) $("#pile").innerHTML = PILE.map(() => `<span class="it sk" aria-hidden="true"><i></i></span>`).join("");
+  }
+  function renderError() {
+    const box = (cls) => `<div class="load-err ${cls}" role="alert"><b>${esc(t("errTitle"))}</b><span>${esc(t("errBody"))}</span><button type="button" class="btn btn-red" data-retry>${esc(t("retry"))}</button></div>`;
+    $("#menuBody").innerHTML = box(""); $("#heroPick").innerHTML = box("small"); $("#pile").hidden = true;
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) boot().catch(failed); });
+  function failed(e) { console.warn(e); S.failed = true; renderError(); }
+  // Static labels: filled straight away, before (and independent of) the menu data.
+  function applyStatic() {
     const html = document.documentElement;
     html.lang = S.lang; html.dir = S.lang === "ar" ? "rtl" : "ltr";
-    $("#langBtn").textContent = S.lang === "ar" ? "EN" : "ع";
+    $("#langBtn").textContent = S.lang === "ar" ? "EN" : "ع"; $("#langBtn").setAttribute("aria-label", t("lang")); $("#langBtn").lang = S.lang === "ar" ? "en" : "ar"; $("#bagBtn").setAttribute("aria-label", t("bag"));
     $$("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
-    renderAll();
+    $$("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
+    renderBranchChip(); renderLight(); updArrows();
   }
-  function renderAll() { renderBranchChip(); renderPlate(true); renderLight(); renderDeals(); renderMenu(); renderBranches(); renderCart(); }
+  function applyLang() { applyStatic(); if (S.data) renderAll(); else if (S.failed) renderError(); else renderLoading(); }
+  function renderAll() { renderBranchChip(); renderPlate(true); renderLight(); renderDeals(); renderMenu(); renderBranches(); renderCart(); updArrows(); }
   $("#langBtn").addEventListener("click", () => { S.lang = S.lang === "ar" ? "en" : "ar"; save("tp.lang", S.lang); applyLang(); });
 
   // ---------- Branch ----------
   function renderBranchChip() {
     const b = branch();
-    $("#branchName").textContent = b ? name(b) : t("chip");
-    $("#branchBtn").classList.toggle("need", !b);
+    $("#branchName").textContent = b ? name(b) : S.branch && !S.data ? "…" : t("chip");
+    $("#branchBtn").classList.toggle("need", !b && !(S.branch && !S.data));
   }
   function openBranches() {
+    if (!S.data) return;
     $("#branchPick").innerHTML = S.data.branches.map((b) => `<button type="button" class="bp ${b.key === S.branch ? "on" : ""}" data-branch="${b.key}">
       <i aria-hidden="true">📍</i><div><b>${esc(name(b))}</b><small>${esc(S.lang === "ar" ? b.addr_ar : b.addr_en)}</small></div><span class="n">${esc(t("dishes", S.data.dishes.filter((d) => d.prices[b.key]).length))}</span></button>`).join("");
-    $("#branchSheet").showModal();
+    openDlg($("#branchSheet"));
   }
   function setBranch(key) {
     S.branch = key; save("tp.branch", key); vibrate(10);
@@ -106,10 +151,10 @@
     save("tp.cart", S.cart);
     if (S.cart.length < before) toast(t("removed", before - S.cart.length)); else toast(t("branchSet", name(branch())));
     renderAll();
-    if (S.pending) { const p = S.pending; S.pending = null; setTimeout(() => add(p.id, p.n, p.combo, null), 250); }
+    if (S.pending) { const p = S.pending; S.pending = null; setTimeout(() => add(p.id, p.n, p.combo, null, p.fromSheet), 250); }
   }
   $("#branchBtn").addEventListener("click", openBranches);
-  $("#branchPick").addEventListener("click", (e) => { const b = e.target.closest("[data-branch]"); if (!b) return; closeDlg($("#branchSheet")); setBranch(b.dataset.branch); });
+  $("#branchPick").addEventListener("click", (e) => { const b = e.target.closest("[data-branch]"); if (!b || $("#branchSheet").classList.contains("closing")) return; closeDlg($("#branchSheet")); setBranch(b.dataset.branch); });
 
   // ---------- Hero plate: deals and favourites take turns ----------
   let plateIdx = 0, plateTimer = null;
@@ -119,8 +164,8 @@
   function renderPlate(rebuild) {
     if (!S.data) return;
     if (rebuild) {
-      const list = PILE.map((id) => S.byId.get(id)).filter((x) => x && x.img && (!S.branch || x.prices[S.branch]));
-      $("#pile").innerHTML = list.map((x, n) => `<button type="button" class="it" data-open="${esc(x.id)}" style="animation-delay:${(n * 0.5).toFixed(1)}s"><i><img src="${esc(x.img)}" alt="" loading="eager" /></i><span class="nm">${esc(name(x))}</span><em>${(priceOf(x) || fromPrice(x)).toLocaleString("en")}</em></button>`).join("");
+      const list = PILE.map((id) => S.byId.get(id)).filter((x) => x && x.img && (!S.branch || x.prices[S.branch])); $("#pile").hidden = false;
+      $("#pile").innerHTML = list.map((x, n) => `<button type="button" class="it" data-open="${esc(x.id)}" style="animation-delay:${(n * 0.5).toFixed(1)}s"><i><img src="${esc(x.img)}" alt="" loading="eager" decoding="async" /></i><span class="nm">${esc(name(x))}</span><em>${priceOf(x) ? "" : `<small>${esc(t("from"))}</small> `}${(priceOf(x) || fromPrice(x)).toLocaleString("en")}</em></button>`).join("");
       const st = t("stats"), nums = [S.data.branches.length, S.branch ? S.data.dishes.filter((d) => d.prices[S.branch]).length : S.data.dishes.length, S.deals.length];
       $("#stats").innerHTML = nums.map((n, i) => `<div><b>${n}</b>${esc(st[i])}</div>`).join("");
     }
@@ -130,12 +175,12 @@
     pick.innerHTML = `<b>${esc(name(x))}</b>${priceHtml(x)}${addBtn(x, countIn(x.id))}`;
     pick.classList.remove("pop"); void pick.offsetWidth; pick.classList.add("pop");
   }
-  function startPlate() { if (reduce) return; clearInterval(plateTimer); plateTimer = setInterval(() => { if (document.hidden) return; plateIdx++; renderPlate(false); }, 4500); }
+  function startPlate() { if (reduce) return; clearInterval(plateTimer); plateTimer = setInterval(() => { if (document.hidden || topDialog()) return; plateIdx++; renderPlate(false); }, 4500); }
 
   // ---------- Traffic light ----------
   function renderLight() {
-    const b = branch(), n = S.cart.reduce((s, l) => s + l.qty, 0);
-    const at = !b ? "red" : !n ? "or" : "gr";
+    const b = branch(), n = S.data ? S.cart.reduce((s, l) => s + l.qty, 0) : 0;
+    const at = !b ? (S.branch && !S.data ? "or" : "red") : !n ? "or" : "gr";
     $(".road").dataset.at = at;
     $("#stepBranch").classList.toggle("done", !!b);
     $("#stepOrder").classList.toggle("done", n > 0);
@@ -143,30 +188,32 @@
     $("#step2Sub").textContent = n ? `${t("items", n)} · ${lbp(total())}` : t("step2Need");
     $("#step3Sub").textContent = n ? t("step3Ready", n, lbp(total())) : t("step3Need");
   }
+  const toMenu = () => $("#menu").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   $("#stepBranch").addEventListener("click", openBranches);
-  $("#stepOrder").addEventListener("click", () => { if (!S.branch) return openBranches(); $("#menu").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
-  $("#stepGo").addEventListener("click", () => { if (!S.branch) return openBranches(); if (!S.cart.length) return $("#menu").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); openCart(); });
+  $("#stepOrder").addEventListener("click", () => { if (!S.branch) return openBranches(); toMenu(); });
+  $("#stepGo").addEventListener("click", () => { if (!S.branch) return openBranches(); if (!S.cart.length) return toMenu(); openCart(); });
 
   // ---------- Deals ----------
   function renderDeals() {
-    const list = S.deals.filter((d) => !S.branch || d.prices[S.branch]);
+    const list = S.deals.filter((d) => !S.branch || d.prices[S.branch]), fri = isFriday();
     $("#deals").hidden = !list.length;
-    $("#dealTrack").innerHTML = list.map((d, k) => `<article class="deal" data-open="${esc(d.id)}" style="animation-delay:${k * 60}ms">
-      <span class="k">${esc(S.lang === "ar" ? d.kicker_ar : d.kicker_en)}</span><h3>${esc(name(d))}</h3>
-      <div class="ph"><img src="${esc(d.img)}" alt="" loading="lazy" /><span class="tag">${esc(S.lang === "ar" ? d.tag_ar : d.tag_en)}</span></div>
+    $("#dealTrack").innerHTML = list.map((d, k) => `<article class="deal ${d.friday && !fri ? "later" : ""}" data-open="${esc(d.id)}" style="animation-delay:${k * 60}ms">
+      <span class="k">${esc(S.lang === "ar" ? d.kicker_ar : d.kicker_en)}</span><h3><button type="button" class="lnk" data-open="${esc(d.id)}">${esc(name(d))}</button></h3>
+      <div class="ph"><i>${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy" decoding="async" />` : ""}</i><span class="tag">${esc(S.lang === "ar" ? d.tag_ar : d.tag_en)}</span>${d.friday ? `<span class="fri">📅 ${esc(t(fri ? "friToday" : "friOnly"))}</span>` : ""}</div>
       <p class="d">${esc(desc(d))}</p>
       <div class="f"><span class="tag-p">${lbp(d.price)}</span>${addBtn(d, countIn(d.id))}</div></article>`).join("");
+    updArrows();
   }
 
   // ---------- Menu ----------
   const countIn = (id) => S.cart.filter((l) => l.id === id).reduce((s, l) => s + l.qty, 0);
   // One tap adds; after that it turns into − n + right on the card.
-  const addBtn = (x, n) => `<span class="ctl ${n ? "on" : ""}" data-ctl="${esc(x.id)}">${n ? `<button type="button" class="dec" data-dec="${esc(x.id)}" aria-label="−">−</button><b>${n}</b>` : ""}<button type="button" class="add" data-add="${esc(x.id)}" aria-label="${esc(t("add"))} ${esc(name(x))}">+</button></span>`;
+  const addBtn = (x, n) => `<span class="ctl ${n ? "on" : ""}" data-ctl="${esc(x.id)}">${n ? `<button type="button" class="dec" data-dec="${esc(x.id)}" aria-label="− ${esc(name(x))}">−</button><b>${n}</b>` : ""}<button type="button" class="add" data-add="${esc(x.id)}" aria-label="${esc(t("add"))} ${esc(name(x))}">+</button></span>`;
   function dishHtml(x, k) {
     const n = countIn(x.id);
     return `<article class="dish ${n ? "in-cart" : ""}" data-open="${esc(x.id)}" style="animation-delay:${Math.min(k, 8) * 30}ms">
-      <div class="ph ${x.img ? "" : `none c${k % 3}`}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" />` : SEC_ICON[x.sec] || "🍽"}</div>
-      <div class="nm"><b>${esc(name(x))}</b>${alt(x) ? `<span class="alt">${esc(alt(x))}</span>` : ""}${desc(x) ? `<p>${esc(desc(x))}</p>` : ""}
+      <div class="ph ${x.img ? "" : `none c${k % 3}`}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" />` : SEC_ICON[x.sec] || "🍽"}</div>
+      <div class="nm"><b><button type="button" class="lnk" data-open="${esc(x.id)}">${esc(name(x))}</button></b>${alt(x) ? `<span class="alt">${esc(alt(x))}</span>` : ""}${desc(x) ? `<p>${esc(desc(x))}</p>` : ""}
         <div class="f">${priceHtml(x)}${addBtn(x, n)}</div></div></article>`;
   }
   function renderMenu() {
@@ -174,7 +221,9 @@
     const q = S.q.trim().toLowerCase(), b = branch();
     $("#menuSub").textContent = b ? t("menuFor", name(b)) : t("menuPick");
     const avail = S.data.dishes.filter((d) => !S.branch || d.prices[S.branch]);
-    const secs = S.data.sections.map((s) => ({ s, items: avail.filter((d) => d.sec === s.id && (!q || `${d.ar} ${d.en} ${d.d_ar} ${d.d_en} ${s.ar} ${s.en}`.toLowerCase().includes(q))) })).filter((x) => x.items.length);
+    // "كومبو" / "combo" finds every dish that can be made a combo
+    const hay = (d, s) => `${d.ar} ${d.en} ${d.d_ar} ${d.d_en} ${s.ar} ${s.en} ${S.data.combos[s.id] ? "كومبو combo" : ""}`.toLowerCase();
+    const secs = S.data.sections.map((s) => ({ s, items: avail.filter((d) => d.sec === s.id && (!q || hay(d, s).includes(q))) })).filter((x) => x.items.length);
     $("#cats").innerHTML = S.data.sections.filter((s) => avail.some((d) => d.sec === s.id)).map((s, k) => `<button type="button" class="cat-chip ${k === 0 ? "on" : ""}" data-go="${s.id}">${SEC_ICON[s.id] || ""} ${esc(name(s))}</button>`).join("");
     let k = 0;
     $("#menuBody").innerHTML = secs.map(({ s, items }) => `<section class="sect" data-sec="${s.id}">
@@ -182,16 +231,19 @@
       ${S.data.combos[s.id] ? `<span class="combo-hint">${esc(t("comboHint"))}</span>` : ""}
       <div class="list">${items.map((d) => dishHtml(d, k++)).join("")}</div></section>`).join("");
     $("#empty").hidden = secs.length > 0;
-    observeSections();
+    observeSections(); updArrows();
   }
   let qT;
   const menuTop = () => $("#menu").getBoundingClientRect().top + scrollY - 60;
   $("#search").addEventListener("input", (e) => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderMenu(); if (scrollY > menuTop() + 200) scrollTo({ top: menuTop(), behavior: "auto" }); }, 150); });
-  let secObs, lockUntil = 0;
+  // While a chip jump scrolls, the chips stay put (unlocked once the scroll has been still for a moment).
+  let secObs, locked = false, lockT, lockMax;
+  const unlockSoon = () => { clearTimeout(lockT); lockT = setTimeout(() => { locked = false; }, 180); };
+  addEventListener("scroll", () => { if (locked) unlockSoon(); }, { passive: true });
   function observeSections() {
     secObs?.disconnect();
     secObs = new IntersectionObserver((es) => {
-      if (Date.now() < lockUntil) return;
+      if (locked) return;
       const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
       if (v) setChip(v.target.dataset.sec);
     }, { rootMargin: "-200px 0px -55% 0px" });
@@ -205,10 +257,29 @@
   $("#cats").addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]"); if (!b) return;
     if (S.q) { S.q = ""; $("#search").value = ""; renderMenu(); }
-    lockUntil = Date.now() + 900; setChip(b.dataset.go);
+    setChip(b.dataset.go);
     const el = $(`.sect[data-sec="${CSS.escape(b.dataset.go)}"]`); if (!el) return;
+    locked = true; unlockSoon(); clearTimeout(lockMax); lockMax = setTimeout(() => { locked = false; }, 4000);
     scrollTo({ top: el.getBoundingClientRect().top + scrollY - ($("#menuBar").offsetHeight + 76), behavior: reduce ? "auto" : "smooth" });
   });
+
+  // ---------- Sideways rows on desktop: ‹ › arrows + fade at the cut edge ----------
+  function updArrows() {
+    for (const w of $$("[data-row]")) {
+      const r = $(w.dataset.row), max = r.scrollWidth - r.clientWidth, x = Math.abs(r.scrollLeft);
+      w.classList.toggle("can-s", x > 4); w.classList.toggle("can-e", x < max - 4);
+    }
+  }
+  for (const w of $$("[data-row]")) {
+    const r = $(w.dataset.row);
+    r.addEventListener("scroll", () => requestAnimationFrame(updArrows), { passive: true });
+    w.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-step]"); if (!b) return;
+      const sgn = (document.documentElement.dir === "rtl" ? -1 : 1) * +b.dataset.step;
+      r.scrollBy({ left: sgn * r.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
+    });
+  }
+  addEventListener("resize", updArrows);
 
   // ---------- Branch list (find us) ----------
   function renderBranches() {
@@ -227,13 +298,14 @@
   function openDish(id) {
     const x = S.byId.get(id); if (!x) return;
     cur = x; qty = 1; combo = null;
-    $("#dishTop").classList.toggle("noimg", !x.img); $("#dishTop").innerHTML = x.img ? `<img src="${esc(x.img)}" alt="" />` : `<span class="none">${SEC_ICON[x.sec] || "🍽"}</span>`;
-    $("#dishSec").textContent = x.deal ? (S.lang === "ar" ? x.kicker_ar : x.kicker_en) : name(secOf(x));
+    const pic = x.img_l || x.img;
+    $("#dishTop").classList.toggle("noimg", !pic); $("#dishTop").innerHTML = pic ? `<i><img src="${esc(pic)}" alt="" /></i>` : `<span class="none">${SEC_ICON[x.sec] || "🍽"}</span>`;
+    $("#dishSec").textContent = x.deal ? (S.lang === "ar" ? x.kicker_ar : x.kicker_en) + (x.friday ? ` · ${t("friOnly")}` : "") : name(secOf(x));
     $("#dishName").textContent = name(x); $("#dishAlt").textContent = alt(x); $("#dishDesc").textContent = desc(x);
     const cs = combosFor(x);
-    $("#comboPick").innerHTML = cs.length ? `<h4>${esc(t("makeCombo"))}</h4><button type="button" class="cp" data-combo="" aria-checked="true"><i></i><div><b>${esc(t("noCombo"))}</b></div></button>` +
-      cs.map((c) => `<button type="button" class="cp" data-combo="${c.id}" aria-checked="false"><i></i><div><b>${esc(name(c))}</b><small>${esc(desc(c))}</small></div><span class="pr">+ ${priceOf(c) ? lbp(priceOf(c)) : lbp(fromPrice(c))}</span></button>`).join("") : "";
-    updDish(); $("#dish").showModal(); $(".sheet-body", $("#dish")).scrollTop = 0;
+    $("#comboPick").innerHTML = cs.length ? `<h4>${esc(t("makeCombo"))}</h4><button type="button" class="cp" data-combo="" role="radio" aria-checked="true"><i></i><div><b>${esc(t("noCombo"))}</b></div></button>` +
+      cs.map((c) => `<button type="button" class="cp" data-combo="${c.id}" role="radio" aria-checked="false"><i></i><div><b>${esc(name(c))}</b><small>${esc(desc(c))}</small></div><span class="pr">+ ${priceOf(c) ? lbp(priceOf(c)) : lbp(fromPrice(c))}</span></button>`).join("") : "";
+    updDish(); openDlg($("#dish")); $(".sheet-body", $("#dish")).scrollTop = 0; $("#dish .sheet-in").scrollTop = 0;
   }
   function updDish() {
     const base = priceOf(cur) ?? fromPrice(cur), c = combo && comboById(combo), extra = c ? priceOf(c) ?? fromPrice(c) : 0;
@@ -241,8 +313,9 @@
   }
   $("#comboPick").addEventListener("click", (e) => { const b = e.target.closest("[data-combo]"); if (!b) return; combo = b.dataset.combo || null; $$(".cp").forEach((x) => x.setAttribute("aria-checked", String(x === b))); updDish(); });
   $("#qMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); updDish(); });
-  $("#qPlus").addEventListener("click", () => { qty = Math.min(30, qty + 1); updDish(); });
-  $("#addBtn").addEventListener("click", () => { closeDlg($("#dish")); add(cur.id, qty, combo, $("#addBtn"), true); });
+  $("#qPlus").addEventListener("click", () => { qty = Math.min(MAX, qty + 1); updDish(); });
+  // Only once per opening: taps while the sheet slides away are ignored.
+  $("#addBtn").addEventListener("click", () => { const d = $("#dish"); if (!d.open || d.classList.contains("closing")) return; closeDlg(d); add(cur.id, qty, combo, $("#addBtn"), true); });
 
   // ---------- Cart ----------
   document.addEventListener("click", (e) => {
@@ -256,14 +329,15 @@
   function add(id, n, comboId, fromEl, fromSheet) {
     const x = S.byId.get(id); if (!x) return;
     // Red light first: no branch, no prices.
-    if (!S.branch) { S.pending = { id, n, combo: comboId }; openBranches(); return; }
+    if (!S.branch) { S.pending = { id, n, combo: comboId, fromSheet }; openBranches(); return; }
     if (!x.prices[S.branch]) { toast(t("notHere", name(branch()))); return; }
     const key = id + "|" + (comboId || "");
     const l = S.cart.find((y) => y.key === key);
-    if (l) l.qty = Math.min(50, l.qty + n); else S.cart.push({ key, id, combo: comboId || null, qty: n });
-    save("tp.cart", S.cart); vibrate(15); fly(fromEl); toast(t("added", name(x)));
+    if (l) l.qty = Math.min(MAX, l.qty + n); else S.cart.push({ key, id, combo: comboId || null, qty: Math.min(MAX, n) });
+    save("tp.cart", S.cart); vibrate(15); fly(fromEl);
     renderCart(); refresh(id); bump();
     if (!comboId && !fromSheet && combosFor(x).length) offerCombo(x);
+    toast(x.friday && !isFriday() ? t("friHeads") : t("added", name(x)));
   }
   function dec(id) {
     const ls = S.cart.filter((l) => l.id === id); if (!ls.length) return;
@@ -280,7 +354,7 @@
   let nudgeT;
   function offerCombo(x) {
     const cs = combosFor(x), el = $("#nudge");
-    el.innerHTML = `<span>${esc(t("makeCombo"))}</span>${cs.map((c) => `<button type="button" class="cb" data-mk="${c.id}" data-for="${esc(x.id)}">${esc(name(c))}<span class="pr">+ ${lbp(priceOf(c))}</span></button>`).join("")}<button type="button" class="nx" aria-label="×">×</button>`;
+    el.innerHTML = `<span class="nq">${esc(t("makeCombo"))}</span><button type="button" class="nx" aria-label="${esc(t("close"))}">×</button>${cs.map((c) => `<button type="button" class="cb" data-mk="${c.id}" data-for="${esc(x.id)}">${esc(name(c))}<span class="pr">+ ${lbp(priceOf(c))}</span></button>`).join("")}`;
     el.hidden = false; clearTimeout(nudgeT); nudgeT = setTimeout(() => { el.hidden = true; }, 7000);
   }
   $("#nudge").addEventListener("click", (e) => {
@@ -289,10 +363,11 @@
       const id = b.dataset.for, plain = S.cart.find((l) => l.id === id && !l.combo);
       if (plain) { plain.qty -= 1; S.cart = S.cart.filter((l) => l.qty > 0); }
       const key = id + "|" + b.dataset.mk, l = S.cart.find((y) => y.key === key);
-      if (l) l.qty += 1; else S.cart.push({ key, id, combo: b.dataset.mk, qty: 1 });
-      save("tp.cart", S.cart); vibrate(12); toast("✓ " + name(comboById(b.dataset.mk))); renderCart(); refresh(id);
+      if (l) l.qty = Math.min(MAX, l.qty + 1); else S.cart.push({ key, id, combo: b.dataset.mk, qty: 1 });
+      save("tp.cart", S.cart); vibrate(12); renderCart(); refresh(id);
     }
     if (b || e.target.closest(".nx")) $("#nudge").hidden = true;
+    if (b) toast("✓ " + name(comboById(b.dataset.mk)));
   });
   function fly(el) {
     if (reduce || !el?.getBoundingClientRect) return;
@@ -313,43 +388,77 @@
     const b = branch();
     $("#cartBranch").hidden = !b; if (b) $("#cartBranch").textContent = "📍 " + t("orderFrom", name(b));
     $("#cartLines").innerHTML = S.cart.map((l) => { const x = S.byId.get(l.id), c = l.combo && comboById(l.combo); return `<div class="cl"><div class="th">${x.img ? `<img src="${esc(x.img)}" alt="" />` : SEC_ICON[x.sec] || "🍽"}</div>
-      <div class="nm"><b>${esc(name(x))}</b>${c ? `<small class="combo">+ ${esc(name(c))}</small>` : ""}<small>${lbp(lineUnit(l))}</small></div>
-      <div class="qty"><button type="button" data-q="-1" data-key="${esc(l.key)}" aria-label="−">−</button><output>${l.qty}</output><button type="button" data-q="1" data-key="${esc(l.key)}" aria-label="+">+</button></div></div>`; }).join("");
-    $("#emptyCart").hidden = n > 0; $("#checkout").hidden = !n; $("#sendBtn").disabled = !n;
+      <div class="nm"><b>${esc(name(x))}</b>${c ? `<small class="combo">+ ${esc(name(c))}</small>` : ""}${x.friday ? `<small class="combo">📅 ${esc(t("friOnly"))}</small>` : ""}<small>${lbp(lineUnit(l))}</small></div>
+      <div class="qty"><button type="button" data-q="-1" data-key="${esc(l.key)}" aria-label="−">−</button><output>${l.qty}</output><button type="button" data-q="1" data-key="${esc(l.key)}" aria-label="+" ${l.qty >= MAX ? "disabled" : ""}>+</button></div></div>`; }).join("");
+    // Empty tray: a friendly empty state instead of a live-looking green button and "Total 0".
+    $("#emptyCart").hidden = n > 0; $("#checkout").hidden = !n; $("#sendBtn").disabled = !n; $("#cart .sheet-foot").hidden = !n;
     $("#cartTotal").textContent = lbp(total());
-    $$("#checkout .seg button").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.mode === S.mode)));
+    $$("#checkout .seg button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.mode === S.mode)));
     $("#addrField").hidden = S.mode !== "delivery";
     renderLight();
   }
   $("#cartLines").addEventListener("click", (e) => {
     const b = e.target.closest("[data-q]"); if (!b) return;
     const l = S.cart.find((x) => x.key === b.dataset.key); if (!l) return;
-    l.qty += +b.dataset.q; S.cart = S.cart.filter((x) => x.qty > 0); save("tp.cart", S.cart); renderCart(); refresh(l.id);
+    l.qty = Math.min(MAX, l.qty + +b.dataset.q); S.cart = S.cart.filter((x) => x.qty > 0); save("tp.cart", S.cart); renderCart(); refresh(l.id);
   });
+  $("#emptyGo").addEventListener("click", () => { closeDlg($("#cart")); setTimeout(toMenu, 260); });
   $$("#checkout .seg button").forEach((b) => b.addEventListener("click", () => { S.mode = b.dataset.mode; save("tp.mode", S.mode); renderCart(); }));
-  const openCart = () => { renderCart(); $("#cart").showModal(); };
+  const openCart = () => { if (!S.data) return; renderCart(); openDlg($("#cart")); };
   $("#orderBar").addEventListener("click", openCart);
   $("#bagBtn").addEventListener("click", openCart);
+  // The order message: every line must be clear to the kitchen. Arabic name + English (or the other way round in English),
+  // the section when two dishes share a name, combo in the message language, no nested brackets, bidi-isolated mixes.
+  const iso = (s) => `⁨${s}⁩`;
+  const flat = (s) => String(s || "").replace(/\s*\(([^)]*)\)/g, " - $1").trim();
+  function waLine(l) {
+    const x = S.byId.get(l.id), c = l.combo && comboById(l.combo), sec = !x.deal && x.twin ? secOf(x) : null;
+    const ar = x.ar + (sec ? ` - ${sec.ar}` : ""), en = flat(x.en) + (sec && x.en ? ` - ${sec.en}` : "");
+    const main = S.lang === "ar" ? `${iso(ar)}${en ? ` (${iso(en)})` : ""}` : `${iso(en || ar)}${en ? ` (${iso(ar)})` : ""}`;
+    const extra = (c ? ` + ${iso(S.lang === "ar" ? c.ar : c.en)}` : "") + (x.friday ? ` [${t("friLine")}]` : "");
+    return `• ${l.qty}× ${main}${extra} · ${lbp(lineUnit(l) * l.qty)}`;
+  }
+  let sentAt = 0;
   $("#sendBtn").addEventListener("click", () => {
+    if (!S.cart.length) return;
     const b = branch(); if (!b) { closeDlg($("#cart")); return openBranches(); }
     const nm = $("#cName").value.trim(), addr = $("#cAddr").value.trim(), note = $("#cNote").value.trim();
     if (!nm) { toast(t("needName")); $("#cName").focus(); return; }
     if (S.mode === "delivery" && !addr) { toast(t("needAddr")); $("#cAddr").focus(); return; }
+    if (Date.now() - sentAt < 1500) return; // a double tap opens WhatsApp once
+    sentAt = Date.now();
     const w = T[S.lang].wa;
-    // Arabic names first (as on their menu), English in brackets.
-    const lines = S.cart.map((l) => { const x = S.byId.get(l.id), c = l.combo && comboById(l.combo); return `• ${l.qty}× ${x.ar}${x.en ? ` (${x.en})` : ""}${c ? ` + ${c.ar}` : ""} · ${lbp(lineUnit(l) * l.qty)}`; });
-    const msg = [w.hi, `${w.branch}: ${b.ar} (${b.en})`, "", ...lines, "", `${w.type}: ${S.mode === "delivery" ? w.del : w.pick}`, `${w.name}: ${nm}`, S.mode === "delivery" ? `${w.addr}: ${addr}` : "", note ? `${w.note}: ${note}` : "", `${w.total}: ${lbp(total())}`].filter((x, k, a) => x || a[k - 1]).join("\n");
+    const br = S.lang === "ar" ? `${b.ar} (${iso(b.en)})` : `${b.en} (${iso(b.ar)})`;
+    const msg = [w.hi, `${w.branch}: ${br}`, "", ...S.cart.map(waLine), "", `${w.type}: ${S.mode === "delivery" ? w.del : w.pick}`, `${w.name}: ${iso(nm)}`, S.mode === "delivery" ? `${w.addr}: ${iso(addr)}` : "", note ? `${w.note}: ${iso(note)}` : "", `${w.total}: ${lbp(total())}`].filter((x, k, a) => x || a[k - 1]).join("\n");
     save("tp.customer", { nm, addr });
     window.open(`https://wa.me/${b.wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
   const cust = load("tp.customer", {}); $("#cName").value = cust.nm || ""; $("#cAddr").value = cust.addr || "";
 
-  // ---------- Dialogs, scroll ----------
-  function closeDlg(d) {
+  // ---------- Dialogs + the Back button ----------
+  // Each open sheet gets a history entry, so Back closes it instead of leaving the site. Closing it any other way
+  // (×, Escape, backdrop, Add) consumes that entry again; a sheet opened while that Back is on its way waits for it.
+  const stack = []; let backPending = 0, queued = null;
+  if (history.state?.sheet) history.replaceState(null, "");
+  function openDlg(d) {
+    if (!d.open) d.showModal();
+    if (stack.includes(d.id)) return;
+    stack.push(d.id);
+    if (backPending) queued = d.id; else history.pushState({ sheet: d.id }, "");
+  }
+  function closeDlg(d, fromPop) {
     if (!d.open || d.classList.contains("closing")) return;
+    const i = stack.lastIndexOf(d.id); if (i >= 0) stack.splice(i, 1);
+    if (!fromPop) { if (queued === d.id) queued = null; else if (history.state?.sheet === d.id) { backPending++; history.back(); } }
     if (reduce) { d.close(); return; }
     d.classList.add("closing"); setTimeout(() => { d.classList.remove("closing"); d.close(); }, 240);
   }
+  addEventListener("popstate", () => {
+    if (backPending) { backPending--; if (!backPending && queued) { history.pushState({ sheet: queued }, ""); queued = null; } return; }
+    const id = stack[stack.length - 1]; if (!id) return;
+    if (id === "branchSheet") S.pending = null;
+    closeDlg(document.getElementById(id), true);
+  });
   $$("dialog").forEach((d) => {
     d.addEventListener("cancel", (e) => { e.preventDefault(); if (d.id === "branchSheet") S.pending = null; closeDlg(d); });
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) { if (d.id === "branchSheet") S.pending = null; closeDlg(d); } });
@@ -359,5 +468,6 @@
     $("#menuBar").classList.toggle("stuck", $("#menuBar").getBoundingClientRect().top <= 68);
   }), { passive: true });
 
-  boot().catch((e) => { console.error(e); $("#menuBody").innerHTML = '<p class="empty">Menu failed to load. Please refresh.</p>'; });
+  applyStatic();
+  boot().catch(failed);
 })();

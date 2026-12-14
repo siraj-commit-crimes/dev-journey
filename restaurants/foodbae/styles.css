@@ -549,7 +549,6 @@ dialog::backdrop { background: rgba(36, 21, 16, 0.55); backdrop-filter: blur(3px
 .deal:active { transform: scale(0.97); }
 .deal .ph { position: relative; height: 210px; overflow: hidden; background: var(--ink); color: #fff; }
 .deal .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 0.6s var(--ease); }
-.deal:hover .ph img { transform: scale(1.12); }
 .deal .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 6, 0.25) 0, transparent 26%, transparent 42%, rgba(20, 10, 6, 0.92) 100%); }
 .deal .bars { position: absolute; top: 7px; inset-inline: 14px; z-index: 2; display: flex; gap: 4px; }
 .deal .bars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.45); }
@@ -608,3 +607,162 @@ dialog::backdrop { background: rgba(36, 21, 16, 0.55); backdrop-filter: blur(3px
   .row-img { width: 90px; height: 90px; margin-inline-start: 6px; }
   .row-price { font-size: 1.2rem; }
 }
+
+/* =====================================================================
+   QA fixes (Dec 2026)
+   ===================================================================== */
+/* No photo (their blank placeholder): illustrated poster tile with an emoji */
+.nophoto { display: grid; place-items: center; width: 100%; height: 100%; background: var(--yellow); background-image: radial-gradient(circle, rgba(239, 83, 35, 0.22) 1.4px, transparent 1.8px); background-size: 12px 12px; }
+.nophoto > span { font-size: 2.6rem; line-height: 1; filter: drop-shadow(2px 3px 0 rgba(91, 58, 41, 0.35)); transform: rotate(-8deg); }
+.row-img .nophoto > span { font-size: 3rem; }
+.crush-img .nophoto > span { font-size: 3.4rem; }
+.cl-img, .pair-img { display: block; flex: none; overflow: hidden; }
+.cl-img { width: 56px; height: 56px; border-radius: 12px; }
+.cl-img img { width: 100%; height: 100%; object-fit: cover; }
+.cl-img .nophoto > span { font-size: 1.6rem; }
+.pair-img { width: 44px; height: 44px; border-radius: 10px; }
+.pair-img img { width: 100%; height: 100%; object-fit: cover; }
+.pair-img .nophoto > span { font-size: 1.4rem; }
+.sheet-img .nophoto > span { font-size: 5rem; }
+.sheet-img.no-photo { max-height: 160px; }
+.dcard.v2 .dphoto .nophoto > span { font-size: 6rem; }
+.match-pics .dish-pic { display: grid; overflow: hidden; transform: rotate(8deg); padding: 0; }
+.match-pics .dish-pic:empty { display: none; }
+.match-pics .dish-pic .nophoto > span { font-size: 3rem; }
+.match-pics img[hidden] { display: none; }
+
+/* Required choices (combos: burger/sandwich, fries/wedges) */
+fieldset.opt-block { border: 0; padding: 0; min-width: 0; }
+fieldset.opt-block legend { padding: 0; width: 100%; }
+.choice .opt-title { gap: 8px; }
+.opt-title small.req { color: var(--red); font-weight: 800; white-space: nowrap; }
+.opt-sub { flex-basis: 100%; margin: 4px 2px -2px; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+[dir="rtl"] .opt-sub { letter-spacing: 0; font-size: 0.8rem; }
+.choice.missing { animation: nudge 0.4s; }
+.choice.missing .opt span { box-shadow: inset 0 0 0 2px var(--red); }
+@keyframes nudge { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.opt input:disabled + span { opacity: 0.5; }
+.stepper button:disabled, .mini button:disabled { opacity: 0.3; cursor: default; }
+
+/* Cart: total in the header, × stays reachable while scrolling, fix-line button, closed note, empty state */
+.cart-head .sub-total { color: var(--ink); font-weight: 900; direction: ltr; unicode-bidi: isolate; }
+.sheet.tall .x { position: sticky; top: 12px; align-self: flex-end; flex: none; margin: 12px 12px -52px; }
+.fix-line { margin-top: 6px; padding: 6px 10px; border: 0; border-radius: 10px; background: #ffe3dc; color: var(--red); font-weight: 800; font-size: 0.8rem; min-height: 36px; }
+.closed-note { margin: -4px 0 12px; padding: 10px 12px; border-radius: 12px; background: #fff4d6; box-shadow: inset 0 0 0 2px var(--yellow); font-size: 0.85rem; font-weight: 700; line-height: 1.35; }
+.cart-empty .btn { margin-top: 8px; }
+.load-fail { display: grid; justify-items: center; gap: 12px; padding: 40px 20px; text-align: center; color: var(--muted); font-weight: 700; }
+.cl p { unicode-bidi: plaintext; }
+
+/* Toast as a top-layer popover (shows above open sheets); never covers the bottom bars */
+.toast[popover] { inset: auto; margin: 0; border: 0; left: 50%; width: max-content; max-width: calc(100% - 28px); text-align: center; bottom: calc(86px + var(--safe-b)); color: var(--cream); overflow: visible; }
+.toast[popover]:not(:popover-open) { display: none; }
+dialog[open] ~ .toast { bottom: calc(96px + var(--safe-b)); }
+
+/* Deals row: arrows + soft fade at the cut edge on desktop */
+.deal-wrap { position: relative; }
+.row-arrow { display: none; }
+@media (hover: hover) and (min-width: 900px) {
+  .deal-wrap::after { content: ""; position: absolute; top: 0; bottom: 16px; inset-inline-end: 0; width: 70px; pointer-events: none; background: linear-gradient(to left, var(--cream), rgba(255, 241, 217, 0)); transition: opacity 0.2s; }
+  [dir="rtl"] .deal-wrap::after { background: linear-gradient(to right, var(--cream), rgba(255, 241, 217, 0)); }
+  .deals.at-end .deal-wrap::after { opacity: 0; }
+  .row-arrow { position: absolute; top: 40%; z-index: 3; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--ink); color: var(--yellow); font-size: 2rem; line-height: 1; box-shadow: 0 4px 0 var(--brown); transition: opacity 0.2s, transform 0.2s var(--spring); }
+  .row-arrow:hover { transform: scale(1.08); }
+  .row-arrow.prev { inset-inline-start: 4px; }
+  .row-arrow.next { inset-inline-end: 4px; }
+  .deals.at-start .row-arrow.prev, .deals.at-end .row-arrow.next { opacity: 0; pointer-events: none; }
+}
+@media (hover: hover) { .deal:hover .ph img { transform: scale(1.12); } }
+
+/* Hero: headline fits its column on tablets, CTAs never overlap the copy, left edge lines up with the content */
+@media (min-width: 760px) {
+  .hero { padding-inline: max(6vw, calc((100% - 980px) / 2 + 18px)); }
+  .hero-title { font-size: clamp(3.2rem, 8.4vw, 6.5rem); }
+  [dir="rtl"] .hero-title { font-size: clamp(2.8rem, 6.6vw, 5rem); }
+  .hero-ctas { margin: 18px 0 0; align-self: start; }
+  .hero-ctas .btn, .hero-ctas .btn-ghost { flex: 0 0 auto; min-width: 160px; }
+  .ticker { margin-inline: calc(-1 * max(6vw, calc((100vw - 980px) / 2 + 18px))); }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .hero { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  .hero-copy { align-self: end; }
+}
+/* Hero sub-text: a soft dark highlight behind the white text (contrast > 4.5:1 on the tomato poster) */
+.hero-sub { opacity: 1; }
+.hero-sub span { background: rgba(36, 21, 16, 0.22); padding: 1px 5px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.55; }
+
+/* Arabic deal cards: Cairo needs more line height, otherwise the 2nd line is clipped by the receipt */
+[dir="rtl"] .deal .bio { line-height: 1.45; font-size: 0.88rem; }
+[dir="rtl"] .deal h3 { line-height: 1.25; }
+.deal .bio, .deal .who h3 { unicode-bidi: plaintext; }
+[dir="rtl"] .deal .who { bottom: 10px; }
+
+/* 320px phones: logo stays on one line */
+.logo-word { white-space: nowrap; }
+@media (max-width: 370px) {
+  .topbar { padding-inline: 10px; gap: 6px; }
+  .logo-word { font-size: 1.45rem; }
+  .logo-heart { width: 18px; height: 18px; }
+  .pill { padding: 0 11px; font-size: 0.82rem; max-width: 140px; }
+}
+
+/* Arabic hero sticker: smaller type so it stays inside the yellow circle */
+[dir="rtl"] .sticker.s1 { font-size: 0.95rem; line-height: 1.25; padding: 6px; }
+@media (max-width: 759px) { [dir="rtl"] .sticker.s1 { font-size: 0.68rem; line-height: 1.2; padding: 4px; top: -4px; inset-inline-end: 0; } }
+
+/* Swipe deck: same left/right as the gesture in both languages (buttons keep ghost-left, match-right) */
+.deck-actions { direction: ltr; }
+.stamp.yes { inset-inline-start: auto; left: 22px; }
+.stamp.no { inset-inline-end: auto; right: 22px; }
+.deck-filters button { min-height: 40px; }
+/* Landscape phones / short screens: photo beside the profile, everything reachable */
+@media (max-height: 500px) and (orientation: landscape) {
+  .deck-inner { padding-top: calc(6px + env(safe-area-inset-top, 0px)); padding-bottom: calc(6px + var(--safe-b)); padding-inline: max(14px, env(safe-area-inset-left, 0px)); }
+  .deck-top { min-height: 40px; }
+  .deck-stack { margin: 6px 0; }
+  .deck-inner { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; column-gap: 14px; }
+  .deck-top { grid-column: 1 / -1; }
+  .deck-stack { grid-column: 1; grid-row: 2; }
+  .deck-actions { grid-column: 2; grid-row: 2; flex-direction: column; gap: 12px; }
+  .deck-hint { display: none; }
+  .da { width: 54px; height: 54px; font-size: 1.5rem; }
+  .da.info { width: 42px; height: 42px; }
+  .dcard.v2 { flex-direction: row; }
+  .dcard.v2 .dphoto { width: 44%; max-height: none; height: 100%; aspect-ratio: auto; }
+  .dcard.v2 .info { padding: 12px 16px; overflow-y: auto; }
+  .dcard.v2 .info h3 { font-size: 1.8rem; }
+  .dcard.v2 .info p { -webkit-line-clamp: 2; }
+  .match-in { gap: 8px; }
+  .match-pics > * { width: 80px; height: 80px; }
+  .match-title { font-size: 2.6rem; }
+  .match .btn { min-height: 44px; }
+  .sheet-in { max-height: 100dvh; }
+  .sheet-img { max-height: 30dvh; }
+  .sheet.tall .sheet-in { height: 100dvh; }
+}
+.sheet-in { max-height: min(92svh, 100dvh); }
+
+/* Tap targets ≥ 40px (bigger hit area, same look) */
+.fave::after, .x-mini::after, .crush-foot .add::after { content: ""; position: absolute; inset: -6px; }
+.x-mini { position: absolute; }
+.crush-foot .add { position: relative; }
+.mini button { width: 40px; height: 40px; }
+.cat-chip { min-height: 40px; }
+.socials { gap: 8px; }
+.socials a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+.share-btn { min-height: 42px; }
+.deal .go { min-height: 42px; }
+.try { min-height: 40px; }
+
+/* Contrast */
+.tag.macro { background: #23733d; }
+.fit-toggle { color: #175c30; }
+.cat-title small, .cart-head p, .branch small, .branch-list small { color: #6b5548; }
+
+/* Keyboard focus stays visible on the custom cards */
+.row:focus-visible, .deal:focus-visible, .crush:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Arabic interface: English-only descriptions are marked lang="en" and kept in Outfit, left-to-right */
+[dir="rtl"] [lang="en"] { font-family: "Outfit", system-ui, sans-serif; }
+[dir="rtl"] .row-body p[lang="en"], [dir="rtl"] .sheet-desc[lang="en"], [dir="rtl"] .dcard .info p[lang="en"] { text-align: right; font-size: 0.8rem; }
+[dir="rtl"] .sheet-desc[lang="en"] { font-size: 0.92rem; }
+.logo { padding-block: 6px; margin-block: -6px; }

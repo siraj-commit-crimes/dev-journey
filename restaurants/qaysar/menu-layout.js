@@ -43,14 +43,16 @@ window.QY_LAYOUT = (() => {
     { ids: ["466", "640"], en: "Meat shawarma meal", ar: "وجبة شاورما لحمة", labels: [["Regular", "عادية"], ["Al Qaysar markouk", "مرقوق القيصر"]] },
     { ids: ["467", "638"], en: "Chicken shawarma meal", ar: "وجبة شاورما دجاج", labels: [["Regular", "عادية"], ["Al Qaysar markouk", "مرقوق القيصر"]] },
   ];
-  // Chicken / meat for the switch (by the English name). Seafood, veggie and drinks get none.
+  // Chicken / meat for the switch (by the English name). A dish can be both (mixed grill).
+  // Dishes that are neither (seafood, fries, rice, pasta, the Al Qaysar box) get no tag and show under
+  // both switches, so nothing ever disappears from the menu.
   function protein(en) {
-    const s = String(en || "").toLowerCase();
+    const s = String(en || "").toLowerCase(), out = [];
     if (/mixed grill/.test(s)) return ["chicken", "meat"];
-    if (/shrimp|crab|fish|potato|fries|fettuccine|kabsa rice plate/.test(s)) return [];
-    if (/chicken|taouk|wing|broasted|crispy|zinger|francisco|fajita|sub\b|boneless|rizo|master/.test(s)) return ["chicken"];
-    if (/meat|beef|kafta|kebab|lamb|rosto|philadelphia|burger|steak|mansaf/.test(s)) return ["meat"];
-    return [];
+    const chicken = /chicken|taouk|tawook|wing|broasted|crispy|zinger|francisco|fajita|\bsub\b|boneless|rizo|master|rotisserie|doner chicken/.test(s);
+    if (chicken) out.push("chicken");
+    if (/meat|beef|kafta|kebab|lamb|rosto|philadelphia|steak/.test(s) || (/burger/.test(s) && !chicken)) out.push("meat");
+    return out;
   }
   return { GROUPS, SECTION, MOVE, FAMILIES, protein };
 })();

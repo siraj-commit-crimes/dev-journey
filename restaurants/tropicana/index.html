@@ -6,6 +6,17 @@
   <title>Tropicana · أطيب خبصة</title>
   <meta name="description" content="Tropicana: burgers, crispy, taouk and arayes. Six branches, full menu in Arabic and English, order on WhatsApp." />
   <meta name="theme-color" content="#f39220" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tropicana · أطيب خبصة" />
+  <meta property="og:description" content="برغر، كرسبي، طاووق وعرايس. ست فروع، المنيو كامل بالعربي والإنكليزي، واطلب عالواتساب. Burgers, crispy, taouk and arayes: six branches, order on WhatsApp." />
+  <meta property="og:image" content="img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ar_LB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tropicana · أطيب خبصة" />
+  <meta name="twitter:description" content="Burgers, crispy, taouk and arayes. Six branches, order on WhatsApp." />
+  <meta name="twitter:image" content="img/og.jpg" />
   <link rel="icon" href="img/icon-180.png" />
   <link rel="apple-touch-icon" href="img/icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +30,7 @@
     <a class="logo" href="#top" aria-label="Tropicana"><img src="img/logo.webp" alt="Tropicana · Flavorful moments" width="120" height="41" /></a>
     <div class="top-actions">
       <button class="chip-branch" id="branchBtn" type="button"><span aria-hidden="true">📍</span> <b id="branchName"></b></button>
-      <button class="round" id="langBtn" type="button" aria-label="Language">EN</button>
+      <button class="round" id="langBtn" type="button" aria-label="English" lang="en">EN</button>
       <button class="round bag" id="bagBtn" type="button" aria-label="Your order">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
         <span class="bag-n" id="bagN" hidden>0</span>
@@ -32,6 +43,7 @@
     <section class="hero">
       <div class="hero-txt">
         <h1><span class="h1a" data-i18n="h1a"></span><span class="h1b" data-i18n="h1b"></span></h1>
+        <p class="gloss" data-i18n="gloss"></p>
         <p class="sub" data-i18n="sub"></p>
         <div class="hero-pick" id="heroPick"></div>
         <div class="hero-cta"><a class="c1" href="#menu" data-i18n="seeMenu"></a><a class="c2" href="#deals" data-i18n="seeDeals"></a></div>
@@ -43,7 +55,7 @@
 
     <!-- ===== Traffic light: branch → order → send ===== -->
     <section class="road" aria-labelledby="roadTitle">
-      <h2 id="roadTitle"><span data-i18n="roadA"></span> <em data-i18n="roadB"></em> <span aria-hidden="true">🚦</span></h2>
+      <h2 id="roadTitle"><span data-i18n="roadA"></span> <span class="nw"><em data-i18n="roadB"></em> <span aria-hidden="true">🚦</span></span></h2>
       <div class="light-wrap">
         <div class="pole" aria-hidden="true"><i class="l-red"></i><i class="l-or"></i><i class="l-gr"></i></div>
         <div class="steps">
@@ -57,15 +69,23 @@
     <!-- ===== Deals ===== -->
     <section class="deals" id="deals" aria-labelledby="dealsTitle">
       <div class="sec-head"><h2 id="dealsTitle" data-i18n="dealsTitle"></h2></div>
-      <div class="deal-track" id="dealTrack"></div>
+      <div class="rowwrap" data-row="#dealTrack">
+        <button type="button" class="arr s" data-step="-1" data-i18n-label="prev">‹</button>
+        <div class="deal-track" id="dealTrack"></div>
+        <button type="button" class="arr e" data-step="1" data-i18n-label="next">›</button>
+      </div>
     </section>
 
     <!-- ===== Menu ===== -->
     <section class="menu" id="menu" aria-labelledby="menuTitle">
       <div class="sec-head"><h2 id="menuTitle" data-i18n="menuTitle"></h2><small id="menuSub"></small></div>
       <div class="menu-bar" id="menuBar">
-        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" /></label>
-        <nav class="cats" id="cats" aria-label="Sections"></nav>
+        <label class="search"><span class="sr" data-i18n="searchLbl"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" autocomplete="off" dir="auto" enterkeyhint="search" data-i18n-ph="searchPh" /></label>
+        <div class="rowwrap cats-wrap" data-row="#cats">
+          <button type="button" class="arr s" data-step="-1" data-i18n-label="prev">‹</button>
+          <nav class="cats" id="cats" aria-label="Sections"></nav>
+          <button type="button" class="arr e" data-step="1" data-i18n-label="next">›</button>
+        </div>
       </div>
       <div id="menuBody"></div>
       <p class="empty" id="empty" hidden data-i18n="noMatch"></p>
@@ -90,7 +110,7 @@
   <!-- ===== Branch sheet ===== -->
   <dialog class="sheet" id="branchSheet" aria-labelledby="bsTitle">
     <div class="sheet-in">
-      <div class="sheet-head"><h3 id="bsTitle" data-i18n="pickBranch"></h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="sheet-head"><h3 id="bsTitle" data-i18n="pickBranch"></h3><button class="x" type="button" data-close data-i18n-label="close" aria-label="Close">×</button></div>
       <p class="sheet-note" data-i18n="branchNote"></p>
       <div class="sheet-body" id="branchPick"></div>
     </div>
@@ -99,7 +119,7 @@
   <!-- ===== Dish sheet ===== -->
   <dialog class="sheet" id="dish" aria-labelledby="dishName">
     <div class="sheet-in">
-      <button class="x float" type="button" data-close aria-label="Close">×</button>
+      <button class="x float" type="button" data-close data-i18n-label="close" aria-label="Close">×</button>
       <div class="dish-top" id="dishTop"></div>
       <div class="sheet-body">
         <span class="dish-sec" id="dishSec"></span>
@@ -118,19 +138,19 @@
   <!-- ===== Order sheet ===== -->
   <dialog class="sheet" id="cart" aria-labelledby="cartTitle">
     <div class="sheet-in">
-      <div class="sheet-head"><h3 id="cartTitle" data-i18n="yourOrder"></h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+      <div class="sheet-head"><h3 id="cartTitle" data-i18n="yourOrder"></h3><button class="x" type="button" data-close data-i18n-label="close" aria-label="Close">×</button></div>
       <div class="sheet-body">
         <p class="cart-branch" id="cartBranch"></p>
         <div id="cartLines"></div>
-        <p class="empty-cart" id="emptyCart" data-i18n="emptyCart"></p>
+        <div class="empty-cart" id="emptyCart"><span aria-hidden="true">🍔</span><p data-i18n="emptyCart"></p><button type="button" class="btn btn-red" id="emptyGo" data-i18n="emptyGo"></button></div>
         <div id="checkout">
-          <div class="seg" role="tablist">
+          <div class="seg">
             <button type="button" data-mode="delivery"><span data-i18n="delivery"></span></button>
             <button type="button" data-mode="pickup"><span data-i18n="pickup"></span></button>
           </div>
-          <label class="field"><span data-i18n="name"></span><input id="cName" autocomplete="name" /></label>
-          <label class="field" id="addrField"><span data-i18n="addressLbl"></span><input id="cAddr" autocomplete="street-address" data-i18n-ph="addressPh" /></label>
-          <label class="field"><span data-i18n="note"></span><input id="cNote" data-i18n-ph="notePh" /></label>
+          <label class="field"><span data-i18n="name"></span><input id="cName" autocomplete="name" dir="auto" /></label>
+          <label class="field" id="addrField"><span data-i18n="addressLbl"></span><input id="cAddr" autocomplete="street-address" dir="auto" data-i18n-ph="addressPh" /></label>
+          <label class="field"><span data-i18n="note"></span><input id="cNote" dir="auto" data-i18n-ph="notePh" /></label>
         </div>
       </div>
       <div class="sheet-foot">

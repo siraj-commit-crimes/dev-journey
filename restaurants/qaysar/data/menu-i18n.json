@@ -94,7 +94,7 @@
   "645": {
    "en": "Crab sandwich",
    "ar": "سندويش كراب",
-   "d_en": "Tartar, pickles, lettuce",
+   "d_en": "Tartar, pickles, salt, lettuce",
    "d_ar": "تارتار، كبيس، ملح، خس"
   },
   "772": {
@@ -559,11 +559,11 @@
   },
   "709": {
    "en": "Chicken kabsa mansaf, serves 15",
-   "ar": "منسف رز كبسة مع دجاج - 15 شخص"
+   "ar": "منسف رز كبسة مع دجاج لـ15 شخص"
   },
   "708": {
    "en": "Lamb & rice mansaf, serves 15",
-   "ar": "منسف رز خاروف مع لحمة - 15 شخص"
+   "ar": "منسف رز خاروف مع لحمة لـ15 شخص"
   },
   "839": {
    "en": "Shrimp clay pot",
@@ -590,8 +590,8 @@
    "photo": "290"
   },
   "628": {
-   "en": "Rotisserie chicken + rice + fries",
-   "ar": "فروج غاز + رز + بطاطا",
+   "en": "Rotisserie chicken + rice + fries (offer)",
+   "ar": "فروج غاز + رز + بطاطا (عرض)",
    "d_en": "Rotisserie chicken, fries, rice, garlic and pickles",
    "d_ar": "فروج غاز، بطاطا، رز، ثوم وكبيس",
    "who": "family",
@@ -649,8 +649,8 @@
    "photo": "639"
   },
   "671": {
-   "en": "Broasted 8 + 5 crispy",
-   "ar": "بروستد 8 + 5 كرسبي",
+   "en": "8 broasted + 5 crispy",
+   "ar": "8 بروستد + 5 كرسبي",
    "who": "family",
    "poster": true,
    "photo": "290"
@@ -680,8 +680,7 @@
   "747": {
    "en": "Half rotisserie chicken",
    "ar": "نص فروج غاز",
-   "who": "me",
-   "photo": "751"
+   "who": "me"
   },
   "766": {
    "en": "2 fajita sandwiches",
@@ -723,8 +722,7 @@
    "ar": "فروج غاز بلا سرفيس",
    "d_en": "Garlic, spicy garlic, pickles",
    "d_ar": "توم، توم حر، كبيس",
-   "who": "family",
-   "photo": "751"
+   "who": "family"
   },
   "882": {
    "en": "3 chicken shawarma",
@@ -737,8 +735,7 @@
    "ar": "عرض العيلة",
    "d_en": "Half rotisserie + half broasted + half charcoal chicken",
    "d_ar": "نص غاز + نص بروستد + نص فحم",
-   "who": "party",
-   "photo": "444"
+   "who": "party"
   },
   "884": {
    "en": "Snack offer",
@@ -749,10 +746,10 @@
    "photo": "646"
   },
   "885": {
-   "en": "Chicken fahem + zaghloul",
+   "en": "Charcoal chicken + zaghloul",
    "ar": "فروج فحم + زغلول",
    "who": "party",
-   "photo": "444"
+   "photo": "445"
   },
   "886": {
    "en": "Shrimp pot + wings pot",
@@ -763,7 +760,7 @@
   },
   "887": {
    "en": "Charcoal chicken + 24 grilled wings",
-   "ar": "فروج فحم + 24 جوانح مشوي",
+   "ar": "فروج فحم + 24 جوانح مشوية",
    "who": "family",
    "photo": "444"
   },

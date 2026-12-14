@@ -8,6 +8,18 @@
   <!-- Private pitch demo: keep it out of search engines -->
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#ef5323" />
+  <!-- Link previews (WhatsApp, Instagram, iMessage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Food Bae" />
+  <meta property="og:title" content="Food Bae · Too Good To Ghost" />
+  <meta property="og:description" content="Burgers, zingers, loaded fries, combos and high-protein Fit Bae plates. Swipe, match, and order on WhatsApp." />
+  <meta property="og:image" content="img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Food Bae · Too Good To Ghost" />
+  <meta name="twitter:description" content="Burgers, zingers, loaded fries, combos and high-protein Fit Bae plates. Order on WhatsApp." />
+  <meta name="twitter:image" content="img/og.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58 8 34A14 14 0 0 1 32 14a14 14 0 0 1 24 20Z' fill='%23ff9a1a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='26' fill='%235b3a29'%3Ef%3C/text%3E%3C/svg%3E" />
   <!-- Add to home screen -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -39,12 +51,12 @@
     <!-- ===== Hero (poster) ===== -->
     <section class="hero" id="hero">
       <div class="hero-copy">
-        <p class="status" id="status"><i></i><span></span></p>
+        <p class="status" id="status" hidden><i></i><span></span></p>
         <h1 class="hero-title">
           <span class="l1" data-i18n="h1a">Too good</span>
           <span class="l2" data-i18n="h1b">to ghost.</span>
         </h1>
-        <p class="hero-sub" data-i18n="heroSub">Burgers, zingers, loaded fries and high-protein plates. Tap, match, and slide into our DMs.</p>
+        <p class="hero-sub"><span data-i18n="heroSub">Burgers, zingers, loaded fries and high-protein plates. Tap, match, and slide into our DMs.</span></p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <picture><source media="(max-width: 759px)" srcset="img/hero-burger.webp" /><img src="img/hero-dish.webp" alt="" width="900" height="625" /></picture>
@@ -63,7 +75,7 @@
       <div class="again-card">
         <div><b data-i18n="againTitle">Same as last time?</b><small id="againText"></small></div>
         <button class="btn btn-ink sm" id="againBtn" type="button" data-i18n="againBtn">Reorder</button>
-        <button class="x-mini" id="againX" type="button" aria-label="Dismiss">×</button>
+        <button class="x-mini" id="againX" type="button" aria-label="Dismiss" data-i18n-aria="dismiss">×</button>
       </div>
     </section>
 
@@ -76,7 +88,11 @@
     <!-- ===== Deals (poster carousel) ===== -->
     <section class="deals" aria-labelledby="dealsTitle">
       <div class="sec-head"><h2 id="dealsTitle" data-i18n="dealsTitle">Deals worth committing to</h2></div>
-      <div class="deal-track" id="deals"></div>
+      <div class="deal-wrap">
+        <div class="deal-track" id="deals"></div>
+        <button class="row-arrow prev" type="button" data-scroll="-1" aria-label="Previous"><span aria-hidden="true">‹</span></button>
+        <button class="row-arrow next" type="button" data-scroll="1" aria-label="Next"><span aria-hidden="true">›</span></button>
+      </div>
     </section>
 
     <!-- ===== Match-day banner (data/promo.json) ===== -->
@@ -93,13 +109,13 @@
       <div class="menu-bar" id="menuBar">
         <div class="cats" id="cats" role="tablist" aria-label="Menu sections"></div>
         <div class="tools">
-          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search burgers, wings, protein…" /></label>
+          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" autocomplete="off" dir="auto" data-i18n-ph="searchPh" placeholder="Search burgers, wings, protein…" aria-label="Search burgers, wings, protein…" data-i18n-aria="searchPh" /></label>
           <button class="fit-toggle" id="fitBtn" type="button" aria-pressed="false"><span class="dot"></span><span data-i18n="fitMode">Fit Bae mode</span></button>
         </div>
         <p class="fit-note" id="fitNote" hidden data-i18n="fitNote">High-protein first. Numbers shown where Food Bae lists them.</p>
       </div>
+      <p class="empty" id="empty" hidden data-i18n="noMatch" role="status">No match. Try “wings” or “protein”.</p>
       <div class="menu-body" id="menuBody"></div>
-      <p class="empty" id="empty" hidden data-i18n="noMatch">No match. Try “wings” or “protein”.</p>
     </section>
 
     <!-- ===== Find us ===== -->
@@ -120,7 +136,7 @@
   </footer>
 
   <!-- ===== Bottom cart bar ===== -->
-  <button class="cartbar" id="cartBar" type="button" hidden>
+  <button class="cartbar" id="cartBar" type="button" hidden inert aria-hidden="true">
     <span class="cb-count" id="cbCount">0</span>
     <span class="cb-label" data-i18n="yourMatches">Your matches</span>
     <span class="cb-total" id="cbTotal">$0</span>
@@ -130,20 +146,20 @@
   <dialog class="deck" id="deck" aria-label="Swipe dishes">
     <div class="deck-inner">
       <div class="deck-top">
-        <button class="x" data-close type="button" aria-label="Close">×</button>
+        <button class="x" data-close type="button" aria-label="Close" data-i18n-aria="close">×</button>
         <div class="deck-filters" id="deckFilters"></div>
       </div>
       <div class="deck-stack" id="deckStack"></div>
-      <div class="deck-actions">
-        <button class="da nope" id="nopeBtn" type="button" aria-label="Ghost it">👻</button>
-        <button class="da info" id="infoBtn" type="button" aria-label="Details">i</button>
-        <button class="da like" id="likeBtn" type="button" aria-label="Match">♥</button>
+      <div class="deck-actions" dir="ltr">
+        <button class="da nope" id="nopeBtn" type="button" aria-label="Ghost it" data-i18n-aria="ghostIt">👻</button>
+        <button class="da info" id="infoBtn" type="button" aria-label="Details" data-i18n-aria="details">i</button>
+        <button class="da like" id="likeBtn" type="button" aria-label="Match" data-i18n-aria="stampYes">♥</button>
       </div>
       <p class="deck-hint" data-i18n="deckHint">Swipe right to match, left to ghost.</p>
       <div class="match" id="match" hidden>
         <div class="match-in">
           <p class="match-title" data-i18n="itsAMatch">It's a match!</p>
-          <div class="match-pics"><span class="mp you" data-i18n="you">You</span><img id="matchImg" alt="" /></div>
+          <div class="match-pics"><span class="mp you" data-i18n="you">You</span><img id="matchImg" alt="" /><span class="mp dish-pic" id="matchPic"></span></div>
           <p class="match-name" id="matchName"></p>
           <button class="btn btn-ink" id="keepSwiping" type="button" data-i18n="keepSwiping">Keep swiping</button>
           <button class="btn btn-ghost light" id="goCart" type="button" data-i18n="seeMatches">See my matches</button>
@@ -155,19 +171,19 @@
   <!-- ===== Dish sheet ===== -->
   <dialog class="sheet" id="dish" aria-labelledby="dishName">
     <form method="dialog" class="sheet-in" id="dishForm">
-      <button class="x" type="button" data-close aria-label="Close">×</button>
+      <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
       <div class="sheet-img" id="dishImgWrap"><img id="dishImg" alt="" />
-        <button type="button" class="fave big" id="dishFave" data-fave="" aria-pressed="false" aria-label="Save as a crush"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></button></div>
+        <button type="button" class="fave big" id="dishFave" data-fave="" aria-pressed="false" aria-label="Save as a crush" data-i18n-aria="faveLabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg></button></div>
       <div class="sheet-body">
         <div class="tags" id="dishTags"></div>
         <h3 id="dishName"></h3><p class="alt-name" id="dishAlt"></p>
         <button type="button" class="share-btn" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/></svg><span data-i18n="share">Send to your bae</span></button>
         <p class="sheet-desc" id="dishDesc"></p>
         <div id="dishOpts"></div>
-        <label class="field"><span data-i18n="notes">Notes for the kitchen</span><textarea id="dishNotes" rows="2" maxlength="200" data-i18n-ph="notesPh" placeholder="No pickles, extra sauce…"></textarea></label>
+        <label class="field"><span data-i18n="notes">Notes for the kitchen</span><textarea id="dishNotes" rows="2" maxlength="200" dir="auto" data-i18n-ph="notesPh" placeholder="No pickles, extra sauce…"></textarea></label>
       </div>
       <div class="sheet-foot">
-        <div class="stepper"><button type="button" id="qMinus" aria-label="Fewer">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="More">+</button></div>
+        <div class="stepper"><button type="button" id="qMinus" aria-label="Fewer" data-i18n-aria="fewer">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="More" data-i18n-aria="more">+</button></div>
         <button type="submit" class="btn btn-ink grow" id="addBtn"><span data-i18n="addMatch">Add</span> · <span id="addTotal"></span></button>
       </div>
     </form>
@@ -176,7 +192,7 @@
   <!-- ===== Cart ===== -->
   <dialog class="sheet tall" id="cart" aria-labelledby="cartTitle">
     <div class="sheet-in">
-      <button class="x" type="button" data-close aria-label="Close">×</button>
+      <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
       <div class="cart-head"><h3 id="cartTitle" data-i18n="yourMatches">Your matches</h3><p id="cartSub"></p></div>
       <div class="cart-lines" id="cartLines"></div>
       <div class="pairs" id="pairs" hidden>
@@ -186,15 +202,16 @@
       <div class="cart-foot" id="cartFoot">
         <p class="step"><b>1</b><span data-i18n="stepHow">How do you want it?</span></p>
         <div class="seg" role="radiogroup" aria-label="Order type">
-          <button type="button" class="on" data-mode="delivery" data-i18n="delivery">Delivery</button>
-          <button type="button" data-mode="pickup" data-i18n="pickup">Pick up</button>
+          <button type="button" role="radio" aria-checked="true" class="on" data-mode="delivery" data-i18n="delivery">Delivery</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="pickup" data-i18n="pickup">Pick up</button>
         </div>
         <p class="step"><b>2</b><span data-i18n="stepFrom">From which Food Bae?</span></p>
         <div class="branch-pick" id="branchPick"></div>
         <p class="step"><b>3</b><span data-i18n="stepWho">Your details</span></p>
-        <label class="field"><span data-i18n="name">Your name</span><input id="cName" autocomplete="name" /></label>
-        <label class="field" id="addrField"><span data-i18n="address">Address</span><input id="cAddr" autocomplete="street-address" data-i18n-ph="addressPh" placeholder="Area, street, building, floor" /></label>
+        <label class="field"><span data-i18n="name">Your name</span><input id="cName" autocomplete="name" dir="auto" required /></label>
+        <label class="field" id="addrField"><span data-i18n="address">Address</span><input id="cAddr" autocomplete="street-address" dir="auto" data-i18n-ph="addressPh" placeholder="Area, street, building, floor" /></label>
         <p class="total"><span data-i18n="total">Total</span><strong id="cartTotal">$0</strong></p>
+        <p class="closed-note" id="closedNote" role="note" hidden></p>
         <button class="btn btn-wa" id="sendBtn" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21Z"/></svg>
           <span><span data-i18n="sendWa">Send order on WhatsApp</span><small data-i18n="slide">Slide into our DMs</small></span>
@@ -206,13 +223,13 @@
   <!-- ===== Branch picker ===== -->
   <dialog class="sheet small" id="branchSheet" aria-labelledby="branchTitle">
     <div class="sheet-in pad">
-      <button class="x" type="button" data-close aria-label="Close">×</button>
+      <button class="x" type="button" data-close aria-label="Close" data-i18n-aria="close">×</button>
       <h3 id="branchTitle" data-i18n="whichBranch">Which Food Bae?</h3>
       <div class="branch-list" id="branchList"></div>
     </div>
   </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
   <script src="app.js"></script>
 </body>
 </html>

@@ -6,11 +6,20 @@
   <title>Al Qaysar · مطعم القيصر</title>
   <meta name="description" content="Al Qaysar, Chiyah: shawarma, broasted, charcoal grills and burgers. Full menu and offers in Arabic and English, order on WhatsApp." />
   <meta name="theme-color" content="#121011" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Al Qaysar · مطعم القيصر, Chiyah" />
+  <meta property="og:description" content="Shawarma, broasted and charcoal grills in Chiyah. Full menu and offers, order on WhatsApp." />
+  <meta property="og:image" content="img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="img/logo.webp" />
   <link rel="apple-touch-icon" href="img/icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Lalezar&family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- the logo script font is only used for "مطعم القيصر", so only those letters are downloaded -->
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap&text=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%82%D9%8A%D8%B5%D8%B1" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,8 +27,8 @@
   <header class="topbar" id="topbar">
     <a class="logo" href="#top" aria-label="Al Qaysar"><img src="img/logo.webp" alt="Qaysar · Best Lebanese Bite" width="40" height="40" /><span class="cal" lang="ar">مطعم القيصر</span></a>
     <div class="top-actions">
-      <button class="lang" id="langBtn" type="button" aria-label="Language">EN</button>
-      <button class="bag" id="bagBtn" type="button" aria-label="Your order">
+      <button class="lang" id="langBtn" type="button" aria-label="Language / اللغة">EN</button>
+      <button class="bag" id="bagBtn" type="button" data-i18n-al="yourOrder" aria-label="Your order">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
         <span class="bag-n" id="bagN" hidden>0</span>
       </button>
@@ -32,8 +41,8 @@
       <div class="story" id="story">
         <div class="bars" id="bars" aria-hidden="true"></div>
         <div class="slides" id="slides"></div>
-        <button class="nav prev" id="prevBtn" type="button" aria-label="Previous dish"></button>
-        <button class="nav next" id="nextBtn" type="button" aria-label="Next dish"></button>
+        <button class="nav prev" id="prevBtn" type="button" data-i18n-al="prevDish" aria-label="Previous dish"></button>
+        <button class="nav next" id="nextBtn" type="button" data-i18n-al="nextDish" aria-label="Next dish"></button>
       </div>
       <p class="story-hint" data-i18n="hint"></p>
     </section>
@@ -42,7 +51,7 @@
     <div class="facts">
       <a href="#offers" class="fact hot" data-i18n="seeOffers"></a>
       <a href="#menu" class="fact" data-i18n="seeMenu"></a>
-      <a href="tel:+96170999321" class="fact"><span dir="ltr">70 999 321</span></a>
+      <a href="tel:+96170999321" class="fact phone" data-i18n-al="call"><span aria-hidden="true">☎</span> <span dir="ltr">70 999 321</span></a>
     </div>
 
     <!-- ===== Offers ===== -->
@@ -50,20 +59,21 @@
       <div class="sec-head"><h2 id="offersTitle" data-i18n="offersTitle"></h2><small id="offersSub"></small></div>
       <div class="who" id="who" role="tablist" aria-label="Who is eating"></div>
       <div class="tiles" id="board"></div>
+      <button type="button" class="more-offers" id="moreOffers" aria-controls="board" hidden></button>
     </section>
 
     <!-- ===== Menu ===== -->
     <section class="menu" id="menu" aria-labelledby="menuTitle">
       <div class="sec-head"><h2 id="menuTitle" data-i18n="menuTitle"></h2></div>
       <div class="menu-bar" id="menuBar">
-        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" /></label>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" autocomplete="off" dir="auto" data-i18n-ph="searchPh" /></label>
         <div class="filters">
-        <div class="prot" id="prot" role="tablist" aria-label="Chicken or meat">
-          <button type="button" data-prot="all" data-i18n="protAll"></button>
-          <button type="button" data-prot="chicken"><span aria-hidden="true">🐔</span><span class="pl" data-i18n="protChicken"></span></button>
-          <button type="button" data-prot="meat"><span aria-hidden="true">🥩</span><span class="pl" data-i18n="protMeat"></span></button>
+        <div class="prot" id="prot" role="group" data-i18n-al="protLabel" aria-label="Chicken or meat">
+          <button type="button" data-prot="all" data-i18n="protAll" aria-pressed="true"></button>
+          <button type="button" data-prot="chicken" aria-pressed="false"><span aria-hidden="true">🐔</span><span class="pl" data-i18n="protChicken"></span></button>
+          <button type="button" data-prot="meat" aria-pressed="false"><span aria-hidden="true">🥩</span><span class="pl" data-i18n="protMeat"></span></button>
         </div>
-        <nav class="cats" id="cats" aria-label="Sections"></nav>
+        <nav class="cats" id="cats" data-i18n-al="sections" aria-label="Sections"></nav>
         </div>
       </div>
       <div id="menuBody"></div>
@@ -80,7 +90,11 @@
           <a class="btn btn-wine" href="https://www.google.com/maps/search/?api=1&query=33.8583085,35.5196115" target="_blank" rel="noopener" data-i18n="directions"></a>
           <a class="btn btn-line" href="tel:+96170999321" data-i18n="call"></a>
         </div>
-        <p class="phones" dir="ltr">70 999 321 · 70 678 929 · 01 555 606</p>
+        <p class="phones">
+          <span><span data-i18n="phWa"></span> <a href="https://wa.me/96170999321" target="_blank" rel="noopener" dir="ltr">70 999 321</a></span>
+          <span><span data-i18n="phWhish"></span> <bdi dir="ltr">70 678 929</bdi></span>
+          <span><span data-i18n="phLand"></span> <a href="tel:+9611555606" dir="ltr">01 555 606</a></span>
+        </p>
         <p class="whish" data-i18n="whish"></p>
         <div class="socials">
           <a href="https://www.instagram.com/smokerbae.lb" target="_blank" rel="noopener">Instagram</a>
@@ -102,7 +116,7 @@
   <!-- ===== Dish sheet ===== -->
   <dialog class="sheet" id="dish" aria-labelledby="dishName">
     <div class="sheet-in">
-      <button class="x" type="button" data-close aria-label="Close">×</button>
+      <button class="x" type="button" data-close data-i18n-al="close" aria-label="Close">×</button>
       <div class="dish-top" id="dishTop"><div class="dish-word" id="dishWord" lang="ar"></div><div class="dish-img" id="dishImgWrap"></div></div>
       <div class="sheet-body">
         <span class="dish-sec" id="dishSec"></span>
@@ -111,7 +125,7 @@
         <p class="dish-desc" id="dishDesc"></p>
       </div>
       <div class="sheet-foot row">
-        <div class="stepper"><button type="button" id="qMinus" aria-label="−">−</button><output id="qOut">1</output><button type="button" id="qPlus" aria-label="+">+</button></div>
+        <div class="stepper"><button type="button" id="qMinus" data-i18n-al="less" aria-label="−">−</button><output id="qOut" aria-live="polite">1</output><button type="button" id="qPlus" data-i18n-al="more" aria-label="+">+</button></div>
         <button type="button" class="btn btn-wine grow" id="addBtn"><span data-i18n="add"></span> · <span id="addTotal"></span></button>
       </div>
     </div>
@@ -120,18 +134,18 @@
   <!-- ===== Order sheet ===== -->
   <dialog class="sheet" id="cart" aria-labelledby="cartTitle">
     <div class="sheet-in">
-      <div class="sheet-head"><h3 id="cartTitle" data-i18n="yourOrder"></h3><button class="x static" type="button" data-close aria-label="Close">×</button></div>
+      <div class="sheet-head"><h3 id="cartTitle" data-i18n="yourOrder"></h3><button class="x static" type="button" data-close data-i18n-al="close" aria-label="Close">×</button></div>
       <div class="sheet-body">
         <div id="cartLines"></div>
         <p class="empty-cart" id="emptyCart" data-i18n="emptyCart"></p>
         <div id="checkout">
-          <div class="seg" role="tablist">
+          <div class="seg" role="group" data-i18n-al="orderType">
             <button type="button" data-mode="delivery"><span data-i18n="delivery"></span></button>
             <button type="button" data-mode="pickup"><span data-i18n="pickup"></span></button>
           </div>
-          <label class="field"><span data-i18n="name"></span><input id="cName" autocomplete="name" /></label>
-          <label class="field" id="addrField"><span data-i18n="addressLbl"></span><input id="cAddr" autocomplete="street-address" data-i18n-ph="addressPh" /></label>
-          <label class="field"><span data-i18n="note"></span><input id="cNote" data-i18n-ph="notePh" /></label>
+          <label class="field"><span data-i18n="name"></span><input id="cName" autocomplete="name" dir="auto" /></label>
+          <label class="field" id="addrField"><span data-i18n="addressLbl"></span><input id="cAddr" autocomplete="street-address" dir="auto" data-i18n-ph="addressPh" /></label>
+          <label class="field"><span data-i18n="note"></span><input id="cNote" dir="auto" data-i18n-ph="notePh" /></label>
           <p class="pay-note" data-i18n="payNote"></p>
         </div>
       </div>
