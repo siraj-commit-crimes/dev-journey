@@ -26,10 +26,22 @@ const BRANCHES = [
   { key: 'tyre', ar: 'صور', en: 'Tyre', addr_ar: 'سنتر الساحلي، صور', addr_en: 'Sahili Center, Tyre', wa: '9613928823', match: 'صور' },
   { key: 'batroun', ar: 'البترون', en: 'Batroun', addr_ar: 'الشارع البحري، البترون', addr_en: 'Sea road, Batroun', wa: '96181555783', match: 'بترون' },
 ];
-const SECTION_IDS = { Appetizers: 'apps', Salads: 'salads', Sandwiches: 'sandwiches', 'Frenji Sandwiches': 'frenji', 'In Arabic Bread': 'arabic', Arayes: 'arayes', Burgers: 'burgers', 'Broasted & Crispy': 'broasted', 'Gas-Grilled Chicken': 'grilled', Beverages: 'drinks', Desserts: 'desserts' };
+const SECTION_IDS = { Appetizers: 'apps', Salads: 'salads', Sandwiches: 'sandwiches', 'Frenji Sandwiches': 'frenji', 'In Arabic Bread': 'arabic', Arayes: 'arayes', Burgers: 'burgers', 'Broasted & Crispy': 'broasted', 'Family Box': 'boxes', 'Gas-Grilled Chicken': 'grilled', 'Sea Food': 'seafood', Beverages: 'drinks', 'Cold Drinks': 'drinks', 'Hot Drinks': 'coffee', Desserts: 'desserts' };
+// Their drinks lists differ per branch (Tyre alone has 44 cold drinks), so every branch's drinks are sorted into the same four groups.
+const SECTION_NAMES = { boxes: { ar: 'بوكسات العيلة', en: 'Family boxes' }, seafood: { ar: 'بحريات', en: 'Seafood' }, drinks: { ar: 'مشروبات', en: 'Drinks' }, juices: { ar: 'عصاير', en: 'Fresh juices' }, shakes: { ar: 'سموثي وميلك شيك', en: 'Shakes & smoothies' }, coffee: { ar: 'قهوة ومشروبات سخنة', en: 'Coffee & hot drinks' } };
+const SECTION_ORDER = ['apps', 'salads', 'sandwiches', 'frenji', 'arabic', 'arayes', 'burgers', 'broasted', 'boxes', 'grilled', 'seafood', 'drinks', 'juices', 'shakes', 'coffee', 'desserts'];
+const drinkGroup = (en) => /smoothie|milk ?shake|frappe|float/i.test(en) ? 'shakes' : /^(kids juice)$/i.test(en) ? 'drinks' : /juice|kashta|bottle/i.test(en) ? 'juices' : /espresso|coffee|coffer|latte|cappuccino|nescafe|flavou?red tea|hot chocolate|^iced (mocha|spanish|matcha)/i.test(en) ? 'coffee' : 'drinks';
+// The same dish under different English names in different branches → one dish (keeps the older id where there was one).
+const ALIASES = {
+  'apps|Loaded Chicken Crispy with Fries': 'Crispy Chicken with Fries', 'apps|Chicken Crispy with Fries': 'Crispy Chicken with Fries',
+  'grilled|Frouj with French Fries': 'Grilled Chicken with Fries', 'grilled|Farouj with French Fries': 'Grilled Chicken with Fries',
+  'arabic|Sawda Arabic': 'Chicken Liver (Souda)', 'arabic|Maanik Arabic': 'Makanek', 'sandwiches|Maanik': 'Makanek',
+  'burgers|Cheese Burger': 'Classic Cheese Burger', 'desserts|Bite Jar Barazi': 'Barazek', 'desserts|Maakaron': 'Maakaroun',
+};
 // Text clean-ups applied to every name / description (ids are made from the original English name, so saved carts keep working).
 const CLEAN = [
-  [/\bFish Pane\b/g, 'Fish Pané'],
+  [/\bFish Pane\b/g, 'Fish Pané'], [/\bIced Coffer Americano\b/g, 'Iced Americano'], [/\bCheese Cake\b/g, 'Cheesecake'], [/\bSea Food\b/g, 'Seafood'],
+  [/(^|\s)قهوة امريكية/g, '$1قهوة أمريكية'], [/(^|\s)اسبرسو/g, '$1إسبرسو'],
   [/(^|\s)اضافة/g, '$1إضافة'], [/(^|\s)اوريو/g, '$1أوريو'], [/(^|\s)امريكية/g, '$1أمريكية'],
   [/(^|\s)اضف /g, '$1زيد '], // combo lines: Lebanese "زيد بطاطا وسلطة" instead of the formal (and hamza-less) "اضف"
   [/سلطة مايونيز صغير$/, 'سلطة مايونيز صغيرة'], [/سلطة مايونيز كبير$/, 'سلطة مايونيز كبيرة'],
@@ -76,8 +88,12 @@ async function fromBrowser() {
     await p.goto(`${SITE}/ar/menu`, { waitUntil: 'networkidle' });
     await p.getByText(name, { exact: true }).first().click(); await p.waitForURL(/branch=/);
     const id = new URL(p.url()).searchParams.get('branch');
-    const ar = await read('ar', id), en = await read('en', id);
+    const ar = await read('ar', id);
+    // their photos sit beside the text box, labelled with the Arabic dish name (alt)
+    const pics = await p.evaluate(() => [...document.querySelectorAll('main img')].filter((i) => i.alt && /^https?:/.test(i.getAttribute('src') || '')).map((i) => [i.alt.trim(), i.getAttribute('src')]));
+    for (const [alt, src] of pics) if (!/logo/i.test(src) && !imgs[alt]) imgs[alt] = src;
     ar.forEach((x) => { if (x.img) imgs[x.name] = x.img; });
+    const en = await read('en', id);
     raw.branches.push({ id, name, ar, en });
   }
   await b.close();
@@ -125,8 +141,10 @@ function build(raw, imgs) {
     const { match, ...info } = meta;
     out.branches.push({ ...info, siteId: b.id });
     for (const [a, e] of pairBranch(b, best)) {
-      const secId = SECTION_IDS[e.sec] || slug(e.sec || a.sec);
-      if (!secs.has(secId)) secs.set(secId, { id: secId, ar: clean(a.sec), en: e.sec || a.sec });
+      let secId = SECTION_IDS[e.sec] || slug(e.sec || a.sec);
+      if (secId === 'drinks' || secId === 'coffee') secId = /كومبو/.test(a.name) ? secId : drinkGroup(e.name || '') === 'drinks' && secId === 'coffee' ? 'coffee' : drinkGroup(e.name || '');
+      if (!secs.has(secId)) secs.set(secId, { id: secId, ar: SECTION_NAMES[secId]?.ar || clean(a.sec), en: SECTION_NAMES[secId]?.en || e.sec || a.sec });
+      const enName = ALIASES[secId + '|' + e.name] || e.name;
       if (/كومبو/.test(a.name)) {
         const list = (out.combos[secId] ||= []);
         const cid = `${secId}-${/بدون|without/i.test(a.name + e.name) ? 'nopepsi' : 'pepsi'}`;
@@ -135,17 +153,18 @@ function build(raw, imgs) {
         c.prices[meta.key] = a.price;
         continue;
       }
-      const id = `${secId}-${slug(e.name || a.name) || dishes.size}`;
+      const id = `${secId}-${slug(enName || a.name) || dishes.size}`;
       let d = dishes.get(id);
-      if (!d) dishes.set(id, (d = { id, sec: secId, ar: clean(a.name), en: clean(e.name), d_ar: clean(a.desc), d_en: clean(e.desc), img: a.img || imgs[a.name] || '', prices: {}, _raw: new Set() }));
-      d._raw.add(a.name);
+      if (!d) dishes.set(id, (d = { id, sec: secId, ar: clean(a.name), en: clean(enName), d_ar: clean(a.desc), d_en: clean(e.desc), img: a.img || imgs[a.name] || '', prices: {}, _raw: new Set(), _seen: new Set() }));
+      d._raw.add(a.name); d._seen.add(`${meta.key}|${a.sec}|${a.name}|${a.price}`);
+      if (!d.d_ar && a.desc) d.d_ar = clean(a.desc); if (!d.d_en && e.desc) d.d_en = clean(e.desc);
       if (!d.img && (a.img || imgs[a.name])) d.img = a.img || imgs[a.name];
       d.prices[meta.key] = a.price;
     }
   }
   for (const d of dishes.values()) Object.assign(d, RENAME[d.id] || {});
   out.branches.sort((a, b) => BRANCHES.findIndex((x) => x.key === a.key) - BRANCHES.findIndex((x) => x.key === b.key));
-  out.sections = [...secs.values()].sort((a, b) => Object.values(SECTION_IDS).indexOf(a.id) - Object.values(SECTION_IDS).indexOf(b.id));
+  out.sections = [...secs.values()].sort((a, b) => SECTION_ORDER.indexOf(a.id) - SECTION_ORDER.indexOf(b.id));
   out.dishes = [...dishes.values()].sort((a, b) => out.sections.findIndex((s) => s.id === a.sec) - out.sections.findIndex((s) => s.id === b.sec));
   return out;
 }
@@ -155,11 +174,10 @@ function check(raw, out) {
   let n = 0, bad = 0;
   for (const b of raw.branches) {
     const key = BRANCHES.find((x) => b.name.includes(x.match))?.key; if (!key) continue;
-    const secAr = new Map(out.sections.map((s) => [s.ar, s.id]));
     for (const a of b.ar) {
       if (/كومبو/.test(a.name)) continue;
       n++;
-      const d = out.dishes.find((x) => x._raw.has(a.name) && x.sec === secAr.get(clean(a.sec)) && x.prices[key] === a.price);
+      const d = out.dishes.find((x) => x._seen.has(`${key}|${a.sec}|${a.name}|${a.price}`) && x.prices[key] === a.price);
       if (!d) { bad++; console.log(`  ! ${b.name} / ${a.sec} / ${a.name} ${a.price}: price not found in menu.json`); }
     }
   }
@@ -219,7 +237,7 @@ async function localPhotos(out) {
   const out = build(raw, imgs);
   const ok = check(raw, out);
   await localPhotos(out);
-  for (const d of out.dishes) delete d._raw;
+  for (const d of out.dishes) { delete d._raw; delete d._seen; }
   if (!ok) { console.log('Not saved: fix the pairing above first.'); process.exit(1); }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');

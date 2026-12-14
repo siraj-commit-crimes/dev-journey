@@ -444,3 +444,17 @@ html, body { overflow-anchor: none; }
 @keyframes skel { to { opacity: 0.45; } }
 .pile .it:nth-child(4) { z-index: 1; } /* its label stays above the 7th plate */
 .road h2 .nw { white-space: nowrap; }
+
+/* Drinks: compact menu board, one row per drink (name, other-language name, price, +) */
+.list.rows { display: block; padding: 2px 14px; border-radius: 22px; background: #fff; box-shadow: 0 1px 0 var(--line), 0 10px 20px -16px rgba(0, 0, 0, 0.45); }
+.list.rows .dish { display: block; padding: 11px 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
+.list.rows .dish + .dish { border-top: 1.5px dashed var(--line); }
+.list.rows .dish .ph, .list.rows .nm > p { display: none; }
+.list.rows .nm { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "b f" "a f"; column-gap: 12px; align-items: center; }
+.list.rows .nm > b { grid-area: b; font-size: 0.98rem; }
+.list.rows .nm > .alt { grid-area: a; }
+.list.rows .f { grid-area: f; flex-wrap: nowrap; margin: 0; padding: 0; gap: 10px; }
+.list.rows .f .price { font-size: 0.92rem; }
+@media (min-width: 760px) { .list.rows { columns: 2; column-gap: 28px; } .list.rows .dish { break-inside: avoid; border-bottom: 1.5px dashed var(--line); } .list.rows .dish + .dish { border-top: 0; } }
+/* deal card without a photo */
+.deal .ph .ico { display: grid; place-items: center; width: 100%; height: 100%; font-size: 4.2rem; }

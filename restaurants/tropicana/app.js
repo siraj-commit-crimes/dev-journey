@@ -5,7 +5,7 @@
 (() => {
   "use strict";
 
-  const SEC_ICON = { apps: "🍟", salads: "🥗", sandwiches: "🥪", frenji: "🥖", arabic: "🌯", arayes: "🫓", burgers: "🍔", broasted: "🍗", grilled: "🐔", drinks: "🥤", desserts: "🍮" };
+  const SEC_ICON = { apps: "🍟", salads: "🥗", sandwiches: "🥪", frenji: "🥖", arabic: "🌯", arayes: "🫓", burgers: "🍔", broasted: "🍗", grilled: "🐔", boxes: "📦", seafood: "🦐", drinks: "🥤", juices: "🍹", shakes: "🥛", coffee: "☕", desserts: "🍮" };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MAX = 30; // same cap on cards, the dish window, the nudge and the cart
 
@@ -69,6 +69,8 @@
   const fromPrice = (x) => Math.min(...Object.values(x.prices));
   const priceHtml = (x) => { const p = priceOf(x); return p ? `<span class="price">${lbp(p)}</span>` : `<span class="price"><small>${esc(t("from"))}</small> ${lbp(fromPrice(x))}</span>`; };
   const secOf = (x) => S.data.sections.find((s) => s.id === x.sec);
+  // Not every branch lists combos (Chiyah and Tyre don't), so a section only offers them where they have a price.
+  const secHasCombo = (sid) => (S.data.combos[sid] || []).some((c) => !S.branch || c.prices[S.branch]);
   const combosFor = (x) => (x.sec && S.data.combos[x.sec] ? S.data.combos[x.sec].filter((c) => !S.branch || c.prices[S.branch]) : []);
   const isFriday = () => { try { return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Beirut", weekday: "short" }).format(new Date()) === "Fri"; } catch { return new Date().getDay() === 5; } };
   const topDialog = () => $$("dialog[open]").filter((d) => !d.classList.contains("closing")).pop();
@@ -100,6 +102,9 @@
     // Deals become orderable items too ("deal:" ids), with their photo from a menu dish.
     S.deals = deals.deals.map((d) => { const pic = S.byId.get(d.img); const prices = {}; for (const b of data.branches) if (!d.branches.length || d.branches.includes(b.key)) prices[b.key] = d.price; return { ...d, id: "deal:" + d.id, deal: true, img: pic ? pic.img : "", img_l: pic ? pic.img_l || pic.img : "", prices, sec: null }; });
     for (const d of S.deals) S.byId.set(d.id, d);
+    // A deal that "replaces" a menu dish (same thing) hides that dish where the deal is offered, so there is one way to order it.
+    for (const d of S.deals) { const x = d.replaces && S.byId.get(d.replaces); if (x) for (const k of Object.keys(d.prices)) delete x.prices[k]; }
+    data.dishes = data.dishes.filter((x) => { const keep = Object.keys(x.prices).length > 0; if (!keep) S.byId.delete(x.id); return keep; });
     if (S.branch && !branch()) S.branch = null;
     S.cart = S.cart.filter((l) => S.byId.has(l.id));
     applyLang();
@@ -199,7 +204,7 @@
     $("#deals").hidden = !list.length;
     $("#dealTrack").innerHTML = list.map((d, k) => `<article class="deal ${d.friday && !fri ? "later" : ""}" data-open="${esc(d.id)}" style="animation-delay:${k * 60}ms">
       <span class="k">${esc(S.lang === "ar" ? d.kicker_ar : d.kicker_en)}</span><h3><button type="button" class="lnk" data-open="${esc(d.id)}">${esc(name(d))}</button></h3>
-      <div class="ph"><i>${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy" decoding="async" />` : ""}</i><span class="tag">${esc(S.lang === "ar" ? d.tag_ar : d.tag_en)}</span>${d.friday ? `<span class="fri">📅 ${esc(t(fri ? "friToday" : "friOnly"))}</span>` : ""}</div>
+      <div class="ph"><i>${d.img ? `<img src="${esc(d.img)}" alt="" loading="lazy" decoding="async" />` : `<span class="ico" aria-hidden="true">${esc(d.icon || "🍽")}</span>`}</i><span class="tag">${esc(S.lang === "ar" ? d.tag_ar : d.tag_en)}</span>${d.friday ? `<span class="fri">📅 ${esc(t(fri ? "friToday" : "friOnly"))}</span>` : ""}</div>
       <p class="d">${esc(desc(d))}</p>
       <div class="f"><span class="tag-p">${lbp(d.price)}</span>${addBtn(d, countIn(d.id))}</div></article>`).join("");
     updArrows();
@@ -212,24 +217,26 @@
   function dishHtml(x, k) {
     const n = countIn(x.id);
     return `<article class="dish ${n ? "in-cart" : ""}" data-open="${esc(x.id)}" style="animation-delay:${Math.min(k, 8) * 30}ms">
-      <div class="ph ${x.img ? "" : `none c${k % 3}`}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" />` : SEC_ICON[x.sec] || "🍽"}</div>
+      <div class="ph ${x.img ? "" : `none c${k % 3}`}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" />` : x.icon || SEC_ICON[x.sec] || "🍽"}</div>
       <div class="nm"><b><button type="button" class="lnk" data-open="${esc(x.id)}">${esc(name(x))}</button></b>${alt(x) ? `<span class="alt">${esc(alt(x))}</span>` : ""}${desc(x) ? `<p>${esc(desc(x))}</p>` : ""}
         <div class="f">${priceHtml(x)}${addBtn(x, n)}</div></div></article>`;
   }
+  // Drinks lists are long (Tyre: 57) and mostly without photos: shown as a compact menu board, one row per drink.
+  const ROWS = new Set(["drinks", "juices", "shakes", "coffee"]);
   function renderMenu() {
     if (!S.data) return;
     const q = S.q.trim().toLowerCase(), b = branch();
     $("#menuSub").textContent = b ? t("menuFor", name(b)) : t("menuPick");
     const avail = S.data.dishes.filter((d) => !S.branch || d.prices[S.branch]);
     // "كومبو" / "combo" finds every dish that can be made a combo
-    const hay = (d, s) => `${d.ar} ${d.en} ${d.d_ar} ${d.d_en} ${s.ar} ${s.en} ${S.data.combos[s.id] ? "كومبو combo" : ""}`.toLowerCase();
+    const hay = (d, s) => `${d.ar} ${d.en} ${d.d_ar} ${d.d_en} ${s.ar} ${s.en} ${secHasCombo(s.id) ? "كومبو combo" : ""}`.toLowerCase();
     const secs = S.data.sections.map((s) => ({ s, items: avail.filter((d) => d.sec === s.id && (!q || hay(d, s).includes(q))) })).filter((x) => x.items.length);
     $("#cats").innerHTML = S.data.sections.filter((s) => avail.some((d) => d.sec === s.id)).map((s, k) => `<button type="button" class="cat-chip ${k === 0 ? "on" : ""}" data-go="${s.id}">${SEC_ICON[s.id] || ""} ${esc(name(s))}</button>`).join("");
     let k = 0;
     $("#menuBody").innerHTML = secs.map(({ s, items }) => `<section class="sect" data-sec="${s.id}">
       <div class="sect-h"><span class="ic" aria-hidden="true">${SEC_ICON[s.id] || "🍽"}</span><h3>${esc(name(s))}</h3><small>${items.length}</small></div>
-      ${S.data.combos[s.id] ? `<span class="combo-hint">${esc(t("comboHint"))}</span>` : ""}
-      <div class="list">${items.map((d) => dishHtml(d, k++)).join("")}</div></section>`).join("");
+      ${secHasCombo(s.id) ? `<span class="combo-hint">${esc(t("comboHint"))}</span>` : ""}
+      <div class="list ${ROWS.has(s.id) ? "rows" : ""}">${items.map((d) => dishHtml(d, k++)).join("")}</div></section>`).join("");
     $("#empty").hidden = secs.length > 0;
     observeSections(); updArrows();
   }
@@ -299,7 +306,7 @@
     const x = S.byId.get(id); if (!x) return;
     cur = x; qty = 1; combo = null;
     const pic = x.img_l || x.img;
-    $("#dishTop").classList.toggle("noimg", !pic); $("#dishTop").innerHTML = pic ? `<i><img src="${esc(pic)}" alt="" /></i>` : `<span class="none">${SEC_ICON[x.sec] || "🍽"}</span>`;
+    $("#dishTop").classList.toggle("noimg", !pic); $("#dishTop").innerHTML = pic ? `<i><img src="${esc(pic)}" alt="" /></i>` : `<span class="none">${x.icon || SEC_ICON[x.sec] || "🍽"}</span>`;
     $("#dishSec").textContent = x.deal ? (S.lang === "ar" ? x.kicker_ar : x.kicker_en) + (x.friday ? ` · ${t("friOnly")}` : "") : name(secOf(x));
     $("#dishName").textContent = name(x); $("#dishAlt").textContent = alt(x); $("#dishDesc").textContent = desc(x);
     const cs = combosFor(x);
@@ -387,7 +394,7 @@
     $("#bagN").hidden = !n; $("#bagN").textContent = n;
     const b = branch();
     $("#cartBranch").hidden = !b; if (b) $("#cartBranch").textContent = "📍 " + t("orderFrom", name(b));
-    $("#cartLines").innerHTML = S.cart.map((l) => { const x = S.byId.get(l.id), c = l.combo && comboById(l.combo); return `<div class="cl"><div class="th">${x.img ? `<img src="${esc(x.img)}" alt="" />` : SEC_ICON[x.sec] || "🍽"}</div>
+    $("#cartLines").innerHTML = S.cart.map((l) => { const x = S.byId.get(l.id), c = l.combo && comboById(l.combo); return `<div class="cl"><div class="th">${x.img ? `<img src="${esc(x.img)}" alt="" />` : x.icon || SEC_ICON[x.sec] || "🍽"}</div>
       <div class="nm"><b>${esc(name(x))}</b>${c ? `<small class="combo">+ ${esc(name(c))}</small>` : ""}${x.friday ? `<small class="combo">📅 ${esc(t("friOnly"))}</small>` : ""}<small>${lbp(lineUnit(l))}</small></div>
       <div class="qty"><button type="button" data-q="-1" data-key="${esc(l.key)}" aria-label="−">−</button><output>${l.qty}</output><button type="button" data-q="1" data-key="${esc(l.key)}" aria-label="+" ${l.qty >= MAX ? "disabled" : ""}>+</button></div></div>`; }).join("");
     // Empty tray: a friendly empty state instead of a live-looking green button and "Total 0".

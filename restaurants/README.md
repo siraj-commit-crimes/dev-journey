@@ -144,13 +144,14 @@ Lebanese grill, shawarma and broasted in Chiyah (their menu link is menu.omegaso
 Snack chain with 6 branches (Chiyah, Hay el Sellom, Dora, Saida, Tyre, Batroun); their menu is tropicanasnack.com/ar/menu, Instagram tropicana.restaurant, slogan "أطيب خبصة". Pitch: **"Khabsa"**: loud orange, red and green, a big أطيب خبصة hero next to a loose pile of small bobbing plates (name and price tags, tap to open; `PILE` in `app.js`), and a **traffic light 🚦** that walks the order: 🔴 pick a branch → 🟠 fill your order → 🟢 send it on WhatsApp. Opens in Arabic (English button at the top).
 
 - **Branches and prices:** every branch has its own prices and its own menu (Batroun is smaller). Before a branch is chosen, prices show "from"; pressing + first asks for the branch. Changing branch drops items that branch doesn't have.
-- **Deals** (`data/deals.json`): the 4 offers from their Instagram posters, front and centre.
+- **Deals** (`data/deals.json`): the offers from their Instagram posters plus the Trio Box (Chiyah, Tyre), front and centre. A deal with `replaces` hides the same dish in the menu where the deal is offered (Double Crunch).
 - **Combos:** their "كومبو" items become a choice on the dish (with or without Pepsi); after a quick add in a combo section a small bar offers to turn it into a combo.
-- **Menu:** `data/menu.json` (88 dishes, 11 sections, prices per branch in LBP). Refresh with `node tools/update-menu.js` (reads every branch in Arabic and English as a visitor).
+- **Menu:** `data/menu.json` (144 dishes, 16 sections, prices per branch in LBP; read from their site on 14 Dec). Refresh with `node tools/update-menu.js` (reads every branch in Arabic and English as a visitor, checks every price, saves small local photos). New sections: Family boxes, Seafood (Tyre); every branch's drinks are sorted into Drinks / Fresh juices / Shakes & smoothies / Coffee & hot drinks, shown as compact rows. Dishes listed under different names per branch are merged (`ALIASES` in the tool).
 - **Ordering:** WhatsApp to the chosen branch, Arabic names with English in brackets, delivery or pickup, address and total.
 
 ### Things to confirm with Tropicana before going live
-- **Their live menu changed after 7 Dec** (new Family Box, Seafood and drinks sections, Chiyah and Tyre reworked, some prices up, e.g. crispy meal 5 pcs 650k → 700k). The demo still uses the 7 Dec menu; a refresh with `tools/update-menu.js` needs the new sections reviewed.
+- Trio Box (1.7M) has no description or photo on their site; our deal card says "the new family box".
+- Chiyah and Tyre no longer list combos on their site: do they still offer them?
 - Fries Box 400k / Fries Plate 200k at Saida and Batroun (the reverse of the other branches, but that's on their site).
 - Broasted chicken at Dora 1,500,000 (1.15M–1.2M elsewhere); the Sujuk dishes have no description; can Friday deals be ordered on other days?
 - **WhatsApp numbers:** 81 555 783 for Chiyah, Hay el Sellom, Dora, Saida and Batroun; 03 928 823 for Tyre (from their posters; `BRANCHES` in `tools/update-menu.js`).
