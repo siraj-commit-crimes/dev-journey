@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NINESIXONE homepage designs</title>
+<meta name="claude:search" content="Five homepage design mockups for NINESIXONE, a relaxed menswear store from Lebanon planned on Shopify. Switch between Studio, Lookbook, Night, Catalogue and Beirut styles, and preview each on desktop or phone width. Full storefront mockups with header, hero, product grids and footer, like Shopify theme previews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@200;300;400;500;600&family=Manrope:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:#cfcac2;color:#141414;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Saira,Manrope,sans-serif;font-weight:500;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid #b8324a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- switcher ---- */
+.bar{position:sticky;top:0;z-index:20;background:#141414;color:#f2f0ec;padding:10px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.bar .mk{width:120px;aspect-ratio:1200/96;background:#f2f0ec;-webkit-mask:url(img/word.png) center/contain no-repeat;mask:url(img/word.png) center/contain no-repeat;flex:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 420px;scroll-snap-type:x mandatory}
+.tabs a{flex:none;scroll-snap-align:start;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border:1px solid #3a3a3a;font-weight:500;font-size:15px}
+.tabs a b{font:500 13px Saira,sans-serif;opacity:.6}
+.tabs a[aria-current=page]{background:#f2f0ec;color:#141414;border-color:#f2f0ec}
+.view{display:flex;border:1px solid #3a3a3a}
+.view button{min-height:44px;padding:0 14px;background:none;border:0;color:#f2f0ec;font-weight:500}
+.view button[aria-pressed=true]{background:#f2f0ec;color:#141414}
+.info{background:#e9e5de;border-bottom:1px solid #cfcac2;padding:14px max(3vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;font-size:15px}
+.info h2{font-size:24px}
+.info p{color:#4d463f}
+.info ul{margin:6px 0 0;padding-left:18px;color:#4d463f}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+.stage{padding:0}
+.stage.phone{padding:28px 12px 48px}
+.stage.phone .d{width:390px;max-width:100%;margin:auto;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px #0004;border:8px solid #141414}
+.d{display:none;container-type:inline-size;overflow:hidden}
+.d.on{display:block}
+.note{font-size:13px;opacity:.7}
+
+/* ---- shared store parts ---- */
+.ann{text-align:center;font-size:13px;padding:9px 16px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px max(4vw,16px)}
+.hd nav{display:flex;gap:22px;font-weight:500;font-size:15px}
+.hd .ic{display:flex;gap:6px;justify-content:flex-end}
+.ic span{width:40px;height:40px;display:grid;place-items:center;position:relative}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ic i{position:absolute;top:3px;right:2px;font:700 10px/16px Manrope;min-width:16px;border-radius:9px;text-align:center;font-style:normal}
+.logo{display:block;aspect-ratio:1200/96;width:clamp(140px,20cqi,220px);background:currentColor;-webkit-mask:url(img/word.png) center/contain no-repeat;mask:url(img/word.png) center/contain no-repeat}
+.big{display:block;aspect-ratio:1400/346;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
+.hd .menu{display:none}
+.pad{padding:clamp(36px,6cqi,80px) max(4vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+.card .ph{aspect-ratio:3/4;overflow:hidden;background:#dcd8d2;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card .ph img.z{transform:scale(var(--z,1.7));transform-origin:var(--o)}
+.card:hover img{transform:scale(1.04)}
+.card:hover img.z{transform:scale(calc(var(--z,1.7) + .06))}
+.card h3{font:500 16px/1.3 Manrope,sans-serif;margin-top:12px}
+.card p{font-size:15px;opacity:.75}
+.tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:3px 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;font-weight:700;font-size:15px;border:1px solid currentColor}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,4cqi,44px)}
+.sh a{text-decoration:underline;font-weight:500}
+.ft{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px;font-size:15px}
+.ft b{display:block;margin-bottom:8px}
+.ft p{margin-bottom:6px;opacity:.8}
+.ft form{display:flex;margin-top:14px;max-width:340px}
+.ft input{flex:1;min-height:46px;font:16px Manrope,sans-serif;padding:0 12px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:0}
+.ft form button{min-height:46px;padding:0 16px;border:1px solid currentColor;border-left:0;background:transparent;font-weight:700}
+.legal{margin-top:36px;font-size:13px;opacity:.6;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trust b{display:block;font:500 22px/1.2 Saira,sans-serif;margin-bottom:6px}
+.trust p{opacity:.75}
+
+@container (max-width:760px){
+ .hd{grid-template-columns:auto 1fr auto}
+ .hd nav{display:none}
+ .hd .menu{display:flex}
+ .hd .logo{justify-self:center}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+ .ft{grid-template-columns:1fr 1fr}
+ .ft>div:first-child{grid-column:1/-1}
+ .trust{grid-template-columns:1fr}
+}
+
+/* ---- 1 Studio ---- */
+#d-studio{background:#f2f0ec;color:#141414}
+#d-studio .ann{background:#141414;color:#f2f0ec}
+#d-studio .hd{border-bottom:1px solid #dcd6cc}
+#d-studio .ic i{background:#141414;color:#f2f0ec}
+#d-studio .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#e7e3dc;min-height:min(84vh,780px)}
+#d-studio .hero .t{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(32px,6cqi,90px) max(4vw,16px)}
+#d-studio .hero .big{width:min(100%,500px)}
+#d-studio .hero p{font-size:clamp(17px,1.6cqi,20px);color:#5c544c;max-width:30em}
+#d-studio .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#d-studio .b1{background:#141414;color:#f2f0ec;border-color:#141414}
+#d-studio .cats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#d-studio .cats a{position:relative;aspect-ratio:4/5;overflow:hidden;background:#dcd8d2}
+#d-studio .cats img{width:100%;height:100%;object-fit:cover}
+#d-studio .cats span{position:absolute;left:16px;bottom:16px;background:#f2f0ec;padding:10px 16px;font:500 20px Saira,sans-serif}
+#d-studio .trustb{border-top:1px solid #dcd6cc;border-bottom:1px solid #dcd6cc}
+#d-studio footer{background:#141414;color:#f2f0ec}
+@container (max-width:760px){#d-studio .hero{grid-template-columns:1fr}#d-studio .hero img{height:62vh}}
+
+/* ---- 2 Lookbook ---- */
+#d-lookbook{background:#3e2b20;color:#f2ebe1}
+#d-lookbook .ann{background:#2a1d15}
+#d-lookbook .ic i{background:#f2ebe1;color:#3e2b20}
+#d-lookbook .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;height:min(78vh,760px)}
+#d-lookbook .tri img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#d-lookbook .mast{padding:24px max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+#d-lookbook .mast .big{width:100%;color:#f2ebe1}
+#d-lookbook .mast p{max-width:22em;color:#d5c5b3;padding-bottom:8px}
+#d-lookbook .b1{background:#f2ebe1;color:#3e2b20;border-color:#f2ebe1}
+#d-lookbook .looks{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+#d-lookbook .lk{flex:0 0 min(78%,360px);scroll-snap-align:start}
+#d-lookbook .lk .ph{aspect-ratio:2/3;overflow:hidden}
+#d-lookbook .lk img{width:100%;height:100%;object-fit:cover}
+#d-lookbook .lk h3{font-size:24px;margin:14px 0 8px}
+#d-lookbook .lk li{display:flex;justify-content:space-between;border-top:1px solid #6b5546;padding:9px 0;font-size:15px}
+#d-lookbook .lk ul{list-style:none;margin:0 0 12px;padding:0}
+#d-lookbook .lk .btn{width:100%}
+#d-lookbook .nav2{display:flex;gap:6px}
+#d-lookbook .nav2 button{width:48px;height:48px;border:1px solid #f2ebe1;background:none;font-size:20px}
+#d-lookbook .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#f2ebe1;color:#3e2b20}
+#d-lookbook .story img{width:100%;height:100%;object-fit:cover;max-height:720px}
+#d-lookbook .story .t{padding:clamp(36px,6cqi,90px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+#d-lookbook .story h2{font-size:clamp(32px,4.5cqi,52px)}
+#d-lookbook .story p{font-size:17px;max-width:32em}
+#d-lookbook footer{border-top:1px solid #6b5546}
+@container (max-width:760px){#d-lookbook .tri{grid-template-columns:1fr 1fr;height:auto}#d-lookbook .tri img{aspect-ratio:2/3}#d-lookbook .tri img:nth-child(3){display:none}#d-lookbook .mast{grid-template-columns:1fr}#d-lookbook .story{grid-template-columns:1fr}}
+
+/* ---- 3 Night ---- */
+#d-night{background:#0e0e0e;color:#ecebe7}
+#d-night .ann{background:#8c2a3a;color:#fff}
+#d-night .hd{border-bottom:1px solid #262626}
+#d-night .ic i{background:#8c2a3a;color:#fff}
+#d-night .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(86vh,800px)}
+#d-night .hero .t{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5cqi,70px) max(4vw,16px);gap:28px}
+#d-night .num{font:200 clamp(120px,22cqi,300px)/.85 Saira,sans-serif;letter-spacing:-.02em}
+#d-night .hero h1{font-size:clamp(30px,3.6cqi,46px);font-weight:400;max-width:12em}
+#d-night .hero p{color:#a9a6a0;max-width:28em;margin-top:14px}
+#d-night .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(.15)}
+#d-night .b1{background:#ecebe7;color:#0e0e0e;border-color:#ecebe7}
+#d-night .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#d-night .card .ph{background:#1c1c1c}
+#d-night .tag{background:#8c2a3a;color:#fff}
+#d-night .so img{opacity:.45}
+#d-night .soon{background:#161616;border-top:1px solid #262626;border-bottom:1px solid #262626;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+#d-night .soon h2{font-size:clamp(30px,4cqi,46px)}
+#d-night .soon p{color:#a9a6a0;margin-top:10px}
+#d-night .soon form{display:flex}
+#d-night .soon input{flex:1;min-height:52px;font:16px Manrope;padding:0 14px;background:#0e0e0e;border:1px solid #3a3a3a;color:#ecebe7;border-radius:0}
+#d-night .soon button{min-height:52px;padding:0 22px;background:#8c2a3a;border:0;color:#fff;font-weight:700}
+@container (max-width:760px){#d-night .hero{grid-template-columns:1fr}#d-night .hero img{height:60vh}#d-night .grid{grid-template-columns:1fr 1fr}#d-night .soon{grid-template-columns:1fr}}
+
+/* ---- 4 Catalogue ---- */
+#d-catalogue{background:#fff;color:#2b1f17}
+#d-catalogue .ann{background:#e9dfcf}
+#d-catalogue .hd{grid-template-columns:auto minmax(0,1fr) auto;border-bottom:1px solid #ece6dc}
+#d-catalogue .search{display:flex;align-items:center;gap:10px;border:1px solid #d9cfbf;min-height:44px;padding:0 14px;max-width:480px;width:100%;justify-self:center;color:#8a7d70;font-size:15px}
+#d-catalogue .search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+#d-catalogue .ic i{background:#2b1f17;color:#fff}
+#d-catalogue .cnav{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);border-bottom:1px solid #ece6dc;font-size:15px;font-weight:500}
+#d-catalogue .cnav a{flex:none;padding:6px 12px}
+#d-catalogue .cnav a:first-child{background:#2b1f17;color:#fff}
+#d-catalogue .strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;background:#e9dfcf;padding:18px max(4vw,16px)}
+#d-catalogue .strip img{width:64px;height:64px;object-fit:cover;object-position:50% 15%;border-radius:50%}
+#d-catalogue .strip h1{font-size:clamp(24px,3cqi,34px)}
+#d-catalogue .strip p{color:#6b5d50}
+#d-catalogue .b1{background:#2b1f17;color:#fff;border-color:#2b1f17}
+#d-catalogue .tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+#d-catalogue .chips{display:flex;gap:8px;flex-wrap:wrap}
+#d-catalogue .chips button{min-height:40px;padding:0 14px;border:1px solid #d9cfbf;background:#fff;font-weight:500}
+#d-catalogue .chips button[aria-pressed=true]{background:#2b1f17;color:#fff;border-color:#2b1f17}
+#d-catalogue select{min-height:40px;font:16px Manrope;padding:0 10px;border:1px solid #d9cfbf;background:#fff;color:#2b1f17;border-radius:0}
+#d-catalogue .card .ph{background:#f3eee6}
+#d-catalogue .tag{background:#fff}
+#d-catalogue .qa{display:flex;gap:4px;margin-top:8px}
+#d-catalogue .qa button{flex:1;min-height:36px;border:1px solid #d9cfbf;background:#fff;font-size:13px;font-weight:700}
+#d-catalogue .qa button:hover{background:#2b1f17;color:#fff}
+#d-catalogue footer{background:#f3eee6}
+@container (max-width:760px){#d-catalogue .hd{grid-template-columns:auto 1fr auto}#d-catalogue .search{display:none}#d-catalogue .strip{grid-template-columns:auto 1fr}#d-catalogue .strip .btn{grid-column:1/-1}}
+
+/* ---- 5 Beirut ---- */
+#d-beirut{background:#f4ece4;color:#2a0f14}
+#d-beirut .ann{background:#2a0f14;color:#f4ece4}
+#d-beirut .hd{background:#6b1e2a;color:#f4ece4}
+#d-beirut .ic i{background:#f4ece4;color:#6b1e2a}
+#d-beirut .ar{font-family:"IBM Plex Sans Arabic",Saira,sans-serif}
+#d-beirut .hero{background:#6b1e2a;color:#f4ece4;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(84vh,780px)}
+#d-beirut .hero .t{padding:clamp(28px,5cqi,70px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+#d-beirut .hero .k{font:600 clamp(96px,17cqi,220px)/.9 "IBM Plex Sans Arabic",sans-serif}
+#d-beirut .hero h1{font-size:clamp(30px,3.6cqi,46px);font-weight:400}
+#d-beirut .hero p{color:#e8cdd1;max-width:28em}
+#d-beirut .hero .ar.sub{font-size:22px;color:#f4ece4}
+#d-beirut .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#d-beirut .b1{background:#f4ece4;color:#6b1e2a;border-color:#f4ece4}
+#d-beirut .b2{color:#f4ece4}
+#d-beirut .sh .ar{font-size:20px;color:#6b1e2a;display:block;margin-bottom:4px}
+#d-beirut .card .ph{background:#e8dcd0}
+#d-beirut .tag{background:#6b1e2a;color:#fff}
+#d-beirut .zones{display:grid;gap:10px}
+#d-beirut .z{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:14px;align-items:center;font-size:15px}
+#d-beirut .z div{height:14px;background:#e3d2c6}
+#d-beirut .z div span{display:block;height:100%;background:#6b1e2a}
+#d-beirut .z b:last-child{text-align:right}
+#d-beirut .del{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;background:#efe2d7}
+#d-beirut .del h2{font-size:clamp(28px,4cqi,44px);margin-bottom:12px}
+#d-beirut .ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#d-beirut .ig img{aspect-ratio:1;object-fit:cover;object-position:50% 20%;width:100%}
+#d-beirut footer{background:#2a0f14;color:#f4ece4}
+@container (max-width:760px){#d-beirut .hero{grid-template-columns:1fr}#d-beirut .hero img{height:58vh}#d-beirut .del{grid-template-columns:1fr}#d-beirut .ig{grid-template-columns:repeat(3,minmax(0,1fr))}#d-beirut .z{grid-template-columns:110px minmax(0,1fr) 70px}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+ <span class="mk" role="img" aria-label="NINESIXONE"></span>
+ <div class="tabs" id="tabs">
+  <a href="#studio"><b>1</b>Studio</a>
+  <a href="#lookbook"><b>2</b>Lookbook</a>
+  <a href="#night"><b>3</b>Night</a>
+  <a href="#catalogue"><b>4</b>Catalogue</a>
+  <a href="#beirut"><b>5</b>Beirut</a>
+ </div>
+ <div class="view" role="group" aria-label="Preview width">
+  <button id="vDesk" aria-pressed="true">Desktop</button>
+  <button id="vPhone" aria-pressed="false">Phone</button>
+ </div>
+</div>
+<div class="info" id="info"></div>
+
+<div class="stage" id="stage">
+
+<!-- 1 STUDIO -->
+<div class="d" id="d-studio">
+ <div class="ann">Cash on delivery across Lebanon · Free delivery over $100</div>
+ <header class="hd">
+  <span class="ic menu" data-ico="menu"></span>
+  <nav><a href="#studio">Shop</a><a href="#studio">New in</a><a href="#studio">About</a></nav>
+  <span class="logo" role="img" aria-label="NINESIXONE"></span>
+  <div class="ic"><span data-ico="search"></span><span data-ico="user"></span><span data-ico="bag"></span></div>
+ </header>
+ <section class="hero">
+  <div class="t">
+   <span class="big" role="img" aria-label="NINESIXONE 961"></span>
+   <p>Relaxed menswear from Lebanon. Wide trousers, washed denim and easy layers in quiet, earthy colours.</p>
+   <div class="row"><a class="btn b1" href="#studio">Shop drop 01</a><a class="btn" href="#studio">View the looks</a></div>
+  </div>
+  <img src="img/look-4.jpg" alt="Denim overshirt with wide black pleated trousers">
+ </section>
+ <section class="pad">
+  <div class="sh"><h2>New in</h2><a href="#studio">View all 14 pieces</a></div>
+  <div class="grid" data-grid="new" data-n="8"></div>
+ </section>
+ <section class="pad" style="padding-top:0">
+  <div class="cats">
+   <a href="#studio"><img src="img/look-2.jpg" alt="" style="object-position:50% 20%"><span>Tops</span></a>
+   <a href="#studio"><img src="img/look-5.jpg" alt="" style="object-position:50% 85%;transform:scale(1.4);transform-origin:50% 90%"><span>Trousers and jeans</span></a>
+  </div>
+ </section>
+ <section class="pad trustb">
+  <div class="trust">
+   <div><b>Cash on delivery</b><p>Pay at the door, in USD or LBP.</p></div>
+   <div><b>2 to 4 days</b><p>Delivery anywhere in Lebanon.</p></div>
+   <div><b>Easy exchange</b><p>Swap the size within 3 days, unworn with tags.</p></div>
+  </div>
+ </section>
+ <footer class="pad" data-foot></footer>
+</div>
+
+<!-- 2 LOOKBOOK -->
+<div class="d" id="d-lookbook">
+ <div class="ann">Drop 01 is live. 7 looks, 14 pieces.</div>
+ <header class="hd">
+  <span class="ic menu" data-ico="menu"></span>
+  <nav><a href="#lookbook">Looks</a><a href="#lookbook">Shop all</a><a href="#lookbook">Story</a></nav>
+  <span class="logo" role="img" aria-label="NINESIXONE"></span>
+  <div class="ic"><span data-ico="search"></span><span data-ico="bag"></span></div>
+ </header>
+ <section class="tri">
+  <img src="img/look-2.jpg" alt="Burgundy knit with oat belted trousers">
+  <img src="img/look-1.jpg" alt="Ecru long sleeve with chocolate belted trousers">
+  <img src="img/look-3.jpg" alt="White henley with black belted trousers">
+ </section>
+ <section class="mast">
+  <span class="big" role="img" aria-label="NINESIXONE 961"></span>
+  <div><p>The belted trouser, in three colours. Shop each look whole or piece by piece.</p></div>
+ </section>
+ <section class="pad">
+  <div class="sh"><h2>Shop the look</h2><div class="nav2"><button data-sc="-1" aria-label="Previous look">←</button><button data-sc="1" aria-label="Next look">→</button></div></div>
+  <div class="looks" id="lbLooks"></div>
+ </section>
+ <section class="story">
+  <img src="img/look-6.jpg" alt="Washed canvas overshirt with faded wide-leg jeans">
+  <div class="t">
+   <h2>Named after home</h2>
+   <p>961 is Lebanon's dialling code. We pick relaxed, well-cut pieces for the way people dress here, from a Gemmayzeh café to a night out in Batroun.</p>
+   <p>Small drops, chosen by hand. When a piece is gone, it's usually gone.</p>
+   <a class="btn" href="#lookbook" style="align-self:start">Read our story</a>
+  </div>
+ </section>
+ <footer class="pad" data-foot></footer>
+</div>
+
+<!-- 3 NIGHT -->
+<div class="d" id="d-night">
+ <div class="ann">Drop 02 lands soon. Join the list for early access.</div>
+ <header class="hd">
+  <span class="ic menu" data-ico="menu"></span>
+  <nav><a href="#night">Shop</a><a href="#night">Drop 02</a><a href="#night">About</a></nav>
+  <span class="logo" role="img" aria-label="NINESIXONE"></span>
+  <div class="ic"><span data-ico="search"></span><span data-ico="user"></span><span data-ico="bag"></span></div>
+ </header>
+ <section class="hero">
+  <div class="t">
+   <div class="num" aria-hidden="true">961</div>
+   <div>
+    <h1>Black, white and nothing extra</h1>
+    <p>Ribbed henleys, pleated trousers and clean sneakers. Built for long nights in Mar Mikhael.</p>
+   </div>
+   <div class="row"><a class="btn b1" href="#night">Shop now</a><a class="btn" href="#night">Get early access</a></div>
+  </div>
+  <img src="img/look-3.jpg" alt="White ribbed henley with black pleated trousers and sunglasses">
+ </section>
+ <section class="pad">
+  <div class="sh"><h2>Best sellers</h2><a href="#night">Shop all</a></div>
+  <div class="grid" data-grid="night" data-n="6"></div>
+ </section>
+ <section class="pad soon">
+  <div><h2>Drop 02 is coming</h2><p>Get a message the day it lands, 24 hours before everyone else.</p></div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='You’re on the list'"><input id="nEmail" type="email" placeholder="Email or WhatsApp number" aria-label="Email or WhatsApp number"><button>Notify me</button></form>
+ </section>
+ <footer class="pad" data-foot></footer>
+</div>
+
+<!-- 4 CATALOGUE -->
+<div class="d" id="d-catalogue">
+ <div class="ann">Cash on delivery · 2 to 4 days anywhere in Lebanon · Size exchange in 3 days</div>
+ <header class="hd">
+  <span class="logo" role="img" aria-label="NINESIXONE"></span>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search trousers, hoodies, denim…</div>
+  <div class="ic"><span data-ico="user"></span><span data-ico="bag" id="catBag"></span></div>
+ </header>
+ <div class="cnav"><a href="#catalogue">All</a><a href="#catalogue">New in</a><a href="#catalogue">Tops</a><a href="#catalogue">Overshirts</a><a href="#catalogue">Trousers</a><a href="#catalogue">Jeans</a><a href="#catalogue">Sale</a></div>
+ <section class="strip">
+  <img src="img/look-5.jpg" alt="">
+  <div><h1>Drop 01 is live</h1><p>14 pieces in small runs. Sizes S to XL.</p></div>
+  <a class="btn b1" href="#catalogue">Shop new in</a>
+ </section>
+ <section class="pad">
+  <div class="tools">
+   <div class="chips" role="group" aria-label="Filter">
+    <button data-cf="all" aria-pressed="true">All</button>
+    <button data-cf="top" aria-pressed="false">Tops</button>
+    <button data-cf="bottom" aria-pressed="false">Trousers and jeans</button>
+   </div>
+   <select id="catSort" aria-label="Sort"><option value="f">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select>
+  </div>
+  <div class="grid" id="catGrid"></div>
+ </section>
+ <footer class="pad" data-foot></footer>
+</div>
+
+<!-- 5 BEIRUT -->
+<div class="d" id="d-beirut">
+ <div class="ann">Delivery to every region in Lebanon · <span class="ar">توصيل لكل لبنان</span></div>
+ <header class="hd">
+  <span class="ic menu" data-ico="menu"></span>
+  <nav><a href="#beirut">Shop</a><a href="#beirut">Delivery</a><a href="#beirut" class="ar">عربي</a></nav>
+  <span class="logo" role="img" aria-label="NINESIXONE"></span>
+  <div class="ic"><span data-ico="search"></span><span data-ico="bag"></span></div>
+ </header>
+ <section class="hero">
+  <div class="t">
+   <div class="k ar" aria-hidden="true">٩٦١</div>
+   <h1>Easy clothes for Lebanese days</h1>
+   <p class="ar sub">لبسة مرتاحة، من بيروت لكل لبنان</p>
+   <p>Washed sweatshirts, wide jeans and suede sneakers. Order in English or Arabic, pay at the door.</p>
+   <div class="row"><a class="btn b1" href="#beirut">Shop the drop</a><a class="btn b2" href="#beirut">Delivery areas</a></div>
+  </div>
+  <img src="img/look-7.jpg" alt="Faded sky-blue sweatshirt with wide ecru jeans and red suede sneakers">
+ </section>
+ <section class="pad">
+  <div class="sh"><div><span class="ar">الجديد</span><h2>New this week</h2></div><a href="#beirut">Shop all</a></div>
+  <div class="grid" data-grid="beirut" data-n="4"></div>
+ </section>
+ <section class="pad del">
+  <div><h2>Delivery across Lebanon</h2><p>Cash on delivery everywhere. Free over $100. Orders before 2pm leave the same day.</p></div>
+  <div class="zones" id="zones"></div>
+ </section>
+ <section class="pad">
+  <div class="sh"><div><span class="ar">تابعونا</span><h2>@ninesixone on Instagram</h2></div><a href="#beirut">Follow</a></div>
+  <div class="ig">
+   <img src="img/look-1.jpg" alt=""><img src="img/look-5.jpg" alt=""><img src="img/look-2.jpg" alt=""><img src="img/look-6.jpg" alt=""><img src="img/look-4.jpg" alt=""><img src="img/look-3.jpg" alt="">
+  </div>
+ </section>
+ <footer class="pad" data-foot></footer>
+</div>
+
+</div>
+
+<script>
+{
+const P = [
+ {id:1, n:'Two-pocket denim overshirt', c:'Light wash', p:49, img:4, t:'top', o:'50% 22%', tag:'New'},
+ {id:2, n:'Wide pleated trouser', c:'Black', p:45, img:4, t:'bottom', o:'50% 88%'},
+ {id:3, n:'Heavy knit crewneck', c:'Burgundy', p:39, img:2, t:'top', o:'50% 22%'},
+ {id:4, n:'Belted linen-blend trouser', c:'Oat', p:44, img:2, t:'bottom', o:'50% 85%', tag:'New'},
+ {id:5, n:'Raw-hem boxy long sleeve', c:'Ecru', p:29, img:1, t:'top', o:'50% 22%'},
+ {id:6, n:'Belted wide trouser', c:'Chocolate', p:42, img:1, t:'bottom', o:'50% 85%'},
+ {id:7, n:'Sun-faded zip hoodie', c:'Indigo', p:45, img:5, t:'top', o:'50% 22%', tag:'Low stock'},
+ {id:8, n:'Baggy carpenter jeans', c:'Sand', p:42, img:5, t:'bottom', o:'50% 85%'},
+ {id:9, n:'Ribbed henley', c:'White', p:25, img:3, t:'top', o:'50% 22%'},
+ {id:10, n:'Washed canvas overshirt', c:'Sand', p:49, img:6, t:'top', o:'50% 22%'},
+ {id:11, n:'Faded wide-leg jeans', c:'Vintage blue', p:45, img:6, t:'bottom', o:'50% 85%'},
+ {id:12, n:'Faded crewneck sweatshirt', c:'Sky', p:35, img:7, t:'top', o:'50% 22%', tag:'New'}
+];
+const looks = [
+ {img:2, n:'Wine knit', ids:[3,4]}, {img:1, n:'Ecru and cocoa', ids:[5,6]}, {img:3, n:'Night henley', ids:[9]},
+ {img:4, n:'Denim and pleats', ids:[1,2]}, {img:5, n:'Faded indigo', ids:[7,8]}, {img:6, n:'Washed canvas', ids:[10,11]}, {img:7, n:'Sky crew', ids:[12]}
+];
+const byId = Object.fromEntries(P.map(x => [x.id, x]));
+const ICO = {
+ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+ user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+ menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+};
+document.querySelectorAll('[data-ico]').forEach(s => s.innerHTML = ICO[s.dataset.ico] + (s.dataset.ico === 'bag' ? '<i>0</i>' : ''));
+
+const card = (x, extra = '') => `<a class="card" href="#">
+ <div class="ph${x.so ? ' so' : ''}"><img loading="lazy" class="z" style="--o:${x.o}" src="img/look-${x.img}.jpg" alt="${x.n}, ${x.c}">${x.so ? '<span class="tag">Sold out</span>' : x.tag ? `<span class="tag">${x.tag}</span>` : ''}</div>
+ <h3>${x.n}</h3><p>${x.c} · $${x.p}</p>${extra}</a>`;
+
+const sets = {
+ new: [1,4,7,12,3,2,8,10],
+ night: [9,2,1,6,{...byId[3], so:true},11],
+ beirut: [12,8,7,5]
+};
+document.querySelectorAll('[data-grid]').forEach(g => {
+ g.innerHTML = sets[g.dataset.grid].map(i => card(typeof i === 'number' ? byId[i] : i)).join('');
+});
+
+document.getElementById('lbLooks').innerHTML = looks.map(l => {
+ const its = l.ids.map(i => byId[i]), tot = its.reduce((a, b) => a + b.p, 0);
+ return `<article class="lk"><div class="ph"><img loading="lazy" src="img/look-${l.img}.jpg" alt="${l.n} look"></div>
+  <h3>${l.n}</h3><ul>${its.map(i => `<li><span>${i.n}, ${i.c}</span><b>$${i.p}</b></li>`).join('')}</ul>
+  <a class="btn b1" href="#lookbook">Shop the look · $${tot}</a></article>`;
+}).join('');
+document.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => {
+ const s = document.getElementById('lbLooks'); s.scrollBy({left: +b.dataset.sc * s.firstElementChild.offsetWidth, behavior: 'smooth'});
+}));
+
+// catalogue
+let cf = 'all', cart = 0;
+const drawCat = () => {
+ let list = P.filter(x => cf === 'all' || x.t === cf);
+ const s = document.getElementById('catSort').value;
+ if (s === 'lo') list = [...list].sort((a, b) => a.p - b.p);
+ if (s === 'hi') list = [...list].sort((a, b) => b.p - a.p);
+ document.getElementById('catGrid').innerHTML = list.map(x => card(x, `<div class="qa">${['S','M','L','XL'].map(z => `<button data-qa aria-label="Add ${x.n} size ${z}">${z}</button>`).join('')}</div>`)).join('');
+};
+document.querySelectorAll('[data-cf]').forEach(b => b.addEventListener('click', () => {
+ cf = b.dataset.cf; document.querySelectorAll('[data-cf]').forEach(o => o.setAttribute('aria-pressed', o === b)); drawCat();
+}));
+document.getElementById('catSort').addEventListener('change', drawCat);
+document.getElementById('catGrid').addEventListener('click', e => {
+ if (e.target.closest('[data-qa]') || e.target.closest('.card')) e.preventDefault();
+ const q = e.target.closest('[data-qa]'); if (!q) return;
+ document.querySelector('#catBag i').textContent = ++cart; q.textContent = '✓';
+});
+drawCat();
+
+// delivery zones
+const Z = [['Beirut', 1, '1 day'], ['Mount Lebanon', 2, '1 to 2 days'], ['North', 3, '2 to 3 days'], ['South', 3, '2 to 3 days'], ['Bekaa', 4, '3 to 4 days']];
+document.getElementById('zones').innerHTML = Z.map(z => `<div class="z"><b>${z[0]}</b><div><span style="width:${z[1] * 25}%"></span></div><b>${z[2]}</b></div>`).join('');
+
+// footers
+const foot = `<div class="ft">
+ <div><span class="big" role="img" aria-label="NINESIXONE 961" style="width:min(100%,240px)"></span>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Joined'"><input type="email" placeholder="Your email" aria-label="Your email"><button>Join</button></form></div>
+ <div><b>Shop</b><p>New in</p><p>Tops</p><p>Trousers and jeans</p></div>
+ <div><b>Help</b><p>Delivery and payment</p><p>Size guide</p><p>Exchanges</p></div>
+ <div><b>Contact</b><p>WhatsApp +961 70 555 961</p><p>Instagram @ninesixone</p></div>
+</div><div class="legal"><span>© 2026 NINESIXONE</span><span>Cash on delivery · USD and LBP</span></div>`;
+document.querySelectorAll('[data-foot]').forEach(f => f.innerHTML = foot);
+
+// design notes
+const NOTES = {
+ studio: ['Studio', 'Calm, logo-led and closest to your logo sheet. Ecru, black and the studio-grey photos. Safest choice for a first launch.', ['Theme: Dawn (free)', 'Sections: Announcement bar, Image with text (hero), Featured collection, Collection list, Multicolumn, Footer with newsletter']],
+ lookbook: ['Lookbook', 'Editorial and outfit-led. Chocolate brown ground, three photos across the top, and a "shop the look" slider so people buy full outfits.', ['Theme: Dawn or Studio (free)', 'Sections: Collage or Multicolumn with images, Logo banner, Slideshow or a "Shop the look" app, Image with text']],
+ night: ['Night', 'Dark, bold and nightlife-ready. Black with a burgundy accent and a giant 961. Good for hyping each new drop.', ['Theme: Dawn with a dark colour scheme', 'Sections: Image with text, Featured collection (3 columns), Email signup, Footer', 'App for drop alerts: Shopify Email or Klaviyo']],
+ catalogue: ['Catalogue', 'Shop-first and fast to buy. White and chocolate, a visible search bar, filters and one-tap size buttons. Best when you have many products.', ['Theme: Dawn or Refresh (free)', 'Sections: Announcement bar, slim Image banner, Collection with filtering and sorting turned on', 'Quick-add: built into Dawn product cards']],
+ beirut: ['Beirut', 'Proudly local and bilingual. Burgundy field, Arabic ٩٦١, delivery times by region and an Instagram feed. Strongest Lebanese identity.', ['Theme: Dawn or Craft (free), with Arabic added under Languages', 'Sections: Image with text, Featured collection, Rich text with delivery info, Instagram feed app', 'Cash on delivery: Settings, Payments, Manual payment methods']]
+};
+const ids = Object.keys(NOTES);
+const show = () => {
+ const h = location.hash.slice(1), id = ids.includes(h) ? h : 'studio';
+ document.querySelectorAll('.d').forEach(d => d.classList.toggle('on', d.id === 'd-' + id));
+ document.querySelectorAll('#tabs a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+ const [nm, d, l] = NOTES[id];
+ document.getElementById('info').innerHTML = `<div><h2>${ids.indexOf(id) + 1}. ${nm}</h2><p>${d}</p></div><div><b>How to build it on Shopify</b><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul><p class="note" style="margin-top:6px">Prices, product names, phone number and delivery times are samples.</p></div>`;
+ setTimeout(() => scrollTo(0, 0), 0);
+};
+addEventListener('hashchange', show); show();
+
+const setView = ph => {
+ document.getElementById('stage').classList.toggle('phone', ph);
+ document.getElementById('vPhone').setAttribute('aria-pressed', ph);
+ document.getElementById('vDesk').setAttribute('aria-pressed', !ph);
+};
+document.getElementById('vPhone').addEventListener('click', () => setView(true));
+document.getElementById('vDesk').addEventListener('click', () => setView(false));
+// demo links inside designs stay on the current design
+document.getElementById('stage').addEventListener('click', e => { const a = e.target.closest('a[href="#"]'); if (a) e.preventDefault(); });
+}
+</script>
+</body>
+</html>
